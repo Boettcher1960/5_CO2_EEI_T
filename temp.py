@@ -426,7 +426,7 @@ def fig_504_era5_temp_last_365_days():
         f"Average temperature of the last 365 days: "
         f"{latest_365_day_average:.3f} °C"
     )
-    print(f"Saved ERA5 365-day temperature plot to {output_path}")
+    # print(f"Saved ERA5 365-day temperature plot to {output_path}")
     plt.show()
     # output_plot = "temp/figure4_era5_temp_last_365_days.png"
     plt.close(fig)
@@ -739,9 +739,13 @@ def fig_505_era5_temp_quadratic():
         quadratic_coefficients, all_fit_x.loc[fit_rows]
     )
     # 500.113
-    os.makedirs(os.path.dirname(output_csv), exist_ok=True)
-    # 500.114 write to temp/era5.csv
-    output_data.to_csv(output_csv, index=False, float_format="%.6f")
+    # os.makedirs(os.path.dirname(output_csv), exist_ok=True)
+    # 500.114 write to temp/era5.csv  output_csv = "temp/era5.csv"
+    dir1 = "/temp/"
+    filename = "era5.csv"
+    save_csv( output_data,dir1,filename)
+
+    # output_data.to_csv(output_csv, index=False, float_format="%.6f")
 
     # 500.115 Extend both fitted curves monthly to the requested end year.
     forecast_dates = pd.date_range(
@@ -1092,9 +1096,21 @@ def fig_505_era5_temp_quadratic():
     print()
 
     print(f"Saved ERA5 fit data to {output_csv}")
-    print(f"Saved ERA5 temperature plot to {output_plot}")
+    # print(f"Saved ERA5 temperature plot to {output_plot}")
 
-    fig.savefig(output_plot, dpi=300, bbox_inches="tight")
+
+    if figure5_save > 1:
+       filename = "figure505_era5_temperature.png"
+       dir1 = "/temp/"
+       save_file(fig,dir1,filename)
+    
+    if figure5_save > 19:
+       #          output_csv = "temp/era5.csv"
+       #          output_plot = "temp/figure5_era5_temperature.png"
+       filename = "figure5_era5_temperature.png"
+       dir1 = "/temp/"
+       save_file(fig,dir1,filename)
+       fig.savefig(output_plot, dpi=300, bbox_inches="tight")
 
     plt.show()
     save_png5(fig)
