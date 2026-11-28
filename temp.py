@@ -381,7 +381,7 @@ def fig_504_era5_temp_last_365_days():
 
 
     ax.set_xlabel("Date")
-    ax.set_ylabel("Temperature (°C)")
+    ax.set_ylabel("Temperature Anomaly (°C)")
     ax.set_xlim(plot_start_date, plot_end_date)
     # 504.   scale the y axis
     ax.set_ylim(y_504min, y_504max)
@@ -401,14 +401,32 @@ def fig_504_era5_temp_last_365_days():
     ax.legend(loc="upper left")
     fig.autofmt_xdate()
     fig.tight_layout()
-    fig.savefig(output_plot, dpi=300, bbox_inches="tight")
+
+    # figure5_save = 0 # 0=no save 2=save png desktop    9 save all
+    # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+    #
+    dir1 = "/temp/"
+    if figure5_save > 1:
+       filename = "figure504_era5_temp_last_365_days.png"
+       dir1 = "/temp/"
+       save_file(fig,dir1,filename)
+       output_path = save_root + dir1 + filename
+
+    if figure5_save > 19:
+       # output_plot = "temp/figure4_era5_temp_last_365_days.png"
+       filename = "figure4_era5_temp_last_365_days.png"
+       dir1 = "/temp/"
+       output_path = output_plot
+       # fig.savefig(output_path, dpi=300, bbox_inches="tight")
+       save_file(fig,dir1,filename)
+
 
     print(
         f"ERA5 source date: {latest_era5_date:%Y-%m-%d}; "
         f"Average temperature of the last 365 days: "
         f"{latest_365_day_average:.3f} °C"
     )
-    print(f"Saved ERA5 365-day temperature plot to {output_plot}")
+    print(f"Saved ERA5 365-day temperature plot to {output_path}")
     plt.show()
     # output_plot = "temp/figure4_era5_temp_last_365_days.png"
     plt.close(fig)
@@ -920,7 +938,7 @@ def fig_505_era5_temp_quadratic():
     # 500.200 x axis
     ax.set_xlabel("Year")
     # 500.160 y axis
-    ax.set_ylabel("Temperature (°C)")
+    ax.set_ylabel("Temperature Anomaly (°C)")
     # 500.170 
     ax.set_xlim(
         pd.Timestamp(year=x_anf, month=1, day=1),

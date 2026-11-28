@@ -1,5 +1,5 @@
 # main.py
-v = "5P30" #ok  Average temperature of the last 1 day : 2.159 °C    1.259000 + 0.9 =  2.159000
+v = "5P31" # def save_file(fig,dir1,filename):
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -185,6 +185,27 @@ def save_png5(fig):
     fig.savefig(path2, dpi=300, bbox_inches="tight")
     if print_debug > 9:
         print(f"main_186: saved figure_5 to {path2}")
+
+
+# figure5_save = 0 # 0=no save 2=save png desktop    9 save all 
+# save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+# output_plot = "temp/figure4_era5_temp_last_365_days.png"
+# filename = "figure4_era5_temp_last_365_days.png"
+# dir1 = "/temp/"
+#
+def save_file(fig,dir1,filename):
+    #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
+    if figure5_save > 3:
+        output_path = save_root + dir1 + filename
+        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    #
+    if figure5_save > 19:
+       output_path = dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    # 
+    if print_debug > 9:
+        print(f"main_205: save  {save_root} to {dir1}  {filename}   "  )
+
 
 
 def main_figure_1():  # make one figure only

@@ -1417,4 +1417,8 @@ Average temperature of the last  90 days: 1.848 °C
 Average temperature of the last 180 days: 1.719 °C
 Average temperature of the last 365 days: 1.574 °C
 
+path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+
+
 """
