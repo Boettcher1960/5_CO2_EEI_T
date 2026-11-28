@@ -741,11 +741,11 @@ def fig_505_era5_temp_quadratic():
     # 500.113
     # os.makedirs(os.path.dirname(output_csv), exist_ok=True)
     # 500.114 write to temp/era5.csv  output_csv = "temp/era5.csv"
+    # output_data.to_csv(output_csv, index=False, float_format="%.6f")
     dir1 = "/temp/"
     filename = "era5.csv"
-    save_csv( output_data,dir1,filename)
-
-    # output_data.to_csv(output_csv, index=False, float_format="%.6f")
+    save_csv( output_data, dir1 , filename )
+    print("temp_748 save csv ")
 
     # 500.115 Extend both fitted curves monthly to the requested end year.
     forecast_dates = pd.date_range(
@@ -1093,16 +1093,18 @@ def fig_505_era5_temp_quadratic():
      # calculate the decadial temperature change
     print(f"temp_linear2_decade: {temp_linear2_decade:.3f} °C per decade")
     print(f"year_pass_2C_linear2: {year_pass_2C_linear2:.3f}")
-    print()
-
-    print(f"Saved ERA5 fit data to {output_csv}")
-    # print(f"Saved ERA5 temperature plot to {output_plot}")
-
+    
 
     if figure5_save > 1:
        filename = "figure505_era5_temperature.png"
        dir1 = "/temp/"
        save_file(fig,dir1,filename)
+
+       dir1 = "/temp/"
+       filename = "era5.csv"
+       save_csv( output_data, dir1 , filename )
+       print("temp_1106 save csv is not called ??? ")
+       
     
     if figure5_save > 19:
        #          output_csv = "temp/era5.csv"

@@ -1,5 +1,5 @@
 # main.py
-v = "5P33" # save_csv( output_data,dir1,filename)
+v = "5P34" # save_csv( output_data,dir1,filename)
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -211,10 +211,10 @@ def save_csv( output_data,dir1,filename):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
     if figure5_save > 3:
         output_csv = save_root + dir1 + filename
-
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
-
-        print(f"main_215: save csv  {save_root} to {dir1}  {filename}   "  )
+    
+    if print_debug > 9:
+       print(f"main_215: save csv  {save_root} to {dir1}  {filename}   "  )
 
 
 
