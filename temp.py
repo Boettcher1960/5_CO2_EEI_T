@@ -246,11 +246,30 @@ def fig_504_era5_temp_last_365_days():
     )
 
     ####################################################
-    # 504.80 headline   print(f"Last ERA5 source date: {latest_era5_date:%Y-%m-%d}")
-    header = f"Figure {figure5_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
-    # 504.85 print the headline
-    ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
-                    transform=ax.transAxes)
+    # 504.80 headline   header = f"Figure {figure5_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    if figure5_number > 0:
+        header = f"Figure {figure5_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+        # 504.82 print the headline
+        ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
+                            transform=ax.transAxes)
+    # 504.86 print the headline figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+    elif figure5_headline != "0":
+          ax.set_title(
+               figure5_headline,
+               loc="left",
+               x=-0.05,
+               fontsize=18,
+               pad=20,   # gap between title baseline and top of axes (points)
+              )
+    # 504.86 print the default headline
+    else:
+         ax.set_title(
+           f"Figure504_era5_temperature anomaly calculated as 365-day running average",
+           loc="left",
+           x=-0.05,
+           fontsize=18,
+           pad=20,   # gap between title baseline and top of axes (points)
+          )
 
     # 504.90 latest_era5_temp = data["ano_91-20"].iloc[-1] + figure505_offset
     latest_era5_temp = (
@@ -267,7 +286,7 @@ def fig_504_era5_temp_last_365_days():
     # 504.110 red box for overview
     temp_diff = 1.6 - latest_365_day_average
     red_box = (
-        f"{latest_era5_temp:.3f} °C     on    "
+        f"{latest_era5_temp:.3f} °C     with    "
         f"{latest_era5_date:%Y-%m-%d}        ERA5 data"
         f"\n"
         f"{latest_365_day_average:.3f} °C is the average temperature "
@@ -392,7 +411,7 @@ def fig_504_era5_temp_last_365_days():
           text142,   # "latest date\n2026-11-28",
           xy=(
               pd.Timestamp(date141),  # pd.Timestamp("2026-11-28"),
-              1.57 ,  # (y_504min + y_504max) / 2,
+              1.55 ,  # (y_504min + y_504max) / 2,
           ),
           xycoords="data",
           xytext=(0.88, 0.50),
