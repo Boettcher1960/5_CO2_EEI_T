@@ -996,13 +996,36 @@ def fig_505_era5_temp_quadratic():
 
     ###############################################################
     # 505.190 print the headline 
-    ax.set_title(
-        f"Figure {figure4_9}: ERA5 Temperature with quadratic and linear fits",
-        loc="left",
-        x=-0.05,
-        fontsize=18,
-        pad=20,   # gap between title baseline and top of axes (points)
-    )
+    #    fig_505_era5_temp_quadratic
+    #   figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+    if figure4_9 > 0:
+          ax.set_title(
+           f"Figure {figure4_9}: ERA5 Temperature with quadratic and linear fits",
+           loc="left",
+           x=-0.05,
+           fontsize=18,
+           pad=20,   # gap between title baseline and top of axes (points)
+          )
+    elif figure5_headline != "0":
+          ax.set_title(
+               figure5_headline,
+               loc="left",
+               x=-0.05,
+               fontsize=18,
+               pad=20,   # gap between title baseline and top of axes (points)
+              )
+    else:
+         ax.set_title(
+           f"Figure505_era5_temperature quadratic and linear fits",
+           loc="left",
+           x=-0.05,
+           fontsize=18,
+           pad=20,   # gap between title baseline and top of axes (points)
+          )
+
+
+
+
 
     # 505.200 x axis
     ax.set_xlabel("Year")
