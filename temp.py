@@ -115,6 +115,13 @@ def fig_504_era5_temp_last_365_days():
 
     # 504.24 last date
     latest_era5_date = data["date"].max()
+    temp_last_10_days = data["ano_91-20"].tail(10).mean() + figure505_offset
+    temp_last_30_days = data["ano_91-20"].tail(30).mean() + figure505_offset
+    temp_last_90_days = data["ano_91-20"].tail(90).mean() + figure505_offset
+    temp_last_180_days = data["ano_91-20"].tail(180).mean() + figure505_offset
+    temp_last_365_days = data["ano_91-20"].tail(365).mean() + figure505_offset
+
+
 
     plot_start_date = latest_era5_date - pd.DateOffset(years=1)
     plot_end_date = latest_era5_date + pd.Timedelta(days=135)
@@ -306,7 +313,7 @@ def fig_504_era5_temp_last_365_days():
     )
     # 504.124 green box for linear_formula
     ax.text(
-        0.3,
+        0.2,
         0.5,
         linear_formula,
         transform=ax.transAxes,
@@ -338,7 +345,7 @@ def fig_504_era5_temp_last_365_days():
     )
     # 504.134 purple box for quadratic_formula
     ax.text(
-        0.3,
+        0.2,
         0.70,
         quadratic_formula,
         transform=ax.transAxes,
@@ -350,31 +357,51 @@ def fig_504_era5_temp_last_365_days():
             "edgecolor": "purple",
             "boxstyle": "round,pad=0.4",
         },
-    )
+        )
 
-     # 504.250  line 14 (f"-0.4 Source"
-    text_below = (f"Source"
+
+    text_below1 = (f"{latest_era5_date:%Y-%m-%d} "
+        f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
+        f"  30d={temp_last_30_days:.3f}°C"
+        f"  90d={temp_last_90_days:.3f}°C"
+        f"  180d={temp_last_180_days:.3f}°C"
+        f"  last year={temp_last_365_days:.3f}°C "
+        )
+    
+
+    # 505.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
+    lry = -0.21
+    lrx = -0.06
+    ax.text(lrx, lry , text_below1, color="black", fontname="Arial", fontsize=12,
+            transform=ax.transAxes)
+
+
+
+    # 505.250  line 14 (f"-0.4 Source"
+    text_below2 = (f"Source"
                   f" https://sites.ecmwf.int/data/climatepulse/data/series/"
                   f" era5_daily_series_2t_global.csv"
                   f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
                 )
     # 505.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
-    lry = -0.21
     lrx = -0.06
-    ax.text(lrx, lry , text_below, color="black", fontname="Arial", fontsize=12,
+    lry = -0.26
+
+    ax.text(lrx, lry , text_below2, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
 
 
-    # 504.350  text_1_print_line(ax)
-    text_below = (f"    https://thomas1960.substack.com/      "
-                  # f"https://github.com/Boettcher1960/5_CO2_EEI_T   "
-                  f"  https://github.com/Boettcher1960                  version ={v}"
+    # 505.350  text_1_print_line(ax)
+    text_below3 = (f"     https://thomas1960.substack.com/ "
+                  f"   "
+                  f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
+                  f"                  version ={v}"
                   f"  ")
     
-    # 504.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
-    lry = -0.26
-    ax.text(-0.08, lry , text_below, color="black", fontname="Arial", fontsize=12,
+    # 505.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
+    lry = -0.32
+    ax.text(-0.08, lry , text_below3, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
 
@@ -1087,7 +1114,7 @@ def fig_505_era5_temp_quadratic():
        filename = "figure505_era5_temperature.png"
        dir1 = "/temp/"
        save_file(fig,dir1,filename)
-       
+
     if figure5_save > 2: 
        # os.makedirs(os.path.dirname(output_csv), exist_ok=True)
        # 505.    write to temp/era5.csv  output_csv = "temp/era5.csv"
