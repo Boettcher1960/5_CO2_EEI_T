@@ -1,5 +1,5 @@
 # main.py
-v = "5P43" # figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+v = "5P44" # figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

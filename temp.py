@@ -63,7 +63,7 @@ def convert_ceres_to_csv(input_file, output_file):
 # figure504 = 4 # 1=create ERA5 trailing 365-day temperature figure
 # figure504_days_linear_fit = 50 # use 30 days for quadratic fit
 #     figure504_days_linear_fit = 30
-# figure4_9 = 5 # write figure 9 and use the 48 month averaging
+# figure5_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
 def fig_504_era5_temp_last_365_days():
     """Plot the daily trailing 365-day ERA5 temperature average."""
@@ -247,7 +247,7 @@ def fig_504_era5_temp_last_365_days():
 
     ####################################################
     # 504.80 headline   print(f"Last ERA5 source date: {latest_era5_date:%Y-%m-%d}")
-    header = f"Figure {figure4_9}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    header = f"Figure {figure5_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
     # 504.85 print the headline
     ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                     transform=ax.transAxes)
@@ -998,9 +998,9 @@ def fig_505_era5_temp_quadratic():
     # 505.190 print the headline 
     #    fig_505_era5_temp_quadratic
     #   figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
-    if figure4_9 > 0:
+    if figure5_number > 0:
           ax.set_title(
-           f"Figure {figure4_9}: ERA5 Temperature with quadratic and linear fits",
+           f"Figure {figure5_number}: ERA5 Temperature with quadratic and linear fits",
            loc="left",
            x=-0.05,
            fontsize=18,

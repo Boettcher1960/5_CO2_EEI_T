@@ -1146,7 +1146,7 @@ def Figure_304():
 ###############################################################
 # figure504 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 # figure504_days_linear_fit = 350 # use 30 days for quadratic fit
-# figure4_9 = 6 # write figure 6 
+# figure5_number = 6 # write figure 6 
 # figure5_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
 #
 # save_file( fig , dir1 , filename )      /Desktop/save
@@ -1162,7 +1162,7 @@ def Figure_304():
 # figure505_offset = 0.90 # 0.91 ClimateCasino 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 # figure505_days_linear_fit = 720 # 10 years 3652, 1461, 1095, 720, 365,   1826
 # figure5_save = 5 # 0=no save 2=save png desktop    20 save all
-# figure4_9 = 6 # write figure 6 
+# figure5_number = 6 # write figure 6 
 #
 # save_file( fig , dir1 , filename )      /Desktop/save
 # save_csv( output_data,dir1,filename):   /Desktop/save

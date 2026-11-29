@@ -632,7 +632,7 @@ def fig_202_era5_temp_quadratic():
     # ax.set_title("The ERA5 temperature -4 years rolling average- is above the planetary boundary of 1.5 °C", fontsize=16)
     # 200.40 Build the headline with the averaging period and displayed year range.
     headline = (
-            f"Figure {figure4_9}: ERA5 quadratic and linear fit "
+            f"Figure {figure5_number}: ERA5 quadratic and linear fit "
             f"   years {x_anf} to {x_end}"
         )
     # 200.41 Specify the desired distance from the figure's top edge in points.
@@ -720,7 +720,7 @@ def fig_202_era5_temp_quadratic():
     plt.close(fig)
 
 # 404.10 make a separate new figure404 for
-#       figure4_9 = 9 # write figure 9 and use the 48 month averaging
+#       figure5_number = 9 # write figure 9 and use the 48 month averaging
 #       
 #        
 def fig_404_eei_quadratic():
@@ -872,7 +872,7 @@ def fig_404_eei_quadratic():
         0.02,
         0.98,
         (
-            f"Figure {figure4_9}: ({window_months}-month average)\n"
+            f"Figure {figure5_number}: ({window_months}-month average)\n"
             f"https://github.com/Boettcher1960/5_CO2_EEI_T      version  {v}"
         ),
         color="black",
@@ -905,9 +905,9 @@ def fig_404_eei_quadratic():
     )
 
     # 404.40 Build the headline with the averaging period and displayed year range.
-    # f"Figure {figure4_9}: ({window_months}-month average)\n"
+    # f"Figure {figure5_number}: ({window_months}-month average)\n"
     headline = (
-        f"Figure {figure4_9}: CERES Earth Energy Imbalance ({window_months}-month average) "
+        f"Figure {figure5_number}: CERES Earth Energy Imbalance ({window_months}-month average) "
         f"   years {x_anf} to {x_end}"
     )
 
