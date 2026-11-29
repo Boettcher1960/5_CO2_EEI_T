@@ -432,17 +432,15 @@ def fig_504_era5_temp_last_365_days():
     # figure5_save = 0 # 0=no save 2=save png desktop    9 save all
     # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
     #
-    dir1 = "/temp/"
+    dir1 = "temp/"
     if figure5_save > 1:
        filename = "figure504_era5_temp_last_365_days.png"
-       dir1 = "/temp/"
        save_file(fig,dir1,filename)
        output_path = save_root + dir1 + filename
 
     if figure5_save > 19:
        # output_plot = "temp/figure4_era5_temp_last_365_days.png"
        filename = "figure4_era5_temp_last_365_days.png"
-       dir1 = "/temp/"
        output_path = output_plot
        # fig.savefig(output_path, dpi=300, bbox_inches="tight")
        save_file(fig,dir1,filename)

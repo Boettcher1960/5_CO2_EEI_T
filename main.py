@@ -1,5 +1,5 @@
 # main.py
-v = "5P37" # save_csv( output_data,dir1,filename)
+v = "5P39" # save_csv( output_data,dir1,filename)
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -191,7 +191,7 @@ def save_png5(fig):
 # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 # output_plot = "temp/figure4_era5_temp_last_365_days.png"
 # filename = "figure4_era5_temp_last_365_days.png"
-# dir1 = "/temp/"
+# dir1 = "temp/"
 #
 def save_file(fig,dir1,filename):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
@@ -200,7 +200,8 @@ def save_file(fig,dir1,filename):
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     #
     if figure5_save > 19:
-       output_path = dir1 + filename
+       dir2 = "temp/"
+       output_path = dir2 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
