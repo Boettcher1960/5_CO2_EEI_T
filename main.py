@@ -1,5 +1,5 @@
 # main.py
-v = "5P39" # save_csv( output_data,dir1,filename)
+v = "5P40" # save_csv( output_data,dir1,filename)
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -193,7 +193,7 @@ def save_png5(fig):
 # filename = "figure4_era5_temp_last_365_days.png"
 # dir1 = "temp/"
 #
-def save_file(fig,dir1,filename):
+def save_file( fig , dir1 , filename ):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
     if figure5_save > 3:
         output_path = save_root + dir1 + filename
@@ -203,19 +203,23 @@ def save_file(fig,dir1,filename):
        dir2 = "temp/"
        output_path = dir2 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+
     # 
     if print_debug > 9:
-        print(f"main_205: save  {save_root} to {dir1}  {filename}   "  )
+        print(f"main_209: {figure5_save}save  {save_root} to {dir1}  {filename}   "  )
 
 # output_data.to_csv(output_csv, index=False, float_format="%.6f")
 def save_csv( output_data,dir1,filename):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
-    if figure5_save > 3:
+    if figure5_save > 2: # save csv to desktop
+        output_csv = save_root + dir1 + filename
+        output_data.to_csv(output_csv, index=False, float_format="%.6f")
+    if figure5_save > 12: # save csv to Dokumente python 
         output_csv = save_root + dir1 + filename
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
     
     if print_debug > 9:
-       print(f"main_215: save csv  {save_root} to {dir1}  {filename}   "  )
+       print(f"main_222: save csv  {save_root} to {dir1}  {filename}   "  )
 
 
 

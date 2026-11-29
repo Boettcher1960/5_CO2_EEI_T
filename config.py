@@ -25,11 +25,11 @@ figure504 = 1 #   5  1=create ERA5 trailing 365-day temperature figure
 figure504_days_linear_fit = 34 # use 30 days for quadratic fit
 
 figure4_9 = 6 # write figure 9 and use the 48 month averaging
-figure505 = 1461  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+figure505 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 figure505_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 figure505_days_linear_fit = 36 # 10 years 3652, 1461, 1095, 720, 365,   1826
-figure5_save = 55 # 0=no save 2=save png desktop    20 save all
-
+figure5_save = 5 # 0=no save 2=save png desktop  3=save csv  20 save all
+                 #      save 12=save png in temp  13=save csv  20 save all
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 
 # 8.5 configure the right axis legend 

@@ -1450,4 +1450,36 @@ path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 
 
+python modify:
+ax.annotate(
+        "Civilization evolved in stable\nclimate up to 1750 280ppm",
+        xy=(2,2), xycoords="data",
+        xytext=(3, 2), textcoords="data",
+        ha="center", va="center", fontsize=12, color="black",
+        bbox={"boxstyle": "round,pad=0.9,rounding_size=1.2",
+              "facecolor": "white", "edgecolor": c60,
+              "linewidth": 3, "alpha": 0.98},
+        arrowprops={"arrowstyle": "->", "color": c60, "lw": 3},
+        zorder=10,
+    )
+
+is x axis is a date like pd.Timestamp("2027-01-01"),
+
+
+ax.annotate(
+    "Civilization evolved in stable\nclimate up to 1750 280ppm",
+    xy=(pd.Timestamp("2027-01-01"), 2), xycoords="data",
+    xytext=(pd.Timestamp("2032-01-01"), 2), textcoords="data",
+    ha="center", va="center", fontsize=12, color="black",
+    bbox={"boxstyle": "round,pad=0.9,rounding_size=1.2",
+          "facecolor": "white", "edgecolor": c60,
+          "linewidth": 3, "alpha": 0.98},
+    arrowprops={"arrowstyle": "->", "color": c60, "lw": 3},
+    zorder=10,
+)
+
+make a textbox with text "year 2027" with an arrow pointing to 2027-01-01
+
+
+
 """

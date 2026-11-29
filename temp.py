@@ -202,7 +202,7 @@ def fig_504_era5_temp_last_365_days():
 
     ########################################
     # 504.59 size 13 inch wide 7 inch high
-    fig, ax = plt.subplots(figsize=(13, 7))
+    fig, ax = plt.subplots(figsize=(13, 8))
 
     ########
     # 504.60 a pink band for first days in 2027
@@ -359,7 +359,34 @@ def fig_504_era5_temp_last_365_days():
         },
         )
 
+   
+    ##########################################
+    # 504.136 texbox pointing to 2027
+    ax.annotate(
+        "will year 2027 reach 1.6°C",
+        xy=(
+            pd.Timestamp("2027-01-01"),
+            1.6 ,  # (y_504min + y_504max) / 2,
+        ),
+        xycoords="data",
+        xytext=(0.82, 0.30),
+        textcoords="axes fraction",
+        ha="center",
+        va="center",
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": "black",
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
 
+
+
+    ##########################################
+    # 504.150 text line 1 below the plot
     text_below1 = (f"{latest_era5_date:%Y-%m-%d} "
         f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
         f"  30d={temp_last_30_days:.3f}°C"
@@ -367,55 +394,51 @@ def fig_504_era5_temp_last_365_days():
         f"  180d={temp_last_180_days:.3f}°C"
         f"  last year={temp_last_365_days:.3f}°C "
         )
-    
-
-    # 505.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
+    # 504.154 line 1 below the plot   lry = -0.4     tr2y = -.26  tr4y = -.40
     lry = -0.21
     lrx = -0.06
     ax.text(lrx, lry , text_below1, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
-
-
-    # 505.250  line 14 (f"-0.4 Source"
+    ##########################################
+    # 504.160 text line 2 below the plot
     text_below2 = (f"Source"
                   f" https://sites.ecmwf.int/data/climatepulse/data/series/"
                   f" era5_daily_series_2t_global.csv"
                   f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
                 )
-    # 505.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
+    # 504.164 line 2 below the plot
     lrx = -0.06
     lry = -0.26
-
     ax.text(lrx, lry , text_below2, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
-
-
-    # 505.350  text_1_print_line(ax)
+    ##########################################
+    # 504.170 text line 3 below the plot
     text_below3 = (f"     https://thomas1960.substack.com/ "
                   f"   "
                   f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
                   f"                  version ={v}"
                   f"  ")
-    
-    # 505.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
+    # 504.174 text line 3
     lry = -0.32
     ax.text(-0.08, lry , text_below3, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
-
-
-
+    ##########################################
+    # 504.180
     ax.set_xlabel("Date")
     ax.set_ylabel("Temperature Anomaly (°C)")
+
     ax.set_xlim(plot_start_date, plot_end_date)
-    # 504.   scale the y axis
+    # 504.190   scale the y axis
     ax.set_ylim(y_504min, y_504max)
 
-    # 504.225 temperature band 1.5 to 2.0 °C
+    # 504.195 temperature band 1.5 to 2.0 °C
     ax.axhspan(1.5, 1.6, color="#2196D19A", alpha=0.06, zorder=0)
 
+    ##########################################
+    # 504.200 grid net
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m-%d"))
     ax.yaxis.set_major_locator(MultipleLocator(0.05))
@@ -424,38 +447,37 @@ def fig_504_era5_temp_last_365_days():
     ax.grid(True, which="major", alpha=0.3)
     ax.grid(True, which="minor", axis="y", alpha=0.15)
 
+    ##########################################
+    # 504.220 grey line for the latest era5 date
     ax.axvline(latest_era5_date, color="0.4", linestyle="--", linewidth=1)
+
+    ##########################################
+    # 504.230 the smal legend inside the plot
     ax.legend(loc="upper left")
     fig.autofmt_xdate()
     fig.tight_layout()
 
-    # figure5_save = 0 # 0=no save 2=save png desktop    9 save all
+     ##########################################
+    # 504.240 figure5_save = 0 # 0=no save 2=save png desktop    9 save all
     # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
     #
     dir1 = "temp/"
+    filename = "figure504_era5_temp_last_365_days.png"
     if figure5_save > 1:
-       filename = "figure504_era5_temp_last_365_days.png"
-       save_file(fig,dir1,filename)
-       output_path = save_root + dir1 + filename
+       save_file( fig , dir1 , filename )
+       # output_path = save_root + dir1 + filename
 
-    if figure5_save > 19:
-       # output_plot = "temp/figure4_era5_temp_last_365_days.png"
-       filename = "figure4_era5_temp_last_365_days.png"
-       output_path = output_plot
-       # fig.savefig(output_path, dpi=300, bbox_inches="tight")
-       save_file(fig,dir1,filename)
-
-
+    # 504.250 
     print(
         f"ERA5 source date: {latest_era5_date:%Y-%m-%d}; "
         f"Average temperature of the last 365 days: "
         f"{latest_365_day_average:.3f} °C"
     )
-    # print(f"Saved ERA5 365-day temperature plot to {output_path}")
+    # 504.260 
     plt.show()
-    # output_plot = "temp/figure4_era5_temp_last_365_days.png"
+    # 504.270
     plt.close(fig)
-
+    # 504.280.end
 
 
 
