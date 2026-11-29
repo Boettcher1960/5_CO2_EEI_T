@@ -363,15 +363,15 @@ def fig_504_era5_temp_last_365_days():
     ##########################################
     # 504.136 texbox pointing to 2027
     ax.annotate(
-        "will year 2027 reach 1.6°C",
+        "will 1.6°C\nbe reached\nend of 2026\n         ?",
         xy=(
             pd.Timestamp("2027-01-01"),
             1.6 ,  # (y_504min + y_504max) / 2,
         ),
         xycoords="data",
-        xytext=(0.82, 0.30),
+        xytext=(0.88, 0.70),
         textcoords="axes fraction",
-        ha="center",
+        ha="left", #  ha="center"
         va="center",
         bbox={
             "boxstyle": "round,pad=0.4",
@@ -383,6 +383,31 @@ def fig_504_era5_temp_last_365_days():
         zorder=15,
     )
 
+    ##########################################
+    # 504.140 texbox pointing to now 2026-11-26
+    #   f"{latest_era5_date:%Y-%m-%d} "
+    date141 = f"{latest_era5_date:%Y-%m-%d}"
+    text142 = f"latest date\n {latest_era5_date:%Y-%m-%d}"
+    ax.annotate(
+          text142,   # "latest date\n2026-11-28",
+          xy=(
+              pd.Timestamp(date141),  # pd.Timestamp("2026-11-28"),
+              1.57 ,  # (y_504min + y_504max) / 2,
+          ),
+          xycoords="data",
+          xytext=(0.88, 0.50),
+          textcoords="axes fraction",
+          ha="left", #  ha="center"
+          va="center",
+          bbox={
+              "boxstyle": "round,pad=0.4",
+              "facecolor": "white",
+              "edgecolor": "black",
+              "alpha": 0.95,
+          },
+          arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+          zorder=15,
+      )
 
 
     ##########################################
