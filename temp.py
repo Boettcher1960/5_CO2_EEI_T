@@ -872,12 +872,12 @@ def fig_505_era5_temp_quadratic():
     # 505.126  size of the figure 13 inch wide  7 inch high
     ########################################################
     fig, ax = plt.subplots(figsize=(13, 7))
-    
+    c501 = "#AA060EC9"
     # 505.127 upper legend  line1 and text for red curve 1
     ax.plot(
         average_plot_data["date"],
         average_plot_data["T_average"],
-        color="#b22222",
+        color=c501,
         linewidth=3, # for curve and legend
         label=f"Temperature moving average {rolling_rows } ",
     )
@@ -923,7 +923,7 @@ def fig_505_era5_temp_quadratic():
     )
 
     ########################################
-    # 505.141  purple quadratic_fit box1 text
+    # 505.141  purple quadratic_fit box1 text 0.1 
     quadratic_formula = (
         #f"T = {quadratic_year_coefficients[0]:.5f} * year² "
         #f"{quadratic_year_coefficients[1]:+.1f} * year "
@@ -936,7 +936,7 @@ def fig_505_era5_temp_quadratic():
     # 505.144   purple quadratic_fit box1 plot
     ax.text(
         0.55,  # x   0....1 right  
-        0.22,  # y   0....1 top    0.55
+        0.1,  # y   0....1 top    0.55
         quadratic_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -947,6 +947,8 @@ def fig_505_era5_temp_quadratic():
             "alpha": 0.9,
             "edgecolor": "purple",
             "boxstyle": "round,pad=0.4",
+            "linestyle": "--",      # <-- dashed border
+            "linewidth": 1.5,        # optional: thicker border
         },
     )
 
@@ -962,7 +964,7 @@ def fig_505_era5_temp_quadratic():
     # 505.154  green linear_formula box2 plot
     ax.text(
         0.55, # x   0....1 right  
-        0.1 , # y   0....1 top 
+        0.35 , # y   0....1 top 
         linear_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -973,6 +975,8 @@ def fig_505_era5_temp_quadratic():
             "alpha": 0.9,
             "edgecolor": "green",
             "boxstyle": "round,pad=0.4",
+            "linestyle": "--",      # <-- dashed border
+            "linewidth": 2,        # optional: thicker border
         },
     )
     ########################################
@@ -988,7 +992,7 @@ def fig_505_era5_temp_quadratic():
     # 505.164  orange linear2_formula box3 plot
     ax.text(
         0.55,  # x   0....1 right  0.02
-        0.35, # y   0....1 top    0.55
+        0.22, # y   0....1 top    0.55
         linear_fit2_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -999,6 +1003,8 @@ def fig_505_era5_temp_quadratic():
             "alpha": 0.9,
             "edgecolor": "orange",
             "boxstyle": "round,pad=0.4",
+            "linestyle": ":",      # <-- dashed border
+            "linewidth": 2.7,        # optional: thicker border
         },
     )
     ########################################
@@ -1019,22 +1025,23 @@ def fig_505_era5_temp_quadratic():
         transform=ax.transAxes,
         fontsize=12,
         va="top",
-        color="red",
+        color=c501,
         bbox={
             "facecolor": "white",
             "alpha": 0.9,
-            "edgecolor": "red",
+            "edgecolor": c501,
             "boxstyle": "round,pad=0.4",
+            "linewidth": 2.3,        # optional: thicker border
         },
     )
 
     ##########################################
     # 505.180 texbox pointing to 2.29°C record 2026-11-28\nHighest Temperature Anomaly
     ax.annotate(
-        "2.29°C record 2026-11-28\nHighest Temperature Anomaly",
+        "2.295°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
         xy=(
             pd.Timestamp("2026-11-28"),   # x   0....1 right
-            2.29,  # (y_504min + y_504max)
+            2.295,  # (y_504min + y_504max)
         ),
         xycoords="data",
         xytext=(
@@ -1043,7 +1050,7 @@ def fig_505_era5_temp_quadratic():
         textcoords="axes fraction",
         ha="left", #  ha="center"
         va="center", # va="center"
-        fontsize=14,
+        fontsize=12,
         color=c502, # color="pink"
         bbox={
             "boxstyle": "round,pad=0.4",
@@ -1056,9 +1063,65 @@ def fig_505_era5_temp_quadratic():
     )
 
     ##########################################
-    # 505.182 texbox pointing to 2026-11-18: 2.012 °C
+    # 505.182 texbox pointing to 2026-11-27: 2.286 °C
     ax.annotate(
-        "2.01°C     2026-11-18",
+        "2.286°C     2026-11-27",
+        xy=(
+            pd.Timestamp("2026-11-27"),   # x   0....1 right
+            2.286,  # (y_504min + y_504max)
+        ),
+        xycoords="data",
+        xytext=(
+            0.34,  # x   0....1 right
+            0.82), # y   0....1 top
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center", # va="center"
+        fontsize=12,
+        color=c502, # color="pink"
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": c502,
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
+
+    ##########################################
+    # 505.184 texbox pointing to 2026-11-25: 2.173 °C
+    ax.annotate(
+        "2.173°C     2026-11-25",
+        xy=(
+            pd.Timestamp("2026-11-25"),   # x   0....1 right
+            2.173,  # (y_504min + y_504max)
+        ),
+        xycoords="data",
+        xytext=(
+            0.34,  # x   0....1 right
+            0.74), # y   0....1 top
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center", # va="center"
+        fontsize=12,
+        color=c502, # color="pink"
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": c502,
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
+
+
+
+    ##########################################
+    # 505.188 texbox pointing to 2026-11-18: 2.012 °C
+    ax.annotate(
+        "2.01°C      2026-11-18",
         xy=(
             pd.Timestamp("2026-11-18"),   # x   0....1 right
             2.01,  # (y_504min + y_504max)
