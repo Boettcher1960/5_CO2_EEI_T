@@ -1028,6 +1028,63 @@ def fig_505_era5_temp_quadratic():
         },
     )
 
+    ##########################################
+    # 505.180 texbox pointing to 2.29°C record 2026-11-28\nHighest Temperature Anomaly
+    ax.annotate(
+        "2.29°C record 2026-11-28\nHighest Temperature Anomaly",
+        xy=(
+            pd.Timestamp("2026-11-28"),   # x   0....1 right
+            2.29,  # (y_504min + y_504max)
+        ),
+        xycoords="data",
+        xytext=(
+            0.34,  # x   0....1 right
+            0.92), # y   0....1 top
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center", # va="center"
+        fontsize=14,
+        color=c502, # color="pink"
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": c502,
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
+
+    ##########################################
+    # 505.182 texbox pointing to 2026-11-18: 2.012 °C
+    ax.annotate(
+        "2.01°C     2026-11-18",
+        xy=(
+            pd.Timestamp("2026-11-18"),   # x   0....1 right
+            2.01,  # (y_504min + y_504max)
+        ),
+        xycoords="data",
+        xytext=(
+            0.34,  # x   0....1 right
+            0.66), # y   0....1 top
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center", # va="center"
+        fontsize=12,
+        color=c502, # color="pink"
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": c502,
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
+
+
+
+
 
     ###############################################################
     # 505.190 print the headline 
@@ -1235,7 +1292,7 @@ def fig_505_era5_temp_quadratic():
 
     plt.show()
     save_png5(fig)
-    
+
     if print_debug > 5:
            print(f"temp_1239: end of figure505_era5_temperature.png ")
 

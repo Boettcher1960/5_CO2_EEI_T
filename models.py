@@ -1486,6 +1486,24 @@ fig_505_era5_temp_quadratic
 to plot the last 14 temeratures in the plot as red dots with a legend "temperatre the last 14 days"
 and print the values of the last 14 day each in a row
 
+update
+fig_505_era5_temp_quadratic
+write the text in pink with texsize 18
+ "2.29°C record 2026-11-28"
+
+
+2026-11-17: 1.980 °C
+2026-11-18: 2.012 °C
+2026-11-19: 2.070 °C
+2026-11-20: 2.138 °C
+2026-11-21: 2.180 °C
+2026-11-22: 2.242 °C
+2026-11-23: 2.252 °C
+2026-11-24: 2.204 °C
+2026-11-25: 2.173 °C
+2026-11-26: 2.205 °C
+2026-11-27: 2.286 °C
+2026-11-28: 2.295 °C
 
 
 """

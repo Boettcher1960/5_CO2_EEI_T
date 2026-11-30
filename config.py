@@ -364,7 +364,7 @@ lr7y = 0.034
 
 # Figure size
 scale_mode = 10 # other values are not used
-print_debug = 8 # print some items 
+print_debug = 18 # print some items 
 
 
 
