@@ -1,5 +1,5 @@
 # main.py
-v = "5P50" # 2026-11-28  Average temperature of the last   1 day : 2.295 °C
+v = "5P52" # 2026-11-28  Average temperature of the last   1 day : 2.295 °C
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -379,8 +379,11 @@ def main():
         fig_404_eei_quadratic()
     if figure504 > 0:   # one figure 504 ERA5 trailing 365-day temperature
         fig_504_era5_temp_last_365_days()
+
+
     if figure505 > 1:    # one figure 5 era5 temperature
         fig_505_era5_temp_quadratic()
+
 
     
 

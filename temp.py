@@ -1174,46 +1174,52 @@ def fig_505_era5_temp_quadratic():
     # fig.tight_layout(rect=(0, 0.08, 1, 0.94))
     # fig.savefig(output_plot, dpi=300, bbox_inches="tight")
     # print("temp_1054 why no print? ")
-    print(f"Last ERA5 source date: {latest_era5_date:%Y-%m-%d}")
-    print(f"Average temperature of the last   1 day : {latest_era5_temp:.3f} °C")
-    print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
-    print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
-    print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
-    print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
-    print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
-    print("Temperatures for the last 14 days:")
-    for row in last_14_days.itertuples(index=False):
-        print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
-    print()
-    print(
-        "Figure 505 quadratic fit: "
-        f"T = {quadratic_year_coefficients[0]:.9f} year^2 "
-        f"{quadratic_year_coefficients[1]:+.9f} year "
-        f"{quadratic_year_coefficients[2]:+.9f}; R² = {quadratic_r_squared:.6f}"
-         )
-    print(f"Figure 505 quadratic formula: {quadratic_formula.replace(chr(10), '; ')}")
-    print(f"year_pass_1C7_quadratic: {year_pass_1C7_quadratic:.3f}")
-    print(f"year_pass_2C_quadratic: {year_pass_2C_quadratic:.3f}")
-    print(f"year_pass_2C5_quadratic: {year_pass_2C5_quadratic:.3f}")
-    print()           
-
-    print(f"Figure 505 linear formula: {linear_formula.replace(chr(10), '; ')}")
-    print(
-        "Figure 505 linear fit: "
-        f"T = {linear_year_coefficients[0]:.9f} year "
-        f"{linear_year_coefficients[1]:+.9f}; R² = {linear_r_squared:.6f}"
-        )
-    print(f"year_pass_2C_linear: {year_pass_2C_linear:.3f}")
-    
-    print(
-        f"Figure 505 linear fit2 ({len(linear_fit2_data)} rows): "
-        f"T = {linear_fit2_year_coefficients[0]:.9f} year "
-        f"{linear_fit2_year_coefficients[1]:+.9f}; "
-        f"R² = {linear_fit2_r_squared:.6f}"
-        )
-     # calculate the decadial temperature change
-    print(f"temp_linear2_decade: {temp_linear2_decade:.3f} °C per decade")
-    print(f"year_pass_2C_linear2: {year_pass_2C_linear2:.3f}")
+    if print_debug > 10:
+       print(f"Last ERA5 source date: {latest_era5_date:%Y-%m-%d}")
+       print(f"Average temperature of the last   1 day : {latest_era5_temp:.3f} °C")
+    if print_debug > 11:
+       print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
+       print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
+       print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
+       print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
+       print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
+       print("Temperatures for the last 14 days:")
+    if print_debug > 12:
+       for row in last_14_days.itertuples(index=False):
+           print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
+    if print_debug > 9:
+       print()
+       print(
+           "Figure 505 quadratic fit: "
+           f"T = {quadratic_year_coefficients[0]:.9f} year^2 "
+           f"{quadratic_year_coefficients[1]:+.9f} year "
+           f"{quadratic_year_coefficients[2]:+.9f}; R² = {quadratic_r_squared:.6f}"
+            )
+    if print_debug > 10:
+       print()
+       print(f"Figure 505 quadratic formula: {quadratic_formula.replace(chr(10), '; ')}")
+       print(f"year_pass_1C7_quadratic: {year_pass_1C7_quadratic:.3f}")
+       print(f"year_pass_2C_quadratic: {year_pass_2C_quadratic:.3f}")
+       print(f"year_pass_2C5_quadratic: {year_pass_2C5_quadratic:.3f}")
+       print()           
+    if print_debug > 9:
+       print(f"Figure 505 linear formula: {linear_formula.replace(chr(10), '; ')}")
+       print(
+          "Figure 505 linear fit: "
+           f"T = {linear_year_coefficients[0]:.9f} year "
+           f"{linear_year_coefficients[1]:+.9f}; R² = {linear_r_squared:.6f}"
+           )
+       print(f"year_pass_2C_linear: {year_pass_2C_linear:.3f}")
+    if print_debug > 9:
+       print(
+           f"Figure 505 linear fit2 ({len(linear_fit2_data)} rows): "
+           f"T = {linear_fit2_year_coefficients[0]:.9f} year "
+           f"{linear_fit2_year_coefficients[1]:+.9f}; "
+           f"R² = {linear_fit2_r_squared:.6f}"
+           )
+        # calculate the decadial temperature change
+       print(f"temp_linear2_decade: {temp_linear2_decade:.3f} °C per decade")
+       print(f"year_pass_2C_linear2: {year_pass_2C_linear2:.3f}")
     
 
     if figure5_save > 2:
@@ -1229,4 +1235,8 @@ def fig_505_era5_temp_quadratic():
 
     plt.show()
     save_png5(fig)
+    
+    if print_debug > 5:
+           print(f"temp_1239: end of figure505_era5_temperature.png ")
+
     plt.close(fig)
