@@ -581,6 +581,10 @@ def fig_505_era5_temp_quadratic():
     # temp_last_1_day = data["date"].max()
     # 505.27 interface the lastest temperature value figure505_offset = 0.91
     latest_era5_temp = data["ano_91-20"].iloc[-1] + figure505_offset
+    last_14_days = data.tail(14).copy()
+    last_14_days["temperature"] = (
+        last_14_days["ano_91-20"] + figure505_offset
+    )
     temp_last_10_days = data["ano_91-20"].tail(10).mean() + figure505_offset
     temp_last_30_days = data["ano_91-20"].tail(30).mean() + figure505_offset
     temp_last_90_days = data["ano_91-20"].tail(90).mean() + figure505_offset
@@ -865,17 +869,28 @@ def fig_505_era5_temp_quadratic():
     average_plot_data = data.loc[data["T_average"].notna()]
     
     #######################################################
-    # 505.127  size of the figure 13 inch wide  7 inch high
+    # 505.126  size of the figure 13 inch wide  7 inch high
     ########################################################
     fig, ax = plt.subplots(figsize=(13, 7))
     
-    # 505.131 upper legend  line1 and text for red curve 1
+    # 505.127 upper legend  line1 and text for red curve 1
     ax.plot(
         average_plot_data["date"],
         average_plot_data["T_average"],
         color="#b22222",
         linewidth=3, # for curve and legend
         label=f"Temperature moving average {rolling_rows } ",
+    )
+    #######################################################
+    # 505.130  plot the last 14 days 
+    c502 = "#DD14C9CB"
+    ax.scatter(
+        last_14_days["date"],
+        last_14_days["temperature"],
+        color=c502,    # color="red"
+        marker="o",
+        zorder=5,
+        label="Temperature over the last 14 days",
     )
 
     # 505.132  upper legend  line2 and text for purple quadratic_fit
@@ -920,7 +935,7 @@ def fig_505_era5_temp_quadratic():
     # 505.144   purple quadratic_fit box1 plot
     ax.text(
         0.02, # x value
-        0.77, # y value
+        0.75, # y value
         quadratic_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -945,8 +960,8 @@ def fig_505_era5_temp_quadratic():
     )
     # 505.154  green linear_formula box2 plot
     ax.text(
-        0.5, # x value
-        0.77, # y value
+        0.57, # x value
+        0.15, # y value
         linear_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -972,7 +987,7 @@ def fig_505_era5_temp_quadratic():
     # 505.164  orange linear2_formula box3 plot
     ax.text(
         0.02,
-        0.6,
+        0.55,
         linear_fit2_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -997,7 +1012,7 @@ def fig_505_era5_temp_quadratic():
     )
     # 505.172  red box4 plot
     ax.text(
-        0.5,
+        0.36,
         0.95,
         red_box,
         transform=ax.transAxes,
@@ -1165,6 +1180,9 @@ def fig_505_era5_temp_quadratic():
     print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
     print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
     print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
+    print("Temperatures for the last 14 days:")
+    for row in last_14_days.itertuples(index=False):
+        print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
     print()
     print(
         "Figure 505 quadratic fit: "

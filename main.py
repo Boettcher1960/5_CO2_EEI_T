@@ -1,5 +1,5 @@
 # main.py
-v = "5P45" # 2026-11-28  Average temperature of the last   1 day : 2.295 °C
+v = "5P47" # 2026-11-28  Average temperature of the last   1 day : 2.295 °C
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

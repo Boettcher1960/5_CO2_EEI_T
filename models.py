@@ -1481,5 +1481,11 @@ ax.annotate(
 make a textbox with text "year 2027" with an arrow pointing to 2027-01-01
 
 
+update
+fig_505_era5_temp_quadratic
+to plot the last 14 temeratures in the plot as red dots with a legend "temperatre the last 14 days"
+and print the values of the last 14 day each in a row
+
+
 
 """
