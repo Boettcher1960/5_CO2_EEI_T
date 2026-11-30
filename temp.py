@@ -900,7 +900,7 @@ def fig_505_era5_temp_quadratic():
         color="purple",
         linestyle="--", # dashed
         linewidth=2.5,
-        label=f"Quadratic fit2 since {x_anf}",
+        label=f"Quadratic fit3 since {x_anf}",
     )
     # 505.133  upper legend  line3 and text for green linear_fit
     ax.plot(
@@ -919,7 +919,7 @@ def fig_505_era5_temp_quadratic():
         color="orange",
         linestyle=":",
         linewidth=2.5,
-        label=f"Linear fit3 last {figure505_days_linear_fit} days",
+        label=f"Linear fit2 last {figure505_days_linear_fit} days",
     )
 
     ########################################
@@ -929,9 +929,9 @@ def fig_505_era5_temp_quadratic():
         #f"{quadratic_year_coefficients[1]:+.1f} * year "
         #f"{quadratic_year_coefficients[2]:+.1f} °C\n"
         # f"Quadratic fit   R² = {quadratic_r_squared:.4f}"
-        f"Quadratic fit2 uses all ERA5 data since {x_anf}."
+        f"Quadratic fit3 uses all ERA5 data since {x_anf}."
         f"\n"
-        f"Quadratic fit2 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
+        f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
     # 505.144   purple quadratic_fit box1 plot
     ax.text(
@@ -981,9 +981,9 @@ def fig_505_era5_temp_quadratic():
         #f"T = {linear_fit2_year_coefficients[0]:.5f} * year "
         #f"{linear_fit2_year_coefficients[1]:+.1f} °C   R² = {linear_fit2_r_squared:.4f}"
         #f"\n"
-        f"Linear fit3 uses last {len(linear_fit2_data)} days => {temp_linear2_decade:.2f}°C /decade"
+        f"Linear fit2 uses last {len(linear_fit2_data)} days => {temp_linear2_decade:.2f}°C /decade"
         f"\n"
-        f"Linear fit3 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
+        f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
     )
     # 505.164  orange linear2_formula box3 plot
     ax.text(
