@@ -1,5 +1,5 @@
 # main.py
-v = "5P47" # 2026-11-28  Average temperature of the last   1 day : 2.295 °C
+v = "5P48" # 2026-11-28  Average temperature of the last   1 day : 2.295 °C
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -179,52 +179,68 @@ def save_png1(fig):
     if print_debug > 9:
         print(f"main_179: saved figure {figure100} to {path}")
 
-def save_png5(fig):
-    filename = "figure_5_EEI"
-    path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-    fig.savefig(path2, dpi=300, bbox_inches="tight")
-    if print_debug > 9:
-        print(f"main_186: saved figure_5 to {path2}")
 
 
-# figure5_save = 0 # 0=no save 2=save png desktop    9 save all 
-# save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-# output_plot = "temp/figure4_era5_temp_last_365_days.png"
-# filename = "figure4_era5_temp_last_365_days.png"
-# dir1 = "temp/"
-#
+####################################################################
+# save_file( fig , dir1 , filename ):
+####################################################################
+# figure5_save =  0=no save 4=save png desktop   5=save csv  20 save all
+#                          14=save png in temp  15=save csv  20 save all
+# save_root = f"/Users/thomasboettcher/Desktop/save"  
+# save_dir  = f"temp/"    dir1 = "temp/"
+# filename  = "figure4_era5_temp_last_365_days.png"
+#####################################################################
 def save_file( fig , dir1 , filename ):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
     if figure5_save > 3:
         output_path = save_root + dir1 + filename
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     #
-    if figure5_save > 19:
-       dir2 = "temp/"
-       output_path = dir2 + filename
+    if figure5_save > 13:
+       output_path = dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
-
     # 
     if print_debug > 9:
-        print(f"main_209: {figure5_save}save  {save_root} to {dir1}  {filename}   "  )
+        print(f"main_207: {figure5_save}save  {save_root} to {dir1}  {filename}   save_file "  )
 
-# output_data.to_csv(output_csv, index=False, float_format="%.6f")
-def save_csv( output_data,dir1,filename):
+
+####################################################################
+# save_csv( output_data , dir1 , filename ):
+####################################################################
+# figure5_save =  0=no save 4=save png desktop   5=save csv  20 save all
+#                          14=save png in temp  15=save csv  20 save all
+# save_root = f"/Users/thomasboettcher/Desktop/save"  
+# filename = "ERA5.csv"
+# dir1     = save_dir # = f"temp/" 
+# filename = "ERA5.csv"
+#####################################################################
+def save_csv( output_data , dir1 , filename ):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
-    if figure5_save > 2: # save csv to desktop
+    if figure5_save > 4: # save csv to desktop
         output_csv = save_root + dir1 + filename
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
-    if figure5_save > 12: # save csv to Dokumente python 
-        output_csv = save_root + dir1 + filename
+    if figure5_save > 14: # save csv to Dokumente python 
+        output_csv =  dir1 + filename
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
-    
     if print_debug > 9:
-       print(f"main_222: save csv  {save_root} to {dir1}  {filename}   "  )
+       print(f"main_222: save csv  {save_root} to {dir1}  {filename}   save_csv "  )
 
 
 
+####################################################################
+# save_png5(fig):  /Users/thomasboettcher/Desktop/figure_5_EEI.png
+def save_png5(fig):
+    filename = "figure_5_EEI"
+    path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+    fig.savefig(path2, dpi=300, bbox_inches="tight")
+    if print_debug > 9:
+        print(f"main_237: saved figure_5 to desktop {path2}")
 
 
+
+####################################################################
+# main_figure_1():  # make one figure only
+####################################################################
 def main_figure_1():  # make one figure only
     """Main execution function"""
     global figure100

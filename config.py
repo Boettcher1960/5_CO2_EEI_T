@@ -30,9 +30,10 @@ figure5_headline = "0"
 figure505 = 365  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 figure505_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 figure505_days_linear_fit = 100 # 10 years 3652, 1461, 1095, 720, 365,   1826
-figure5_save = 25 # 0=no save 2=save png desktop  3=save csv  20 save all
-                 #      save 12=save png in temp  13=save csv  20 save all
+figure5_save = 4 # 0=no save 4=save png desktop    5=save csv  20 save all
+                #        save 14=save png in temp  15=save csv  20 save all
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+save_dir = f"temp/" 
 
 # 8.5 configure the right axis legend 
 yr_60  = 60  # 60 50 (0=no right yaxis) 60 * 4 = 240 pixel to the right

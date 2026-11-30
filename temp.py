@@ -890,7 +890,7 @@ def fig_505_era5_temp_quadratic():
         color=c502,    # color="red"
         marker="o",
         zorder=5,
-        label="Temperature over the last 14 days",
+        label="Temperature the last 14 days",
     )
 
     # 505.132  upper legend  line2 and text for purple quadratic_fit
@@ -900,7 +900,7 @@ def fig_505_era5_temp_quadratic():
         color="purple",
         linestyle="--", # dashed
         linewidth=2.5,
-        label=f"Quadratic fit ERA5",
+        label=f"Quadratic fit2 since {x_anf}",
     )
     # 505.133  upper legend  line3 and text for green linear_fit
     ax.plot(
@@ -909,7 +909,7 @@ def fig_505_era5_temp_quadratic():
         color="#228B22",
         linestyle="--",
         linewidth=2.5,
-        label=f"Linear fit ",
+        label=f"Linear fit1 since {x_anf}",
     )
 
     # 505.134  upper legend  line4 and text for orange linear_fit2
@@ -919,23 +919,24 @@ def fig_505_era5_temp_quadratic():
         color="orange",
         linestyle=":",
         linewidth=2.5,
-        label=f"Linear fit ({figure505_days_linear_fit} days)",
+        label=f"Linear fit3 last {figure505_days_linear_fit} days",
     )
 
     ########################################
     # 505.141  purple quadratic_fit box1 text
     quadratic_formula = (
-        f"T = {quadratic_year_coefficients[0]:.5f} * year² "
-        f"{quadratic_year_coefficients[1]:+.1f} * year "
-        f"{quadratic_year_coefficients[2]:+.1f} °C\n"
-        f"Quadratic fit   R² = {quadratic_r_squared:.4f}"
+        #f"T = {quadratic_year_coefficients[0]:.5f} * year² "
+        #f"{quadratic_year_coefficients[1]:+.1f} * year "
+        #f"{quadratic_year_coefficients[2]:+.1f} °C\n"
+        # f"Quadratic fit   R² = {quadratic_r_squared:.4f}"
+        f"Quadratic fit2 uses all ERA5 data since {x_anf}."
         f"\n"
-        f"The quadratic fit breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
+        f"Quadratic fit2 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
     # 505.144   purple quadratic_fit box1 plot
     ax.text(
-        0.02, # x value
-        0.75, # y value
+        0.55,  # x   0....1 right  
+        0.22,  # y   0....1 top    0.55
         quadratic_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -952,16 +953,16 @@ def fig_505_era5_temp_quadratic():
     ########################################
     # 505.151  green linear_formula box2 text
     linear_formula = (
-        f"T = {linear_year_coefficients[0]:.4f} * year "
-        f"{linear_year_coefficients[1]:+.1f} °C     R² = {linear_r_squared:.4f}\n"
-        f"Linear fit all daily ERA5 data since {x_anf} are used"
+        #f"T = {linear_year_coefficients[0]:.4f} * year "
+        #f"{linear_year_coefficients[1]:+.1f} °C     R² = {linear_r_squared:.4f}\n"
+        f"Linear fit1 uses all ERA5 data since {x_anf}."
         f"\n"
-        f"The linear fit breaches 2°C in the year {year_pass_2C_linear:.1f}"
+        f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
     # 505.154  green linear_formula box2 plot
     ax.text(
-        0.57, # x value
-        0.15, # y value
+        0.55, # x   0....1 right  
+        0.1 , # y   0....1 top 
         linear_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -977,17 +978,17 @@ def fig_505_era5_temp_quadratic():
     ########################################
     # 505.161  orange linear2_formula box3 text
     linear_fit2_formula = (
-        f"T = {linear_fit2_year_coefficients[0]:.5f} * year "
-        f"{linear_fit2_year_coefficients[1]:+.1f} °C   R² = {linear_fit2_r_squared:.4f}"
+        #f"T = {linear_fit2_year_coefficients[0]:.5f} * year "
+        #f"{linear_fit2_year_coefficients[1]:+.1f} °C   R² = {linear_fit2_r_squared:.4f}"
+        #f"\n"
+        f"Linear fit3 uses last {len(linear_fit2_data)} days => {temp_linear2_decade:.2f}°C /decade"
         f"\n"
-        f"Linear fit2 {len(linear_fit2_data)} days => decadial warming = {temp_linear2_decade:.2f}°C"
-        f"\n"
-        f"The linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
+        f"Linear fit3 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
     )
     # 505.164  orange linear2_formula box3 plot
     ax.text(
-        0.02,
-        0.55,
+        0.55,  # x   0....1 right  0.02
+        0.35, # y   0....1 top    0.55
         linear_fit2_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -1008,12 +1009,12 @@ def fig_505_era5_temp_quadratic():
         f"\n"
         f"{temp_last_365_days:.3f} °C is the average temperature the last 365 days."
         f"\n"
-        f"The red curve below is the {figure505} days moving average."
+        f"The red curve above is the {figure505} day moving average."
     )
     # 505.172  red box4 plot
     ax.text(
-        0.36,
-        0.95,
+        0.02,  # x   0....1 right
+        0.15,  # y   0....1 top
         red_box,
         transform=ax.transAxes,
         fontsize=12,
@@ -1215,27 +1216,16 @@ def fig_505_era5_temp_quadratic():
     print(f"year_pass_2C_linear2: {year_pass_2C_linear2:.3f}")
     
 
-    if figure5_save > 1:
+    if figure5_save > 2:
+       dir1 = save_dir # = f"temp/" 
        filename = "figure505_era5_temperature.png"
-       dir1 = "/temp/"
-       save_file(fig,dir1,filename)
+       save_file( fig, dir1 , filename )
 
-    if figure5_save > 2: 
-       # os.makedirs(os.path.dirname(output_csv), exist_ok=True)
-       # 505.    write to temp/era5.csv  output_csv = "temp/era5.csv"
-       # output_data.to_csv(output_csv, index=False, float_format="%.6f")
-       dir1 = "/temp/"
-       filename = "era5.csv"
-       save_csv( output_data, dir1 , filename )
-       
-    
-    if figure5_save > 19:
-       #          output_csv = "temp/era5.csv"
-       #          output_plot = "temp/figure5_era5_temperature.png"
-       filename = "figure5_era5_temperature.png"
-       dir1 = "/temp/"
-       save_file(fig,dir1,filename)
-       fig.savefig(output_plot, dpi=300, bbox_inches="tight")
+    if figure5_save > 4:
+       dir1 = save_dir # = f"temp/" 
+       filename = "ERA5.csv"
+       save_csv( output_data , dir1 , filename )
+
 
     plt.show()
     save_png5(fig)
