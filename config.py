@@ -21,13 +21,13 @@ figure303 = 0 # 3 , 4
               # for figure303 = 4 make linear x axis and plot in Rovang_figure_2.png
 figure404 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
               # -------------------- 
-figure504 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
-figure504_days_linear_fit = 180 # use 30 days for quadratic fit
+figure504 = 5 #   5  1=create ERA5 trailing 365-day temperature figure
+figure504_days_linear_fit = 110 # use 30 days for quadratic fit
 figure5_number = 0 # write figure 9 and use the 48 month averaging
-figure5_headline = "2.295°C is the new daily Temperature Anomaly record, on November 28, 2026"
+figure5_headline = "2.295°C is the new daily Temperature Anomaly record, on November 28, 2026 - figure 4"
 #figure5_headline = "0"
 
-figure505 = 365  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+figure505 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 figure505_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 figure505_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 figure5_save = 4 # 0=no save 4=save png desktop    5=save csv  20 save all
