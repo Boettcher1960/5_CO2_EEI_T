@@ -919,6 +919,25 @@ def T_73(t):
 #########################################################
 # 74   plot74_GIS_T   GISS   Hansen temperature #########
 #########################################################
+#
+# 74.1 goto https://data.giss.nasa.gov/gistemp/zonal_means/  
+#  only 2026.3 data 
+# 74.2 set plot Type = Time series
+# 74.3 set Base Period 1880 1920
+# 74.4 select download txt
+#         12-month global means vs 1880-1920
+#         Years (12 month running mean) 
+#         copy and paste to 
+# 74.5 read_csv/74_GISS_2026_04.txt
+# 74.6 select download csv
+#      download global.csv copy to 
+# 74.7 read_csv/74_GISS_2026_04.csv
+#      change old headline    12-month global means vs 1880-1920
+#                              Year,Global Mean
+# 74.8 new headline Year74,GIS_temp
+#
+#
+#
 # best read_csv/_74_gis_temperature.csv
 # https://data.giss.nasa.gov/gistemp/ 
 # https://data.giss.nasa.gov/gistemp/gmsta/
