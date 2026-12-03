@@ -562,9 +562,9 @@ def load_co2_mauna_loa(x_anf, x_end): # 22.2 define the mauna loa CO2 data
     return df
 
 # plot74_GIS_T
-def load74_gis_temperature():
+def not_used_load74_gis_temperature():
     """Load GIS temperature data"""
-    return pd.read_csv("read_csv/_74_gis_temperature.csv")
-
+    return pd.read_csv("read_csv/74_GISS_2026_04.csv")
+    # return pd.read_csv("read_csv/_74_gis_temperature.csv")
 
 

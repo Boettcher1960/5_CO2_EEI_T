@@ -952,7 +952,8 @@ def T_73(t):
 # data_processing.py line 560 plot74_GIS_T
 def load74_gis_T():
     """Load GIS temperature data"""
-    return pd.read_csv("read_csv/_74_gis_temperature.csv")
+    return pd.read_csv("read_csv/74_GISS_2026_04.csv")
+    # return pd.read_csv("read_csv/_74_gis_temperature.csv")
 #
 # 2026.10.22 plots plot74_GIS_T = 2
 

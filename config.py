@@ -298,8 +298,8 @@ y_72min = 0
 y_72max = 6 # 
 y_73min = 0
 y_73max = 6 # 
-y_74min = 0.5  # for GIS Temperature 
-y_74max = 2.5  # 1.6 for GIS Temperature 
+y_74min = -0.3  # for GIS Temperature 
+y_74max = 2.2  # 1.6 for GIS Temperature 
 y_75min = 0.5 #  Temperature  
 y_75max = 2.5   #  Temperature 
 y_76min = 0 #  Temperature  
@@ -328,8 +328,8 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 2005   # 2005   2000
-x_end = 2035   # 2028   2065
+x_anf = 1880   # 2005   2000
+x_end = 2027   # 2028   2065
 
 # XLO, XHI = 125, 1500
 

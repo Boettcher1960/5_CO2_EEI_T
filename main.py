@@ -1,5 +1,5 @@
 # main.py
-v = "5P58" # old 74 GIS temperature
+v = "5P59" # new 74 GIS temperature up to 2026 04
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
