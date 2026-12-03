@@ -1,7 +1,8 @@
 # main.py
-v = "5P55" # 2.295°C is the new daily Temperature Anomaly record, on November 28, 2026"
+v = "5P56" # 2.295°C is the new daily Temperature Anomaly record, on November 28, 2026"
 #
 # https://github.com/Boettcher1960/5_CO2_EEI_T
+#
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
 # https://drtomharris.substack.com/p/the-great-decoupling-how-ocean-stratification
 # http://www.ocean.iap.ac.cn/ftp/images_files/Stratification_global_time_series.txt
@@ -9,9 +10,11 @@ v = "5P55" # 2.295°C is the new daily Temperature Anomaly record, on November 2
 # https://www.nature.com/articles/s43247-026-03427-w#
 # https://bsky.app/profile/thomas-boettcher.bsky.social/post/3miz5mmll3k2z
 #
-#   ok  Average temperature of the last 1 day : 2.159 °C
-#         1.259000 + 0.9 =  2.159000
-#   bug Average temperature of the last 1 day : 2.242 °C in 5P23
+# andrew dessler python for perciptation
+#    https://github.com/aedessler/precipitable-water
+#
+#  
+#
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -21,6 +24,8 @@ import sys
 
 # Import modules
 from temp import *
+#from temp import fig_504_era5_temp_last_365_days
+#from temp import fig_505_era5_temp_quadratic
 from config import *
 from data_processing import *
 from models import *

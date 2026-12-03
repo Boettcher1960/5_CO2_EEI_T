@@ -14,14 +14,15 @@ from urllib.request import urlopen
 
 # Import modules
 from main import *
+from main import save_file
+from main import save_png5
+
 from config import *
 from data_processing import *
 from models import *
 from plotting import *
 from text import *
 from Rovang import *
-
-
 
 
 
@@ -509,6 +510,7 @@ def fig_504_era5_temp_last_365_days():
     filename = "figure504_era5_temp_last_365_days.png"
     if figure5_save > 1:
        save_file( fig , dir1 , filename )
+
        # output_path = save_root + dir1 + filename
 
     # 504.250 
@@ -1036,9 +1038,9 @@ def fig_505_era5_temp_quadratic():
     )
 
     ##########################################
-    # 505.180 texbox pointing to 2.29°C record 2026-11-28\nHighest Temperature Anomaly
+    # 505.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
     ax.annotate(
-        "2.295°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
+        "2.30°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
         xy=(
             pd.Timestamp("2026-11-28"),   # x   0....1 right
             2.295,  # (y_504min + y_504max)
@@ -1062,36 +1064,12 @@ def fig_505_era5_temp_quadratic():
         zorder=15,
     )
 
-    ##########################################
-    # 505.182 texbox pointing to 2026-11-27: 2.286 °C
-    ax.annotate(
-        "2.286°C     2026-11-27",
-        xy=(
-            pd.Timestamp("2026-11-27"),   # x   0....1 right
-            2.286,  # (y_504min + y_504max)
-        ),
-        xycoords="data",
-        xytext=(
-            0.34,  # x   0....1 right
-            0.82), # y   0....1 top
-        textcoords="axes fraction",
-        ha="left", #  ha="center"
-        va="center", # va="center"
-        fontsize=12,
-        color=c502, # color="pink"
-        bbox={
-            "boxstyle": "round,pad=0.4",
-            "facecolor": "white",
-            "edgecolor": c502,
-            "alpha": 0.95,
-        },
-        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
-        zorder=15,
-    )
+   
 
     ##########################################
-    # 505.184 texbox pointing to 2026-11-25: 2.173 °C
-    ax.annotate(
+    # 505.182 texbox pointing to 2026-11-25: 2.173 °C
+    if print_debug > 31: 
+       ax.annotate(
         "2.173°C     2026-11-25",
         xy=(
             pd.Timestamp("2026-11-25"),   # x   0....1 right
@@ -1119,17 +1097,17 @@ def fig_505_era5_temp_quadratic():
 
 
     ##########################################
-    # 505.188 texbox pointing to 2026-11-18: 2.012 °C
+    # 505.184 texbox pointing to 2026-12-01: 2.143 °C
     ax.annotate(
-        "2.01°C      2026-11-18",
+        "2026-12-01: 2.143 °C",
         xy=(
-            pd.Timestamp("2026-11-18"),   # x   0....1 right
-            2.01,  # (y_504min + y_504max)
+            pd.Timestamp("2026-12-01"),   # x   0....1 right
+            2.143,  # (y_504min + y_504max)
         ),
         xycoords="data",
         xytext=(
             0.34,  # x   0....1 right
-            0.66), # y   0....1 top
+            0.82), # y   0....1 top 82
         textcoords="axes fraction",
         ha="left", #  ha="center"
         va="center", # va="center"
@@ -1144,6 +1122,35 @@ def fig_505_era5_temp_quadratic():
         arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
         zorder=15,
     )
+
+
+    ##########################################
+    # 505.186 texbox pointing to 2026-11-27: 2.286 °C
+    ax.annotate(
+        "November 2026 is first month above 2.06°C",
+        xy=(
+            pd.Timestamp("2026-11-27"),   # x   0....1 right
+            2.07,  # (y_504min + y_504max)
+        ),
+        xycoords="data",
+        xytext=(
+            0.24,  # x   0....1 right 34
+            0.66), # y   0....1 top 66
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center", # va="center"
+        fontsize=12,
+        color=c502, # color="pink"
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": c502,
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
+
 
 
 

@@ -1173,6 +1173,27 @@ def Figure_304():
 
 """
 
+The ocean stores 90% of Energy entering the earth system.
+The Ocean Heating Rate for the last 150 years is assessed.
+In 150 years 770ZJ Energy is accumulated in the Ocean.
+The 2026/2027 El Niño transfers some energy from ocean to atmosphere. 
+@taoistattack shared ocean data 
+The ocean accumulates heat since 1874.
+The ocean heating rate 1874-1932  was 0.09 W/m².
+The ocean heating rate 1932–1962  was 0.40 W/m².
+The ocean heating rate 1962-1979  was 0.09 W/m².
+The ocean heating rate 1979–1998  was 0.40 W/m².
+The ocean heating rate 1998–2015  was 0.63 W/m².
+https://essd.copernicus.org/articles/18/8693/2026/
+https://substack.com/@taoistattack/note/c-399041479
+
+2 W/m² over 10 years warms 0.5°C
+
+
+
+
+
+
 
 play_67_albedo      = 48 
 
