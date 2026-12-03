@@ -200,7 +200,7 @@ text71 = "Temperature in °C 0.000618t² - 2.459 t + 2446.0579            from  
 # "Temperature in °C 0.0004t² + 0.0019 t + 0.5079     from Tom Harris                         71", 
 text72 = "Temperature in °C   AESS Apparent Earth System Sensitivity = 8°C * log2(CO2/C0  72"
 text73 = "Temperature in °C   Earth Climate sensitivity              dT = ECS * log2 ( C / C0 )      73"
-text74 = "Temperature in °C   giss.nasa.gov   Hansen+0.3°C                                                   74"  
+text74 = "Temperature in °C   giss.nasa.gov      Hansen 1880-1920 baseline                           74"  
 text75 = "Hansen linear fit   from 2015    +0.41°C                       75"  # Added for linear_41_75
 text76 = "Temperature in °C   my guess quadratic increase                                                      76" 
 text77 = "Temperature in °C   quadratic           1950=0.2°C     2013=1°C     2022=1.5°C       77" 
@@ -298,8 +298,8 @@ y_72min = 0
 y_72max = 6 # 
 y_73min = 0
 y_73max = 6 # 
-y_74min = -0.3  # for GIS Temperature 
-y_74max = 2.2  # 1.6 for GIS Temperature 
+y_74min = 0.5  # for GIS Temperature 
+y_74max = 2.5  # 1.6 for GIS Temperature 
 y_75min = 0.5 #  Temperature  
 y_75max = 2.5   #  Temperature 
 y_76min = 0 #  Temperature  
@@ -328,8 +328,8 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 1880   # 2005   2000
-x_end = 2027   # 2028   2065
+x_anf = 2005   # 2005   2000
+x_end = 2035   # 2028   2065
 
 # XLO, XHI = 125, 1500
 
