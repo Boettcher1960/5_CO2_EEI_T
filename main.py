@@ -1,5 +1,5 @@
 # main.py
-v = "5P66" # figure5_save =  12 = figure{figure100}_EEI_T.png
+v = "5P67" # plot 2015 .41°C linear fit
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -170,7 +170,7 @@ def load_plot_data():
                                         comment="#",  # na_values="*")
                                         na_values=["*", "-999", "999.9", ""])
     if linear_41_75 > 0: # 75.55 read df75 = pd.read_csv("read_csv/_75_hansen_41C.csv") # our world in data file
-        data['ceres_75'] = pd.read_csv("read_csv/_75_hansen_41C.csv") # 75.56 read into data field
+        data['Hansen_75'] = pd.read_csv("temp/75_Hansen_increase_41C.csv",  comment="#")
 
     return data
     # end load_plot_data():

@@ -27,10 +27,10 @@ figure5_number = 0 # write figure 9 and use the 48 month averaging
 figure5_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
 #figure5_headline = "0"
 
-figure505 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+figure505 = 720  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 figure505_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 figure505_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
-figure5_save = 15 # 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
+figure5_save = 5 # 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir = f"temp/" 
