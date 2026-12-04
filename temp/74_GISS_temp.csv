@@ -14,14 +14,13 @@
 # 74.7 read_csv/74_GISS_2026_04.csv
 #      change old headline    12-month global means vs 1880-1920
 #                              Year,Global Mean
-# 74.8 new headline Year74,GIS_temp in 74_GISS_2026_04.csv
+# 74.8 new headline Year,Global Mean in 74_GISS_2026_04.csv
 # 74.9 edit load74_gis_T(): return pd.read_csv("read_csv/74_GISS_2026_04.csv")
-# 74.10      plotting.py line 1567 ax1.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"]+0.3, '-',
+# 74.10      plotting.py line 1567 ax1.plot(data['Global Mean']["Year"], data['Global Mean']["Global Mean"]+0.3, '-',
 # 74.14 plot the GIS data plotting.py line 1567
 #
 # 12-month global means vs 1880-1920
-# Year,Global Mean
-Year74,GIS_temp
+Year,Global Mean
 1880.0,*
 1880.0834,*
 1880.1666,*

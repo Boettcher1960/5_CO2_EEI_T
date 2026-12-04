@@ -1,5 +1,5 @@
 # main.py
-v = "5P65" # data['gis_temp'] = pd.read_csv("temp/74_GISS_temp.csv", comment="#")
+v = "5P66" # figure5_save =  12 = figure{figure100}_EEI_T.png
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -166,7 +166,7 @@ def load_plot_data():
            print(f"main_386: 64.57 read 69c_AA.csv  play69_AA ={play69_AA}") 
     # Load GIS temperature data
     if plot74_GIS_T > 0: # 74.33 models.py line 955 df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
-        data['gis_temp'] = pd.read_csv("temp/74_GISS_temp.csv", 
+        data['Global Mean'] = pd.read_csv("temp/74_GISS_temp.csv", 
                                         comment="#",  # na_values="*")
                                         na_values=["*", "-999", "999.9", ""])
     if linear_41_75 > 0: # 75.55 read df75 = pd.read_csv("read_csv/_75_hansen_41C.csv") # our world in data file
@@ -176,14 +176,7 @@ def load_plot_data():
     # end load_plot_data():
 
 
-def save_png1(fig):
-    """Save the current Figure 100 variant under its numbered PNG filename."""
-    output_dir = os.path.join(os.path.dirname(__file__), "png")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, f"figure{figure100}_EEI_T.png")
-    fig.savefig(path, dpi=300, bbox_inches="tight")
-    if print_debug > 9:
-        print(f"main_179: saved figure {figure100} to {path}")
+
 
 
 
@@ -232,15 +225,28 @@ def save_csv( output_data , dir1 , filename ):
        print(f"main_222: save csv  {save_root} to {dir1}  {filename}   save_csv "  )
 
 
+####################################################################
+# 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
+# figure5_save =  12 = figure{figure100}_EEI_T.png
+def save_png1(fig):
+    output_dir = os.path.join(os.path.dirname(__file__), "png")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, f"figure{figure100}_EEI_T.png")
+    if figure5_save > 11: # 12 = figure{figure100}_EEI_T.png
+       fig.savefig(path, dpi=300, bbox_inches="tight")
+       if print_debug > 9:
+          print(f"main_238: saved figure {figure100} to {path}")
+
 
 ####################################################################
 # save_png5(fig):  /Users/thomasboettcher/Desktop/figure_5_EEI.png
 def save_png5(fig):
     filename = "figure_5_EEI"
     path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-    fig.savefig(path2, dpi=300, bbox_inches="tight")
-    if print_debug > 9:
-        print(f"main_237: saved figure_5 to desktop {path2}")
+    if figure5_save > 3: # save figure_5_EEI.png to desktop
+       fig.savefig(path2, dpi=300, bbox_inches="tight")
+       if print_debug > 9:
+          print(f"main_244: saved figure_5 to desktop {path2}")
 
 
 
@@ -326,7 +332,9 @@ def main_figure_1():  # make one figure only
     plt.show()
     
     # Save plot
+
     save_png1(fig)
+
     save_png5(fig)
 
     # Close figure

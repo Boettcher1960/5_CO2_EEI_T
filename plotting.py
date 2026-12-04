@@ -1212,7 +1212,7 @@ def plot_9_create_all_plots(ax1, data):
            ax47.plot(data['ceres_47']["decimal_year"], data['ceres_47']["albedo48"], '-', 
                              label="OLR K47", color=c47, linewidth=4)
            ax47.tick_params(axis="y", labelcolor=c47)
-           # ax74.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"]+0.3, '-', 
+           # ax74.plot(data['Global Mean']["Year"], data['Global Mean']["Global Mean"]+0.3, '-', 
            # https://jimehansen.substack.com/p/2026-on-track-for-warmest-year
            # Fig. 2. Earth’s satellite-observed ab# sorbed solar radiation (ASR) and 
            # relative to their 2000-2010 averages
@@ -1567,13 +1567,13 @@ def plot_9_create_all_plots(ax1, data):
     if plot74_GIS_T > 0 : # 74.14 plot the GIS data plotting.py line 1567
         if plot74_GIS_T == 2:
            # Plot on the left axis (ax1) instead of creating a right axis
-           #ax1.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"]+0.3, '-', 
-           ax1.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"], '-', 
+           #ax1.plot(data['Global Mean']["Year"], data['Global Mean']["Global Mean"]+0.3, '-', 
+           ax1.plot(data['Global Mean']["Year"], data['Global Mean']["Global Mean"], '-', 
                   label="T GIS K74", color=c74, linewidth=3)
            # The left axis is already configured in plot_1_axe
         else:
            ax74 = ax1.twinx()
-           ax74.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"], '-', 
+           ax74.plot(data['Global Mean']["Year"], data['Global Mean']["Global Mean"], '-', 
                   label="T GIS K74", color=c74, linewidth=3)
            ax74.tick_params(axis="y", labelcolor=c74)
            ax74.set_ylim(y_74min, y_74max)
@@ -1583,7 +1583,7 @@ def plot_9_create_all_plots(ax1, data):
     # part 75 plot 2015 .41°C linear fit
     # linear_41_75  = 4 # part 75    Hansen 2015 .41°C linear fit
     # https://www.columbia.edu/~jeh1/mailings/2026/ElNino.2026.02.06.pdf
-    # 7.5.2 Year75,GIS_temp
+    # 7.5.2 Year75,Global Mean
     if linear_41_75 > 0:
        df75 = pd.read_csv("read_csv/_75_hansen_41C.csv") # our world in data file
        if plot74_GIS_T == 2:
