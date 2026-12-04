@@ -1,7 +1,7 @@
 # part 75 plot 2015 .41°C linear fit
 # linear_41_75  = 4 # part 75    Hansen 2015 .41°C linear fit
 # https://www.columbia.edu/~jeh1/mailings/2026/ElNino.2026.02.06.pdf
-#  Year75,Global Mean
+#  Year75,temp
 Year75,temp
 2015.43, 1.06
 2025.43, 1.47
