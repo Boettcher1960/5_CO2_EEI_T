@@ -952,10 +952,9 @@ def T_73(t):
 # 74.old     https://www.columbia.edu/~jeh1/Data/Temperature/#ref1
 # df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
 # 
-def load74_gis_T():
-    """Load GIS temperature data"""
-    return pd.read_csv("read_csv/74_GISS_2026_04.csv")
-    # return pd.read_csv("read_csv/_74_gis_temperature.csv")
+# 74.old def load74_gis_T():
+# 74.old   return pd.read_csv("read_csv/74_GISS_2026_04.csv")
+# 74.old return pd.read_csv("read_csv/_74_gis_temperature.csv")
 #
 #
 #
@@ -1562,8 +1561,16 @@ python
 how to skip read in lines beginning with a hash #
 pd.read_csv("temp/74_GISS_2026_04.csv")
 
-python
+
+
+python how to read the asterik * values
 df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
+1880.0834,*
+1880.1666,*
+df = pd.read_csv("temp/74_GISS_2026_04.csv",
+                 comment="#",
+                 na_values=["*", "-999", "999.9", ""])
+
 
 
 """
