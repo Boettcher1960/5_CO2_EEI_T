@@ -1,5 +1,5 @@
 # main.py
-v = "5P62" # new 74 GIS temperature up to 2026 04
+v = "5P63" # data['gis_temp'] = pd.read_csv("temp/74_GISS_temp.csv", comment="#")
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -165,8 +165,9 @@ def load_plot_data():
         if print_debug > 9:
            print(f"main_386: 64.57 read 69c_AA.csv  play69_AA ={play69_AA}") 
     # Load GIS temperature data
-    if plot74_GIS_T > 0: # 74.33 models.py line 600 
-        data['gis_temp'] = load74_gis_T()
+    if plot74_GIS_T > 0: # 74.33 models.py line 955 df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
+        data['gis_temp'] = pd.read_csv("temp/74_GISS_temp.csv", comment="#")
+        # data['gis_temp'] =  load74_gis_T()
     if linear_41_75 > 0: # 75.55 read df75 = pd.read_csv("read_csv/_75_hansen_41C.csv") # our world in data file
         data['ceres_75'] = pd.read_csv("read_csv/_75_hansen_41C.csv") # 75.56 read into data field
 

@@ -1563,8 +1563,8 @@ def plot_9_create_all_plots(ax1, data):
         if plot73_ECS_T > 2:
             plot8_right_y_axe_for_T_73(ax73,0)
        
-    # plot74_GIS_T,   GIS temperature add 0.3°C like Hansen    ,  plot_9_create_all_plots() ,   line 1040
-    if plot74_GIS_T > 0 : # 74.4
+    # plot74_GIS_T,   GIS temperature  ,  plot_9_create_all_plots() ,   line 1040
+    if plot74_GIS_T > 0 : # 74.14 plot the GIS data plotting.py line 1567
         if plot74_GIS_T == 2:
            # Plot on the left axis (ax1) instead of creating a right axis
            #ax1.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"]+0.3, '-', 

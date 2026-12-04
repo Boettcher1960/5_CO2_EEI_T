@@ -921,10 +921,10 @@ def T_73(t):
 #########################################################
 #
 # 74.1 goto https://data.giss.nasa.gov/gistemp/zonal_means/  
-#  only 2026.3 data 
+#      only 2026.3 data 
 # 74.2 set plot Type = Time series
 # 74.3 set Base Period 1880 1920
-# 74.4 select download txt
+# 74.4 select download csv
 #         12-month global means vs 1880-1920
 #         Years (12 month running mean) 
 #         copy and paste to 
@@ -934,28 +934,36 @@ def T_73(t):
 # 74.7 read_csv/74_GISS_2026_04.csv
 #      change old headline    12-month global means vs 1880-1920
 #                              Year,Global Mean
-# 74.8 new headline Year74,GIS_temp
-#
+# 74.8 new headline Year74,GIS_temp in 74_GISS_2026_04.csv
+# 74.9 edit load74_gis_T(): return pd.read_csv("read_csv/74_GISS_2026_04.csv")
+# 74.10      plotting.py line 1567 ax1.plot(data['gis_temp']["Year74"], data['gis_temp']["GIS_temp"]+0.3, '-',
+# 74.14 plot the GIS data plotting.py line 1567
 #
 #
 # best read_csv/_74_gis_temperature.csv
-# https://data.giss.nasa.gov/gistemp/ 
-# https://data.giss.nasa.gov/gistemp/gmsta/
-# https://datahub.io/core/global-temp
-# download GIS_annual.numbers
-# https://github.com/datasets/global-temp
-# https://www.columbia.edu/~jeh1/
-# https://www.columbia.edu/~jeh1/Data/Temperature/
-#    landocean_1880_full(1).txt
-#    https://www.columbia.edu/~jeh1/Data/Temperature/#ref1
-#
-# data_processing.py line 560 plot74_GIS_T
+# 74.old # https://data.giss.nasa.gov/gistemp/ 
+# 74.old # 74.old # https://data.giss.nasa.gov/gistemp/gmsta/
+# 74.old # https://datahub.io/core/global-temp
+# 74.old # download GIS_annual.numbers
+# 74.old # https://github.com/datasets/global-temp
+# 74.old # https://www.columbia.edu/~jeh1/
+# 74.old https://www.columbia.edu/~jeh1/Data/Temperature/
+# 74.old     landocean_1880_full(1).txt
+# 74.old     https://www.columbia.edu/~jeh1/Data/Temperature/#ref1
+# df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
+# 
 def load74_gis_T():
     """Load GIS temperature data"""
     return pd.read_csv("read_csv/74_GISS_2026_04.csv")
     # return pd.read_csv("read_csv/_74_gis_temperature.csv")
 #
+#
+#
+#
 # 2026.10.22 plots plot74_GIS_T = 2
+# 2026.12.03 plots plot74_GIS_T = 2
+
+
 
 
 #########################################################
@@ -1549,6 +1557,13 @@ write the text in pink with texsize 18
 0.1
 0.22 0.35
 
+
+python
+how to skip read in lines beginning with a hash #
+pd.read_csv("temp/74_GISS_2026_04.csv")
+
+python
+df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
 
 
 """
