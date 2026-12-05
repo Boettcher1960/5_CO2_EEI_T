@@ -1,5 +1,5 @@
 # main.py
-v = "5P77" # frame2 = 2 # 2=new figure with era5 temperature and quadratic curve 209
+v = "5P78" # from Rovang.Rovang import figure_304_Rovang as create_figure
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -385,9 +385,9 @@ def main():
         main_frame1()
     if frame2  > 0:    # one figure 200
         temp_era5_frame2()
-    if figure303 == 3:   # one figure 300
-        Figure_303()
-    elif figure303 == 4: # one figure 300
+    if frame3 == 3:   # one figure 300
+        frame3_log()
+    elif frame3 == 4: # one figure 300
         Figure_304()
     if frame4 > 1:    # one figure 400
         ceres_eei_frame4()

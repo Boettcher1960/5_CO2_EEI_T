@@ -1125,12 +1125,12 @@ def T_78(t):
 #  https://www.science.org/doi/10.1126/science.adk3705?referrer=https%3A%2F%2Fwww.google.com%2F
 #
 #
-# figure303 = 0 # 3 , 4 
-# for figure303 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
-# for figure303 = 4 make linear x axis and plot in Rovang_figure_2.png
-def Figure_303():
+# frame3 = 0 # 3 , 4 
+# for frame3 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
+# for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
+def frame3_log():
     """Create and save Rovang Figure 1."""
-    from Rovang.Rovang_figure_303 import figure_303_Rovang as create_figure
+    from Rovang.Rovang import frame3_log_Rovang as create_figure
 
     return create_figure()
 
@@ -1138,7 +1138,7 @@ def Figure_303():
 def Figure_304():
     """Create and save the linear-x Rovang Figure 2."""
     # from Rovang.Rovang_figure_1 import Rovang_figure_2 as create_figure
-    from Rovang.Rovang_figure_303 import figure_304_Rovang as create_figure
+    from Rovang.Rovang import figure_304_Rovang as create_figure
 
     return create_figure()
 
@@ -1559,10 +1559,17 @@ write the text in pink with texsize 18
 
 
 
+frame3
+frame3
 
+temp_era5_frame3
 
 temp_era5_frame2
 
-temp_era5_frame2
+
+frame3_log
+
+frame3_log
+
 
 """

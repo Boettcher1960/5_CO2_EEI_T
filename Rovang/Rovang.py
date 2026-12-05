@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Rovang_figure_303.py
+Rovang_frame3_log.py
 
 Figure 1 (v5) - the equilibrium relationship and how the band is defined.
 
@@ -58,7 +58,7 @@ def _create_figure(linear_x=False):
     # 303.34 create the output path for the figure
     os.makedirs(figure_dir, exist_ok=True)
     # 303.35 set the filename based on whether linear_x is True or False
-    filename = "figure_304.png" if linear_x else "figure_303.png"
+    filename = "figure_304.png" if linear_x else "frame3_log.png"
     # 303.36 create the full output path for the figure
     output_path = os.path.join(figure_dir, filename)
     # 303.37 define a lambda function to calculate the logarithm base 2 of the ratio of p to B.C0
@@ -75,7 +75,7 @@ def _create_figure(linear_x=False):
 
     # 303.40 create the figure and axes with a specific size
     # figure1 is , ax = plt.subplots(figsize=(13, 7))
-    # 303.41 size the figure303 13items high, 11 items wide, to accommodate the text lines below the plot
+    # 303.41 size the frame3 13items high, 11 items wide, to accommodate the text lines below the plot
     fig, ax = plt.subplots(figsize=(13, 11))
     # 303.42 create an array of 800 points between 90% of XLO and 110% of XHI for plotting the fits
     p = np.linspace(XLO * 0.9, XHI * 1.1, 800)
@@ -124,7 +124,7 @@ def _create_figure(linear_x=False):
         )
     # 303.55 set the x-axis scale to logarithmic base 2  logarithmic x axis
     minor_x_step = 20
-    if figure303 == 3: 
+    if frame3 == 3: 
         ax.set_xscale("log", base=2) 
         # 303.57 Set the major CO2 tick locations for the logarithmic x-axis.
         # ticks = [125, 200, 250, 280, 300, 350, 400, 450, 500, 550, 1000, 1500]
@@ -187,7 +187,7 @@ def _create_figure(linear_x=False):
     ax.yaxis.set_major_formatter(FuncFormatter(format_temperature_tick))
 
     # 303.72 logarithmic x axis
-    if figure303 == 3: 
+    if frame3 == 3: 
         figure_label = "3" 
         scale_label = "ppm, log$_2$ scale"
     # 303.73 linear x axis
@@ -211,7 +211,7 @@ def _create_figure(linear_x=False):
     )
     # 303.78 print the x axis text below the plot
     ax.set_xlabel(
-        f"Figure 30{figure303}: Atmospheric CO$_2$ concentration (in {scale_label}) is the x axis ",
+        f"Figure 30{frame3}: Atmospheric CO$_2$ concentration (in {scale_label}) is the x axis ",
         fontsize=16, fontweight="bold",
         loc="left",
     )
@@ -302,7 +302,7 @@ def _create_figure(linear_x=False):
     )
     # 303.110 text bubble3 for Pliocene
     # 303.111 logarithmic x axis
-    if figure303 == 3: 
+    if frame3 == 3: 
         bubble3x = 280 # x value 530
         bubble3y = 20  # y value 18
         arrow3x = 425
@@ -474,8 +474,8 @@ def _create_figure(linear_x=False):
     return output_path
 
 
-def figure_303_Rovang():
-    """Create the logarithmic-x Rovang figure and save figure_303_Rovang.png."""
+def frame3_log_Rovang():
+    """Create the logarithmic-x Rovang figure and save frame3_log_Rovang.png."""
     return _create_figure()
 
 
@@ -485,4 +485,4 @@ def figure_304_Rovang():
 
 
 if __name__ == "__main__":
-    figure_303_Rovang()
+    frame3_log_Rovang()
