@@ -10,6 +10,8 @@ import sys
 
 # Import modules
 from main import *
+#from main import save_file
+#from main import save_png5
 from config import *
 from data_processing import *
 from models import *
@@ -35,7 +37,7 @@ def ceres_process_data():
        # 28.14 add the temperature for every month, no averaging is done 
        if print_debug > 9:
            print(f"ceres_37: plot28_E_T   28.25    ={plot28_E_T}")
-       # 28.39 read the file created in figure404   df28g = pd.read_csv("work/_404EEI_48Month.csv")
+       # 28.39 read the file created in frame4   df28g = pd.read_csv("work/_404EEI_48Month.csv")
        # df28g = pd.read_csv("work/file404_48Month.csv") # made by figure 404
        df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
        # 28.41
@@ -58,7 +60,7 @@ def ceres_process_data():
         # 29.14 add the temperature for every month, no averaging is done 
         if print_debug > 9:
             print(f"ceres_62: plot29_ETq   28.25    ={plot29_ETq}")
-        # 29.39 read the file created in figure404    work/_404EEI_48Month.csv
+        # 29.39 read the file created in frame4    work/_404EEI_48Month.csv
         # df29g = pd.read_csv("work/_404EEI_48Month.csv")
         df29g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
         # 29.41
@@ -81,7 +83,7 @@ def ceres_process_data():
         # 30.14 add the temperature for every month, no averaging is done 
         if print_debug > 9:
             print(f"ceres_81: plot30_c   28.25    ={plot30_c}")
-        # 30.39 read the file created in figure404    work/_404EEI_48Month.csv
+        # 30.39 read the file created in frame4    work/_404EEI_48Month.csv
         df30g = pd.read_csv("work/_404EEI_48Month.csv")
         df30g["const"] = a30_value
 
@@ -234,8 +236,8 @@ def ceres_process_data():
           min1_periods=play_61_EEI
        use_center=False
        # 61.33 wave years 2001..2003  df61c = create_running_average( 'work/61b_out_in_ceres.csv', 
-       # 61.34  df404c = create404_running_average( 'work/61b_out_in_ceres.csv',
-       #                                        'work/404c_out_EEI.csv',
+       # 61.34  dfframe4 = create404_running_average( 'work/61b_out_in_ceres.csv',
+       #                                        'work/frame4_out_EEI.csv',
        #                                             window_months=window_months,
        #                                            min_periods=min1_periods,
        #                                            center=use_center,
@@ -632,7 +634,7 @@ def fig_202_era5_temp_quadratic():
     # ax.set_title("The ERA5 temperature -4 years rolling average- is above the planetary boundary of 1.5 °C", fontsize=16)
     # 200.40 Build the headline with the averaging period and displayed year range.
     headline = (
-            f"Figure {frame_number}: ERA5 quadratic and linear fit "
+            f"Figure {figure_number}: ERA5 quadratic and linear fit "
             f"   years {x_anf} to {x_end}"
         )
     # 200.41 Specify the desired distance from the figure's top edge in points.
@@ -715,29 +717,29 @@ def fig_202_era5_temp_quadratic():
 
 
 
-    print(f"ceres546: Saved ERA5 temperature visualization to {output_path}")
+    print(f"ceres718: Saved ERA5 temperature visualization to {output_path}")
     plt.show()
     plt.close(fig)
 
-# 404.10 make a separate new figure404 for
-#       frame_number = 9 # write figure 9 and use the 48 month averaging
+# 404.10 make a separate new frame4 for
+#       figure_number = 9 # write figure 9 and use the 48 month averaging
 #       
 #        
-def fig_404_eei_quadratic():
+def ceres_eei_frame4():
     """Plot the selected CERES EEI running average with a quadratic fit."""
     # 402.11 comment 1
     # 402.12 comment 3
-    #if figure404 not in (12, 24, 48):
+    #if frame4 not in (12, 24, 48):
     #    raise ValueError("Figure 404 must be set to 12, 24, or 48.")
     # 404.20 Use the configured averaging window when rebuilding the monthly EEI series.
-    window_months = figure404
+    window_months = frame4
     min1_periods = 12
     use_center=False
     # 402.13  work/61b_out_in_ceres.csv is the input file
-    # 402.14  work/404c_out_EEI.csv is the ouput file
-    # 402.15 call the running average function with figure404 month averaging
-    df404c = ceres_running_average( 'work/61b_out_in_ceres.csv',
-                                        'work/404c_out_EEI.csv',
+    # 402.14  work/frame4_out_EEI.csv is the ouput file
+    # 402.15 call the running average function with frame4 month averaging
+    dfframe4 = ceres_running_average( 'work/61b_out_in_ceres.csv',
+                                        'ceres/frame4_out_EEI.csv',
                                             window_months=window_months,
                                             min_periods=min1_periods,
                                             center=use_center,
@@ -747,8 +749,8 @@ def fig_404_eei_quadratic():
 
 
     # 404.21 Read the generated average and fail clearly if its expected columns are absent.
-    input_path = "work/404c_out_EEI.csv"
-    output_path = f"png/figure404_EEI_{figure404}month_quadratic.png"
+    input_path = "ceres/frame4_out_EEI.csv"
+    output_path = f"png/frame4_EEI_{frame4}month_quadratic.png"
     data = pd.read_csv(input_path)
     required_columns = {"date", "EEI"}
     missing_columns = required_columns.difference(data.columns)
@@ -810,12 +812,15 @@ def fig_404_eei_quadratic():
         }
     )
     # 404.29 Name the export for the averaging window used to calculate the fit.
-    forecast_output_path = f"work/file404_{window_months}Month.csv"
+    forecast_output_path = f"ceres/frame4_{window_months}Month.csv"
     # 404.30 Ensure the output directory exists before writing the monthly series.
     os.makedirs(os.path.dirname(forecast_output_path), exist_ok=True)
     forecast_data.to_csv(
         forecast_output_path, index=False, float_format="%.9f"
     )
+
+
+
 
     # 404.31 Compute R² for both fits against the same observed EEI values.
     quadratic_residual_sum_squares = np.sum(
@@ -872,7 +877,7 @@ def fig_404_eei_quadratic():
         0.02,
         0.98,
         (
-            f"Figure {frame_number}: ({window_months}-month average)\n"
+            f"Figure {figure_number}: ({window_months}-month average)\n"
             f"https://github.com/Boettcher1960/5_CO2_EEI_T      version  {v}"
         ),
         color="black",
@@ -904,14 +909,21 @@ def fig_404_eei_quadratic():
         **annotation_style,
     )
 
-    # 404.40 Build the headline with the averaging period and displayed year range.
-    # f"Figure {frame_number}: ({window_months}-month average)\n"
-    headline = (
-        f"Figure {frame_number}: CERES Earth Energy Imbalance ({window_months}-month average) "
-        f"   years {x_anf} to {x_end}"
-    )
-
-
+    ###############################################################
+    # 404.40 print the headline  with the averaging period and displayed year range.
+    #    temp_era5_frame5
+    #   frame_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+    if figure_number > 0:
+       # f"Figure {figure_number}: ({window_months}-month average)\n"
+       headline = (
+           f"Figure {figure_number}: CERES Earth Energy Imbalance ({window_months}-month average) "
+           f"   years {x_anf} to {x_end}"   )
+    elif frame_headline != "0":
+       headline =  frame_headline
+    else:
+       headline = (
+                   f"Frame4: CERES Earth Energy Imbalance ({window_months}-month average) "
+                   f"   years {x_anf} to {x_end}"   )
 
     # 404.41 Specify the desired distance from the figure's top edge in points.
     headline_margin_points = 30
@@ -1010,10 +1022,28 @@ def fig_404_eei_quadratic():
             plot_top - axes_position.y0,
         )
     )
-    # 404.70 Create the output folder if it does not already exist.
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    # 404.71 Save a high-resolution image, including labels outside the axes.
-    fig.savefig(output_path, dpi=300, bbox_inches="tight")
+
+    
+    # 404.70 Create the output folder 
+    # os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    # fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    # save_file( fig, dir1 , filename ) error main.py is not recognized
+    # dir1 = save_dir # = f"temp/" 
+    dir1 =  f"ceres/" 
+    filename = "frame4_eei_ceres.png"
+    if frame_save > 2:
+       output_path = save_root + dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    #
+    if frame_save > 13:
+       output_path = dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    # 
+    if print_debug > 9:
+        print(f"ceres_1042: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+    # save_file( fig, dir1 , filename )
+
+
 
     # 404.72 Print the quadratic fit equation and R-squared value.
     print(
@@ -1030,6 +1060,7 @@ def fig_404_eei_quadratic():
         f"{linear_coefficients[1]:+.9f} W/m²; "
         f"R² = {linear_r_squared:.6f}"
     )
+
     # 404.74 Report where the generated image was saved.
     print(f"Saved Figure 404 to {output_path}")
     # 404.75 Report where the fitted monthly quadratic series was saved.
@@ -1044,7 +1075,7 @@ def fig_404_eei_quadratic():
 # 404.10 ceres_running_average(input_csv, output_csv, 
 def ceres_running_average(input_csv, 
                            output_csv, 
-                           window_months,   # figure404
+                           window_months,   # frame4
                           min_periods=None, 
                           center=True, 
                           keep_original=True,
@@ -1060,7 +1091,7 @@ def ceres_running_average(input_csv,
     if min_periods is None:
         min_periods = window_months
 
-    if figure404 == 3:
+    if frame4 == 3:
         min_periods = 2
 
     # 404.110 Keep the source series and calculate its regular middle average.
@@ -1074,7 +1105,7 @@ def ceres_running_average(input_csv,
     ).mean()
 
     # 404.120 Use forward averages at the beginning and backward averages at the end.
-    edge_rows = window_months + 4    # edge_rows = figure404 + 4 = 48+4 = 52
+    edge_rows = window_months + 4    # edge_rows = frame4 + 4 = 48+4 = 52
     if len(df) < 2 * edge_rows:
         raise ValueError(
             f"At least {2 * edge_rows} monthly records are required for "
@@ -1097,7 +1128,7 @@ def ceres_running_average(input_csv,
     # 404.150 the first 48 months
     averaged_values.iloc[:edge_rows] = forward_average.iloc[:edge_rows]
 
-    # 404.152 48 months # edge_rows = figure404 + 4 = 48+4 = 52
+    # 404.152 48 months # edge_rows = frame4 + 4 = 48+4 = 52
     if print_debug > 19:
         print(f"ceres__4: EEI= { averaged_values.values[edge_rows-4] } index {edge_rows-4}")
         print(f"ceres__3: EEI= { averaged_values.values[edge_rows-3] } index {edge_rows-3}")

@@ -184,10 +184,10 @@ def T_model76(t):
 # 43.29 paste to    read_csv/43_EEI12month_2026_09.csv
 # 43.31 in main.py line 81  data['ceres_43'] = pd.read_csv("read_csv/43_EEI12month_2026_09.csv")
 #
-# 404.32 run with figure404 = 48 
+# 404.32 run with frame4 = 48 
 #        EEI = 0.000844284(year - 2005)^2 +0.029596477(year - 2005) +0.473924168 W/m²; 
 #        Figure 4  linear fit: EEI = 0.047885872(year - 2005) +0.408158029 W/m²; R² = 0.950318
-# 404.33 the file            work/file404_48Month.csv is created by fig_404_eei_quadratic()
+# 404.33 the file            work/file404_48Month.csv is created by ceres_eei_frame4()
 # 404.34  copy the file read_csv/_28_EEI_calc_Sep2026_48Month.csv
 # 404.35  edit cees line 40 df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
 #
@@ -1145,13 +1145,13 @@ def Figure_304():
 
 
 ###############################################################
-# 404   figure404 = 48   make a new Figure 404        #########
+# 404   frame4 = 48   make a new Figure 404        #########
 ###############################################################
 #
-#   figure404 = 12 = 1 years moving average
-#   figure404 = 24 = 2 years moving average
-#   figure404 = 36 = 3 years moving average
-#   figure404 = 48 = 4 years moving average
+#   frame4 = 12 = 1 years moving average
+#   frame4 = 24 = 2 years moving average
+#   frame4 = 36 = 3 years moving average
+#   frame4 = 48 = 4 years moving average
 
 #
 #  Aug.26 data Figure 404 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
@@ -1161,10 +1161,10 @@ def Figure_304():
 #  Sep.26 data Figure 404 linear fit: EEI = 0.041092612(year - 2000) +0.295952384 W/m²; R² = 0.925869
 #
 #
-# figure404 = 48 # 12, 24, 36 , 48  96    48=create quadratic-fit figure for matching play_61_EEI
+# frame4 = 48 # 12, 24, 36 , 48  96    48=create quadratic-fit figure for matching play_61_EEI
 #
-# 404.20 run with figure404 = 48 
-# 404.21 the file  work/file404_48Month.csv is created by fig_404_eei_quadratic()
+# 404.20 run with frame4 = 48 
+# 404.21 the file  work/file404_48Month.csv is created by ceres_eei_frame4()
 # 404.22       3.843055830 W/m²  quadratic value for 2050
 # 404.23       2.352295190 W/m²  linear    value for 2050
 # 404.24
@@ -1177,7 +1177,7 @@ def Figure_304():
 ###############################################################
 # frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 # frame6_days_linear_fit = 350 # use 30 days for quadratic fit
-# frame_number = 6 # write figure 6 
+# figure_number = 6 # write figure 6 
 # frame_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
 #
 # save_file( fig , dir1 , filename )      /Desktop/save
@@ -1193,7 +1193,7 @@ def Figure_304():
 # frame5_offset = 0.90 # 0.91 ClimateCasino 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 # frame5_days_linear_fit = 720 # 10 years 3652, 1461, 1095, 720, 365,   1826
 # frame_save = 5 # 0=no save 2=save png desktop    20 save all
-# frame_number = 6 # write figure 6 
+# figure_number = 6 # write figure 6 
 #
 # save_file( fig , dir1 , filename )      /Desktop/save
 # save_csv( output_data,dir1,filename):   /Desktop/save
@@ -1559,6 +1559,14 @@ write the text in pink with texsize 18
 
 
 
+temp_500_days_frame6
+ceres_eei_frame4
+
+ceres_eei_frame4
+
+
+404c
+frame4
 
 
 

@@ -64,7 +64,7 @@ def convert_ceres_to_csv(input_file, output_file):
 # frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
 # frame6_days_linear_fit = 50 # use 30 days for quadratic fit
 #     frame6_days_linear_fit = 30
-# frame_number = 5 # write figure 9 and use the 48 month averaging
+# figure_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
 def temp_500_days_frame6():
     """Plot the daily trailing 365-day ERA5 temperature average."""
@@ -247,9 +247,9 @@ def temp_500_days_frame6():
     )
 
     ####################################################
-    # 504.80 headline   header = f"Figure {frame_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
-    if frame_number > 0:
-        header = f"Figure {frame_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    # 504.80 headline   header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    if figure_number > 0:
+        header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
         # 504.82 print the headline
         ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                             transform=ax.transAxes)
@@ -1150,11 +1150,6 @@ def temp_era5_frame5():
         arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
         zorder=15,
     )
-
-
-
-
-
 
     ###############################################################
     # 505.190 print the headline 

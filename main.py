@@ -1,5 +1,5 @@
 # main.py
-v = "5P70" # temp_era5_frame5()
+v = "5P71" # frame4_eei_ceres.png
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -200,7 +200,7 @@ def save_file( fig , dir1 , filename ):
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"main_207: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+        print(f"main_203: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
 
 
 ####################################################################
@@ -222,7 +222,7 @@ def save_csv( output_data , dir1 , filename ):
         output_csv =  dir1 + filename
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
     if print_debug > 9:
-       print(f"main_222: save csv  {save_root} to {dir1}  {filename}   save_csv "  )
+       print(f"main_225: save csv  {save_root} to {dir1}  {filename}   save_csv "  )
 
 
 ####################################################################
@@ -246,7 +246,7 @@ def save_png5(fig):
     if frame_save > 3: # save figure_5_EEI.png to desktop
        fig.savefig(path2, dpi=300, bbox_inches="tight")
        if print_debug > 9:
-          print(f"main_244: saved figure_5 to desktop {path2}")
+          print(f"main_249: saved figure_5 to desktop {path2}")
 
 
 
@@ -389,8 +389,8 @@ def main():
         Figure_303()
     elif figure303 == 4: # one figure 300
         Figure_304()
-    if figure404 > 1:    # one figure 400
-        fig_404_eei_quadratic()
+    if frame4 > 1:    # one figure 400
+        ceres_eei_frame4()
     if frame5 > 1:    # one figure 5 era5 temperature
         temp_era5_frame5()
     if frame6 > 0:   # one figure 504 ERA5 trailing 365-day temperature

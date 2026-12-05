@@ -19,21 +19,18 @@ figure202 = 0 # 2=new figure with era5 temperature and quadratic curve 209
 figure303 = 0 # 3 , 4 
               # for figure303 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
               # for figure303 = 4 make linear x axis and plot in Rovang_figure_2.png
-figure404 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
-              # -------------------- 
-
 
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-save_dir = f"temp/" 
-
-frame_save = 5  # 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
+save_dir = f"ceres/" # f"temp/" 
+frame_save = 25  # 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
-frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
-#frame_headline = "0"
-figure_number = 1 # 0,1,4 write figure 4 in the headline for substack
+#frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
+frame_headline = "0"
+figure_number = 0 # 0,1,4 write figure 4 in the headline for substack
 
-frame5 = 720  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame4 = 48 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
+frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 
@@ -783,8 +780,8 @@ elif figure100 == 112:
       print(f"config__757  {figure100}", text100)
    
 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 , 409 Global Warming EEI sets the World on Fire #28 Published 20. Nov
-if figure404 == 409:  
-   figure404 = 48
+if frame4 == 409:  
+   frame4 = 48
    text400 = "Figure 409: Global Warming ... possible Temperatures in ..2050...  EEI, Hansen..."
 
    plot28_E_T = 5 # linear EEI increase in line 5
@@ -804,7 +801,7 @@ if figure404 == 409:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__450  {figure404}", text400)
+      print(f"config__450  {frame4}", text400)
 
 
 
