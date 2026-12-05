@@ -65,19 +65,18 @@ def convert_ceres_to_csv(input_file, output_file):
 ###########################################################################
 #    frame2.2 
 ###########################################################################
-# frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
-# frame6_days_linear_fit = 50 # use 30 days for quadratic fit
-#     frame6_days_linear_fit = 30
 # figure_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
 def temp_era5_frame2():
     """Plot ERA5 temperature averages with linear and quadratic trends to 2055."""
     # input_path = "work/_48_era5_in.csv"
-    input_path = "work/_68_out.csv"
+    input_path = "temp/era5.csv"
+    # input_path = "work/_68_out.csv"
     output_path = "temp/frame2_era5_temperature_quadratic_trend.png"
     # frame2.3 read CSV and validate columns
     data = pd.read_csv(input_path)
-    required_columns = {"date", "temp_average"}
+    required_columns = {"date", "T_average"}
+    #required_columns = {"date", "temp_average"}
     missing_columns = required_columns.difference(data.columns)
     # frame2.4 raise error if required columns are missing
     if missing_columns:
@@ -85,13 +84,13 @@ def temp_era5_frame2():
             f"{input_path} is missing required columns: {', '.join(sorted(missing_columns))}"
         )
     # frame2.5 process data: convert types, drop NaNs, and sort by date
-    data = data.loc[:, ["date", "temp_average"]].copy()
+    data = data.loc[:, ["date", "T_average"]].copy()
     # frame2.6 convert date to datetime and temp_average to numeric, raising errors for invalid entries
     data["date"] = pd.to_datetime(data["date"], errors="raise")
     # frame2.7 convert temp_average to numeric, raising errors for invalid entries
-    data["temp_average"] = pd.to_numeric(data["temp_average"], errors="raise")
+    data["T_average"] = pd.to_numeric(data["T_average"], errors="raise")
     # frame2.8 drop rows with missing values and sort by date
-    data = data.dropna(subset=["date", "temp_average"]).sort_values("date")
+    data = data.dropna(subset=["date", "T_average"]).sort_values("date")
     if data.empty:
         raise ValueError(f"{input_path} has no valid date/temp_average rows")
     # frame2.9 Filter data for fitting and plotting and ensure enough points for both fits.
@@ -106,18 +105,18 @@ def temp_era5_frame2():
     )
     # frame2.11 Fit quadratic and linear trends to the observed post-2000 data.
     x = plot_data["decimal_year"] - 2000
-    coefficients = np.polyfit(x, plot_data["temp_average"], 2)
+    coefficients = np.polyfit(x, plot_data["T_average"], 2)
     trend = np.polyval(coefficients, x)
-    linear_coefficients = np.polyfit(x, plot_data["temp_average"], 1)
+    linear_coefficients = np.polyfit(x, plot_data["T_average"], 1)
     linear_trend = np.polyval(linear_coefficients, x)
 
     # frame2.12 Calculate R² for both fits using the same observed values.
-    residual_sum_squares = np.sum((plot_data["temp_average"] - trend) ** 2)
+    residual_sum_squares = np.sum((plot_data["T_average"] - trend) ** 2)
     linear_residual_sum_squares = np.sum(
-        (plot_data["temp_average"] - linear_trend) ** 2
+        (plot_data["T_average"] - linear_trend) ** 2
     )
     total_sum_squares = np.sum(
-        (plot_data["temp_average"] - plot_data["temp_average"].mean()) ** 2
+        (plot_data["T_average"] - plot_data["T_average"].mean()) ** 2
     )
     if total_sum_squares > 0:
         r_squared = 1 - residual_sum_squares / total_sum_squares
@@ -144,7 +143,7 @@ def temp_era5_frame2():
     # frame2.15 Plot observed ERA5 values and both fitted trends.
     ax.plot(
         plot_data["date"],
-        plot_data["temp_average"],
+        plot_data["T_average"],
         color="#b22222",
         linewidth=2,
         label="ERA5 temp_average",
@@ -173,7 +172,7 @@ def temp_era5_frame2():
         linewidth=1.5,
         label="1.5 °C is above the planetary boundary",
     )
-    ax.scatter(latest["date"], latest["temp_average"], color="#b22222", zorder=3)
+    ax.scatter(latest["date"], latest["T_average"], color="#b22222", zorder=3)
 
     # frame2.17 Display both fit equations and their R² values with the latest observation.
     ax.text(
@@ -188,7 +187,7 @@ def temp_era5_frame2():
             f"T = {linear_coefficients[0]:.6f}(year - 2000) "
             f"{linear_coefficients[1]:+.6f} °C\n"
             f"Linear R² = {linear_r_squared:.4f}\n"
-            f"Latest: {latest['temp_average']:.3f} °C ({latest['date']:%Y-%m-%d})"
+            f"Latest: {latest['T_average']:.3f} °C ({latest['date']:%Y-%m-%d})"
         ),
         transform=ax.transAxes,
         va="top",
@@ -227,8 +226,8 @@ def temp_era5_frame2():
     ax.set_xlabel("Date")
     ax.set_ylabel("Temperature anomaly (°C)")
     ax.set_ylim(
-        min(float(plot_data["temp_average"].min()), benchmark, float(quadratic_forecast.min()), float(linear_forecast.min())) - 0.05,
-        max(float(plot_data["temp_average"].max()), benchmark, float(quadratic_forecast.max()), float(linear_forecast.max())) + 0.05,
+        min(float(plot_data["T_average"].min()), benchmark, float(quadratic_forecast.min()), float(linear_forecast.min())) - 0.05,
+        max(float(plot_data["T_average"].max()), benchmark, float(quadratic_forecast.max()), float(linear_forecast.max())) + 0.05,
     )
 
 
