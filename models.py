@@ -1093,18 +1093,16 @@ def T_78(t):
 
 
 ###############################################################
-# 200      plot200   make a new figure  as AI coded   #########
+# 200     frame2 = 2         #########                #########
 ###############################################################
-# plot200 = 2 # 2=new figure with era5 temperature and quadratic curve
-# chat05 visualize work/_48_era5_in.csv column temp_average like
-#        https://climatecasino.substack.com/p/dear-everyone-150c-is-yesterdays
+# frame2 = 2 # 2=new figure with era5 temperature and quadratic curve
 #
-# 200.1 main.py line 606 call eres_era5_frame2()
-# 200.2 main.py line 422 eres_era5_frame2
-
+# frame2.1 main.py line 606 call eres_era5_frame2()
+# frame2.2 main.py line 422 eres_era5_frame2
 #
-
 # 2026.11.01 a second figure is made with:  plot200 = 2
+
+
 
 
 ###############################################################
@@ -1563,6 +1561,9 @@ write the text in pink with texsize 18
 eres_era5_frame2
 
 ceres_era5_frame2
+
+# frame2.
+# frame2.
 
 
 """

@@ -1,5 +1,5 @@
 # main.py
-v = "5P74" # frame2 = 2 # 2=new figure with era5 temperature and quadratic curve 209
+v = "5P75" # frame2 = 2 # 2=new figure with era5 temperature and quadratic curve 209
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

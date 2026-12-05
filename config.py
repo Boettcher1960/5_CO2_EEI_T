@@ -32,7 +32,7 @@ frame_save = 2  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
 frame_headline = "0"
-figure_number  = 0 # 0,1,4 write figure 4 in the headline for substack
+figure_number  = 7 # 0,1,4 write figure 4 in the headline for substack
 
 figure303 = 0 # 3 , 4 
               # for figure303 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
