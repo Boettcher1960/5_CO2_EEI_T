@@ -505,8 +505,9 @@ def convert_ceres_to_csv(input_file, output_file):
 
 
 
-# 200.2 ceres.py line 422 fig_202_era5_temp_quadratic
-def fig_202_era5_temp_quadratic():
+# 200.2 ceres.py line 422 eres_era5_frame2
+
+def ceres_era5_frame2():
     """Plot ERA5 temperature averages with linear and quadratic trends to 2055."""
     # input_path = "work/_48_era5_in.csv"
     input_path = "work/_68_out.csv"

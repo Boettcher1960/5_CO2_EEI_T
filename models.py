@@ -1099,8 +1099,9 @@ def T_78(t):
 # chat05 visualize work/_48_era5_in.csv column temp_average like
 #        https://climatecasino.substack.com/p/dear-everyone-150c-is-yesterdays
 #
-# 200.1 main.py line 606 call fig_202_era5_temp_quadratic()
-# 200.2 main.py line 422 fig_202_era5_temp_quadratic
+# 200.1 main.py line 606 call eres_era5_frame2()
+# 200.2 main.py line 422 eres_era5_frame2
+
 #
 
 # 2026.11.01 a second figure is made with:  plot200 = 2
@@ -1559,17 +1560,9 @@ write the text in pink with texsize 18
 
 
 
-frame1
+eres_era5_frame2
 
-figure100
-
-main_figure_1
-
-main_frame1
-
-run_10_png
-run_10_frames
-
+ceres_era5_frame2
 
 
 """
