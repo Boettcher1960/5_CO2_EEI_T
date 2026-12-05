@@ -1038,17 +1038,12 @@ def ceres_eei_frame4():
        # filename = "figure_5_EEI"
        path2 = f"/Users/thomasboettcher/Desktop/figure_5_EEI"
        fig.savefig(path2, dpi=300, bbox_inches="tight")
-       if print_debug > 9:
-          print(f"ceres_1042: saved figure_5 to desktop {path2}")
-
     if frame_save > 13:
        output_path = dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"ceres_1050: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
-    # save_file( fig, dir1 , filename )
-
+        print(f"ceres_1046: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
 
 
     # 404.72 Print the quadratic fit equation and R-squared value.

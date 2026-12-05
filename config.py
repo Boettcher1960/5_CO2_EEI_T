@@ -11,25 +11,13 @@
 
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
-run_10_png = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-figure100 = 0   #  0 means create no old figure 1= make old figure
+run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
+frame1 = 1   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
-                #  0 means create no old figure 1= make old figuure
-figure202 = 0 # 2=new figure with era5 temperature and quadratic curve 209
-figure303 = 0 # 3 , 4 
-              # for figure303 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
-              # for figure303 = 4 make linear x axis and plot in Rovang_figure_2.png
+                #  0 means create no old figure 1= make old figure
 
 
-save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-save_dir = f"ceres/" # f"temp/" 
-frame_save = 25  # 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
-                #       save 14=save png in temp  15=save csv  20 save all 13
-#frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
-frame_headline = "0"
-figure_number = 0 # 0,1,4 write figure 4 in the headline for substack
-
-frame4 = 48 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
+frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
@@ -37,6 +25,18 @@ frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
 
+save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+save_dir = f"ceres/" # f"temp/" 
+frame_save = 2  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+                #       save 14=save png in temp  15=save csv  20 save all 13
+#frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
+frame_headline = "0"
+figure_number = 0 # 0,1,4 write figure 4 in the headline for substack
+
+figure202 = 0 # 2=new figure with era5 temperature and quadratic curve 209
+figure303 = 0 # 3 , 4 
+              # for figure303 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
+              # for figure303 = 4 make linear x axis and plot in Rovang_figure_2.png
 
 # 8.5 configure the right axis legend 
 yr_60  = 60  # 60 50 (0=no right yaxis) 60 * 4 = 240 pixel to the right
@@ -193,7 +193,7 @@ text60a = "An EEI of 2 W/m² sustained over a decade would add roughly half a de
 text60b = "with EEI of 2 W/m²    sustained over decades:     2035=2°C    2055=3°C     2075=4°C"
 # 10 years 0.5°C * 1.5/2 = 0.375°C x years = 10 * 2 /1.5 = 13.3 years 27 years for 1°C more
 text60c = "with EEI of 1.5 W/m² sustained over decades:     2038=2°C    2065=3°C     2092=4°C"
-text60 = "the measured EEI - CERES satellites -  warmed the earth 1.5°C in the year 2025     60"  # if figure100 > 99
+text60 = "the measured EEI - CERES satellites -  warmed the earth 1.5°C in the year 2025     60"  # if frame1 > 99
   
 
 text63 = "carbon brief cummulative CO2 emissions in GtCO2 since 1750    ourworldindata     63"
@@ -451,7 +451,7 @@ print_debug = 18 # print some items
 
 # 111.1 overwrite config values 
 
-if figure100 == 102:
+if frame1 == 102:
    # used in Substack: Global Warming EEI sets the World on Fire #28
    text100 = "Figure 2: Global Warming ... possible Temperature in 2050 = 2.5°C with  Hansen linear fit +0.4°C"
 
@@ -479,9 +479,9 @@ if figure100 == 102:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__460  {figure100}", text100)
+      print(f"config__460  {frame1}", text100)
 
-elif figure100 == 104:
+elif frame1 == 104:
    # used in Substack: Global Warming EEI sets the World on Fire #28
    text100 = "Figure 4: Global Warming ... possible Temperature in 2050 = 2.6°C using Tom Harris quadratic fit"
 
@@ -510,10 +510,10 @@ elif figure100 == 104:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__492  {figure100}", text100)
+      print(f"config__492  {frame1}", text100)
 
 
-elif figure100 == 105:
+elif frame1 == 105:
    # used in Substack: Global Warming EEI sets the World on Fire #28
    text100 = "Figure 5: Global Warming calculated with linear EEI increase.   Result = 2.7°C in the year 2050"
 
@@ -555,9 +555,9 @@ elif figure100 == 105:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__534  {figure100}", text100)
+      print(f"config__534  {frame1}", text100)
 
-elif figure100 == 106:
+elif frame1 == 106:
    # used in Substack: Global Warming EEI sets the World on Fire #28
    text100 = "Figure 6: Global Warming Temperature  calculated with EEI quadratic increase in 2050 = 3°C  "
 
@@ -591,9 +591,9 @@ elif figure100 == 106:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__534  {figure100}", text100)
+      print(f"config__534  {frame1}", text100)
 
-elif figure100 == 107:
+elif frame1 == 107:
    # used in Substack: Global Warming EEI sets the World on Fire #28
    text100 = "Figure 7: Global Warming Temperature  calculated with constant EEI = 1.5 W/m²  in 2050 = 2.4°C  "
 
@@ -630,10 +630,10 @@ elif figure100 == 107:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__614  {figure100}", text100)
+      print(f"config__614  {frame1}", text100)
 
 
-if figure100 == 110:
+if frame1 == 110:
    # used in Substack: Global Warming EEI sets the World on Fire #28
    text100 = "Figure 10: Global Warming ... possible Temperatures in ..2050...  EEI, Hansen..."
 
@@ -677,9 +677,9 @@ if figure100 == 110:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__450  {figure100}", text100)
+      print(f"config__450  {frame1}", text100)
 
-elif figure100 == 111:
+elif frame1 == 111:
    text100 = "Figure 111: Global Warming calculated with EEI constant & linear & quadratic   in 2050 = 2.4...3°C  "
 
    plot74_GIS_T = 2 # Hansen GISS temperature
@@ -725,10 +725,10 @@ elif figure100 == 111:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__699  {figure100}", text100)
+      print(f"config__699  {frame1}", text100)
 
 
-elif figure100 == 112:
+elif frame1 == 112:
    text100 = "Figure 112: Global Warming calculated with EEI and Temperature   in 2050 = 2.4...3°C  "
 
    plot74_GIS_T = 2 # Hansen GISS temperature
@@ -777,7 +777,7 @@ elif figure100 == 112:
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
-      print(f"config__757  {figure100}", text100)
+      print(f"config__757  {frame1}", text100)
    
 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 , 409 Global Warming EEI sets the World on Fire #28 Published 20. Nov
 if frame4 == 409:  
@@ -805,10 +805,10 @@ if frame4 == 409:
 
 
 
-def apply_figure100_settings(figure_id):
+def apply_frame1_settings(figure_id):
    """Apply and return the settings for a supported Figure 100 variant."""
    shared_settings = {
-       "figure100": figure_id,
+       "frame1": figure_id,
        "plot74_GIS_T": 2,
        "text74": "measured Temperature in °C from  giss.nasa.gov   Hansen+0.3°C                             74",
        "c74": "green",

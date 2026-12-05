@@ -1559,13 +1559,17 @@ write the text in pink with texsize 18
 
 
 
-temp_500_days_frame6
-ceres_eei_frame4
+frame1
 
-ceres_eei_frame4
+figure100
 
-frame4
-frame4
+main_figure_1
+
+main_frame1
+
+run_10_png
+run_10_frames
+
 
 
 """

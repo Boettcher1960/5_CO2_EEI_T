@@ -1,5 +1,5 @@
 # main.py
-v = "5P72" # frame4_eei_ceres.png
+v = "5P73" # frame1 = 1 
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -226,16 +226,16 @@ def save_csv( output_data , dir1 , filename ):
 
 
 ####################################################################
-# 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
-# frame_save =  12 = figure{figure100}_EEI_T.png
+# 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+# frame_save =  12 = figure{frame1}_EEI_T.png
 def save_png1(fig):
     output_dir = os.path.join(os.path.dirname(__file__), "png")
     os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, f"figure{figure100}_EEI_T.png")
-    if frame_save > 11: # 12 = figure{figure100}_EEI_T.png
+    path = os.path.join(output_dir, f"figure{frame1}_EEI_T.png")
+    if frame_save > 11: # 12 = figure{frame1}_EEI_T.png
        fig.savefig(path, dpi=300, bbox_inches="tight")
        if print_debug > 9:
-          print(f"main_238: saved figure {figure100} to {path}")
+          print(f"main_238: saved figure {frame1} to {path}")
 
 
 ####################################################################
@@ -251,11 +251,11 @@ def save_png5(fig):
 
 
 ####################################################################
-# main_figure_1():  # make one figure only
+# main_frame1():  # make one figure only
 ####################################################################
-def main_figure_1():  # make one figure only
+def main_frame1():  # make one figure only
     """Main execution function"""
-    global figure100
+    global frame1
     
     # Create header parameter string
     header_parameter = (f" "
@@ -268,7 +268,7 @@ def main_figure_1():  # make one figure only
                        f"{linear_41_75}{plot76_my_T}")
     
     if print_debug > 9:
-       print("main_199: start figure_1 =", figure100)
+       print("main_199: start figure_1 =", frame1)
 
     # Process CERES data
     ceres_process_data()
@@ -339,12 +339,12 @@ def main_figure_1():  # make one figure only
 
     # Close figure
     plt.close(fig)
-    # end main_figure_1() make one figure only
+    # end main_frame1() make one figure only
 
 
-def apply_figure100_settings(figure_id):
+def apply_frame1_settings(figure_id):
     """Apply one Figure 100 configuration to every module that consumes it."""
-    settings = config_module.apply_figure100_settings(figure_id)
+    settings = config_module.apply_frame1_settings(figure_id)
     globals().update(settings)
     for module in (
         data_processing_module,
@@ -360,29 +360,29 @@ def apply_figure100_settings(figure_id):
 
 def main():
     """Main execution function"""
-    global figure100
+    global frame1
 
     # process 5 figure ibn one run:  figure102....figure110 
-    if run_10_png > 10:
+    if run_10_frames > 10:
         for figure_id in (102, 103, 105, 106, 110):
-            apply_figure100_settings(figure_id)
-            main_figure_1()
-    elif run_10_png == 3:
+            apply_frame1_settings(figure_id)
+            main_frame1()
+    elif run_10_frames  == 3:
         figure_id = 103
-        apply_figure100_settings(figure_id)
-        main_figure_1()
-    elif run_10_png == 5:
+        apply_frame1_settings(figure_id)
+        main_frame1()
+    elif run_10_frames  == 5:
         figure_id = 105
-        apply_figure100_settings(figure_id)
-        main_figure_1()
-    elif run_10_png == 6:
+        apply_frame1_settings(figure_id)
+        main_frame1()
+    elif run_10_frames  == 6:
         figure_id = 106
-        apply_figure100_settings(figure_id)
-        main_figure_1()
+        apply_frame1_settings(figure_id)
+        main_frame1()
 
 
-    if figure100 > 0:    # one figure 100
-        main_figure_1()
+    if frame1 > 0:    # one figure 100
+        main_frame1()
     if figure202 > 0:    # one figure 200
         fig_202_era5_temp_quadratic()
     if figure303 == 3:   # one figure 300

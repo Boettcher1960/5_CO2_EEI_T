@@ -940,7 +940,7 @@ def plot_9_create_all_plots(ax1, data):
          ax28.set_ylim(y_28min, y_28max)
          if print_debug > 9:
            print(f"plot_1242: ax28 28.8 ={plot28_E_T}")
-         if plot28_E_T > 2 and figure100 < 99:
+         if plot28_E_T > 2 and frame1 < 99:
            plot8_right_y_axe_for_C_28( ax28 , 0 ) # 28.4 line 967
 
     if plot29_ETq > 0:
@@ -957,7 +957,7 @@ def plot_9_create_all_plots(ax1, data):
          ax29.set_ylim(y_29min, y_29max)
          if print_debug > 9:
            print(f"plot_923: ax29 29.8 ={plot29_ETq}")
-         if plot29_ETq > 2 and figure100 < 99:
+         if plot29_ETq > 2 and frame1 < 99:
            plot8_right_y_axe_for_C_29( ax29 , 0 ) # 29.4 line 967
 
     if plot30_c > 0:
@@ -974,7 +974,7 @@ def plot_9_create_all_plots(ax1, data):
          ax30.set_ylim(y_30min, y_30max)
          if print_debug > 9:
            print(f"plot_923: ax30 30.8 ={plot30_c}")
-         if plot30_c > 2 and figure100 < 99:
+         if plot30_c > 2 and frame1 < 99:
            plot8_right_y_axe_for_C_30( ax30 , 0 ) # 30.4 line 967
 
 
@@ -1352,8 +1352,8 @@ def plot_9_create_all_plots(ax1, data):
          ax60.set_ylim(y_60min, y_60max)
          if print_debug > 9:
            print(f"plot_1242: ax60 60.8 ={play_60_T_E}")
-           # and figure100 < 99:
-         if (play_60_T_E > 2 and line2_play != 60) and figure100 < 99:
+           # and frame1 < 99:
+         if (play_60_T_E > 2 and line2_play != 60) and frame1 < 99:
            plot8_right_y_axe_for_C_60( ax60 , 0 ) # 60.4 line 967
 
 
@@ -1652,7 +1652,7 @@ def plot_9_create_all_plots(ax1, data):
        ax78.set_ylim(y_78min, y_78max) # scale
        if print_debug > 9:
             print(f"plot1654: no need for second T axis on the right ax78 ={plot_T_78} {'='*2}")
-       if plot_T_78 > 2 and figure100 < 99:
+       if plot_T_78 > 2 and frame1 < 99:
             plot8_right_y_axe_for_T_78(ax78,0) # 78.5 line 540
        # end 78.66 plot_T_78
 

@@ -74,7 +74,7 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
     #              f" {filename} version {v} ")
     #               https://thomas1960.substack.com/
     text_below = (f"             https://thomas1960.substack.com/ "
-                  f"        figure={figure100} "
+                  f"        figure={frame1} "
                   f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
                   f"       version={v}"
                   f"  ")
@@ -89,7 +89,7 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
 # text_2_print_head_line(ax1, x_anf, x_end, yl_mode): line 30
 def text_2_print_head_line(ax1, x_anf, x_end, yl_mode):
     trs = 20
-    if figure100 > 100:  
+    if frame1 > 100:  
        ax1.text(-0.1, 1.05, text100, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
 
     # "CO2 concentration in ppm   CO2= 0.0132t² - 51t + 49,536   (CO2 emission linear)  23", 
@@ -503,7 +503,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     elif play_60_T_E > 0 and line4_play == 60: # EEI of 2 W/m² over 10 years results in 0.5°C warming
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr4y, c60)
         p60_text = f"Warming °C EEI of 2 W/m² applied 10 years warmes 0.5°C     m={play_60_T_E} y={a60_start} +{a60_offset}  60"
-        if figure100 > 100: p60_text = text60
+        if frame1 > 100: p60_text = text60
         text_4_add_text(ax1, tr2x, tr4y, p60_text, c60, trs) 
     elif play_61_EEI > 0 and line4_play == 61:
             text_3_add_legend_line(fig, lr2x1, lr2x2, lr4y, c61)
