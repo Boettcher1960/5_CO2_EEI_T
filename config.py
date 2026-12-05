@@ -266,8 +266,8 @@ y_55max = 9 # plot55_population_on = 5
 
 y_60min = 0.5  #  Temperature in °C y axis left mode
 y_60max = 2.5  #  Temperature in °C y axis left mode
-y_61min = 0  #  also for figure 404  EEI in W/m2 y axis left mode
-y_61max = 2  #   also for figure 404  EEI in W/m2 y axis left mode
+y_61min = 0  #  also for frame4  EEI in W/m2 y axis left mode
+y_61max = 2  #   also for frame4  EEI in W/m2 y axis left mode
 
 y_62min = 0  # EEA in ZJ
 y_62max = 400  # EEA in ZJ

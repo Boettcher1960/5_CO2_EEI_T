@@ -38,8 +38,8 @@ def ceres_process_data():
        if print_debug > 9:
            print(f"ceres_37: plot28_E_T   28.25    ={plot28_E_T}")
        # 28.39 read the file created in frame4   df28g = pd.read_csv("work/_404EEI_48Month.csv")
-       # df28g = pd.read_csv("work/file404_48Month.csv") # made by figure 404
-       df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
+       # df28g = pd.read_csv("work/file404_48Month.csv") # made by frame4
+       df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
        # 28.41
        df28g["T_E"] = (
               df28g["linear_fit"]
@@ -62,7 +62,7 @@ def ceres_process_data():
             print(f"ceres_62: plot29_ETq   28.25    ={plot29_ETq}")
         # 29.39 read the file created in frame4    work/_404EEI_48Month.csv
         # df29g = pd.read_csv("work/_404EEI_48Month.csv")
-        df29g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
+        df29g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
         # 29.41
         df29g["T_E"] = (
             df29g["quadratic_value"]
@@ -730,7 +730,7 @@ def ceres_eei_frame4():
     # 402.11 comment 1
     # 402.12 comment 3
     #if frame4 not in (12, 24, 48):
-    #    raise ValueError("Figure 404 must be set to 12, 24, or 48.")
+    #    raise ValueError("frame4 must be set to 12, 24, or 48.")
     # 404.20 Use the configured averaging window when rebuilding the monthly EEI series.
     window_months = frame4
     min1_periods = 12
@@ -836,7 +836,7 @@ def ceres_eei_frame4():
     else:
         quadratic_r_squared = linear_r_squared = float("nan")
 
-    # 404.32 Create the canvas and axes for the Figure 404 plot.
+    # 404.32 Create the canvas and axes for the frame4 plot.
     fig, ax = plt.subplots(figsize=(13, 9))
     # 404.33 Draw the averaged EEI observations as a red line.
     ax.plot(
@@ -1023,7 +1023,6 @@ def ceres_eei_frame4():
         )
     )
 
-    
     # 404.70 Create the output folder 
     # os.makedirs(os.path.dirname(output_path), exist_ok=True)
     # fig.savefig(output_path, dpi=300, bbox_inches="tight")
@@ -1035,19 +1034,26 @@ def ceres_eei_frame4():
        output_path = save_root + dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     #
+    if frame_save > 3: # save figure_5_EEI.png to desktop
+       # filename = "figure_5_EEI"
+       path2 = f"/Users/thomasboettcher/Desktop/figure_5_EEI"
+       fig.savefig(path2, dpi=300, bbox_inches="tight")
+       if print_debug > 9:
+          print(f"ceres_1042: saved figure_5 to desktop {path2}")
+
     if frame_save > 13:
        output_path = dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"ceres_1042: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+        print(f"ceres_1050: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
     # save_file( fig, dir1 , filename )
 
 
 
     # 404.72 Print the quadratic fit equation and R-squared value.
     print(
-        "Figure 404 quadratic fit: "
+        "frame4 quadratic fit: "
         f"EEI = {coefficients[0]:.9f}(year - {x_anf})^2 "
         f"{coefficients[1]:+.9f}(year - {x_anf}) "
         f"{coefficients[2]:+.9f} W/m²; "
@@ -1055,14 +1061,14 @@ def ceres_eei_frame4():
     )
     # 404.73 Print the linear fit equation and R-squared value.
     print(
-        "Figure 404 linear fit: "
+        "frame4 linear fit: "
         f"EEI = {linear_coefficients[0]:.9f}(year - {x_anf}) "
         f"{linear_coefficients[1]:+.9f} W/m²; "
         f"R² = {linear_r_squared:.6f}"
     )
 
     # 404.74 Report where the generated image was saved.
-    print(f"Saved Figure 404 to {output_path}")
+    print(f"Saved frame4 to {output_path}")
     # 404.75 Report where the fitted monthly quadratic series was saved.
     print(f"Saved monthly quadratic values to {forecast_output_path}")
     # 404.76 Display the figure interactively.
@@ -1201,9 +1207,9 @@ def ceres_running_average(input_csv,
     valid_records = df_output[column_name].notna().sum()
     #print(f"{window_months}-month running average saved to {output_csv}")
     #print(f"Valid records: {valid_records} out of {len(df_output)}")
-    if print_debug > 9:
-        print(f"ceres935: Valid records: {valid_records} out of {len(df_output)}")
-        print(f"ceres936: {window_months}-month running average saved to {output_csv} ")
+    if print_debug > 19:
+        print(f"ceres1205: Valid records: {valid_records} out of {len(df_output)}")
+        print(f"ceres1206: {window_months}-month running average saved to {output_csv} ")
     return df_output
     # end part 62.c  CERES.csv (perform averaging)
 

@@ -61,24 +61,24 @@ def T_model76(t):
 #########################################################
 # plot27_EsT = 0 #  EEI simulates EEI linear  every 1 W/m²/month 
 # 5M60 run 2000 48month
-# Figure 404 quadratic fit: EEI = 0.001172890(year - 2000)^2 +0.009681549(year - 2000) +0.437438919 W/m²; R² = 0.960527
-# Figure 404 linear fit: EEI = 0.041051726(year - 2000) +0.296319164 W/m²; R² = 0.925173
+# frame4 quadratic fit: EEI = 0.001172890(year - 2000)^2 +0.009681549(year - 2000) +0.437438919 W/m²; R² = 0.960527
+# frame4 linear fit: EEI = 0.041051726(year - 2000) +0.296319164 W/m²; R² = 0.925173
 # 2050 3.859032797  2.350615930
 # 5M61 run 2005 48month
-# Figure 404 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
-# Figure 404 linear fit: EEI = 0.047882325(year - 2005) +0.408183537 W/m²; R² = 0.949764
+# frame4 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
+# frame4 linear fit: EEI = 0.047882325(year - 2005) +0.408183537 W/m²; R² = 0.949764
 # 2050 3.540003616   2.564883279
 # 5M62 run 2015 48month
-# Figure 404 quadratic fit: EEI = -0.000087244(year - 2015)^2 +0.056552005(year - 2015) +0.842952582 W/m²; R² = 0.942451
-# Figure 404 linear fit: EEI = 0.055541778(year - 2015) +0.844887528 W/m²; R² = 0.942430
+# frame4 quadratic fit: EEI = -0.000087244(year - 2015)^2 +0.056552005(year - 2015) +0.842952582 W/m²; R² = 0.942451
+# frame4 linear fit: EEI = 0.055541778(year - 2015) +0.844887528 W/m²; R² = 0.942430
 # 2050 2.717500222   2.791163994
 # 5M63 run 2020 48month
-# Figure 404 quadratic fit: EEI = -0.003164968(year - 2020)^2 +0.075137023(year - 2020) +1.105042892 W/m²; R² = 0.826644
-# Figure 404 linear fit: EEI = 0.054312931(year - 2020) +1.127578602 W/m²; R² = 0.818423
+# frame4 quadratic fit: EEI = -0.003164968(year - 2020)^2 +0.075137023(year - 2020) +1.105042892 W/m²; R² = 0.826644
+# frame4 linear fit: EEI = 0.054312931(year - 2020) +1.127578602 W/m²; R² = 0.818423
 # 2050 0.505895215    2.759229566
 # 5M64 run 2005 48month
-# Figure 404 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
-# Figure 404 linear fit: EEI = 0.047882325(year - 2005) +0.408183537 W/m²; R² = 0.949764
+# frame4 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
+# frame4 linear fit: EEI = 0.047882325(year - 2005) +0.408183537 W/m²; R² = 0.949764
 # copy file404_48Month.csv  to _404EEI_48Month.csv
 # 2050   3.540003616  2.564883279
 
@@ -189,12 +189,12 @@ def T_model76(t):
 #        Figure 4  linear fit: EEI = 0.047885872(year - 2005) +0.408158029 W/m²; R² = 0.950318
 # 404.33 the file            work/file404_48Month.csv is created by ceres_eei_frame4()
 # 404.34  copy the file read_csv/_28_EEI_calc_Sep2026_48Month.csv
-# 404.35  edit cees line 40 df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
+# 404.35  edit cees line 40 df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
 #
 # 28.36 run plot28_E_T = 5 ; a28_start = 2026.5 ; a28_offset = 1.5 
 # 28.3
 #
-#         edit ceres line 63 df29g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by figure 404
+#         edit ceres line 63 df29g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
 #
 ############################ play_66_OLR = 48 #####################################
 # 41.37 in config.py set play_66_OLR = 48 
@@ -1145,7 +1145,7 @@ def Figure_304():
 
 
 ###############################################################
-# 404   frame4 = 48   make a new Figure 404        #########
+# 404   frame4 = 48   make a new frame4        #########
 ###############################################################
 #
 #   frame4 = 12 = 1 years moving average
@@ -1154,11 +1154,11 @@ def Figure_304():
 #   frame4 = 48 = 4 years moving average
 
 #
-#  Aug.26 data Figure 404 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
-#  Aug.26 data Figure 404 linear fit: EEI = 0.047882325(year - 2005) +0.408183537 W/m²; R² = 0.949764
+#  Aug.26 data frame4 quadratic fit: EEI = 0.000859832(year - 2005)^2 +0.029327812(year - 2005) +0.474645167 W/m²; R² = 0.959348
+#  Aug.26 data frame4 linear fit: EEI = 0.047882325(year - 2005) +0.408183537 W/m²; R² = 0.949764
 #
-#  Sep.26 data Figure 404 quadratic fit: EEI = 0.001162255(year - 2000)^2 +0.009909988(year - 2000) +0.436661712 W/m²; R² = 0.960761
-#  Sep.26 data Figure 404 linear fit: EEI = 0.041092612(year - 2000) +0.295952384 W/m²; R² = 0.925869
+#  Sep.26 data frame4 quadratic fit: EEI = 0.001162255(year - 2000)^2 +0.009909988(year - 2000) +0.436661712 W/m²; R² = 0.960761
+#  Sep.26 data frame4 linear fit: EEI = 0.041092612(year - 2000) +0.295952384 W/m²; R² = 0.925869
 #
 #
 # frame4 = 48 # 12, 24, 36 , 48  96    48=create quadratic-fit figure for matching play_61_EEI
@@ -1564,10 +1564,8 @@ ceres_eei_frame4
 
 ceres_eei_frame4
 
-
-404c
 frame4
-
+frame4
 
 
 """
