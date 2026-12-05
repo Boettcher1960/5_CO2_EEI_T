@@ -1,5 +1,5 @@
 # main.py
-v = "5P68" # 2026.12.04  works    plot_T_78 = 4
+v = "5P69" # temp_500_days_frame6()
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -23,7 +23,7 @@ import sys
 
 # Import modules
 from temp import *
-#from temp import fig_504_era5_temp_last_365_days
+#from temp import temp_500_days_frame6
 #from temp import fig_505_era5_temp_quadratic
 from config import *
 from data_processing import *
@@ -391,8 +391,9 @@ def main():
         Figure_304()
     if figure404 > 1:    # one figure 400
         fig_404_eei_quadratic()
-    if figure504 > 0:   # one figure 504 ERA5 trailing 365-day temperature
-        fig_504_era5_temp_last_365_days()
+    if frame6 > 0:   # one figure 504 ERA5 trailing 365-day temperature
+        temp_500_days_frame6()
+
 
 
     if figure505 > 1:    # one figure 5 era5 temperature

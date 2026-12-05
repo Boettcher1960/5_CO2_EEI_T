@@ -59,14 +59,14 @@ def convert_ceres_to_csv(input_file, output_file):
 
 
 ###########################################################################
-#    504       figure504 = 4
+#    504       frame6 = 4
 ###########################################################################
-# figure504 = 4 # 1=create ERA5 trailing 365-day temperature figure
-# figure504_days_linear_fit = 50 # use 30 days for quadratic fit
-#     figure504_days_linear_fit = 30
+# frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
+# frame6_days_linear_fit = 50 # use 30 days for quadratic fit
+#     frame6_days_linear_fit = 30
 # figure5_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
-def fig_504_era5_temp_last_365_days():
+def temp_500_days_frame6():
     """Plot the daily trailing 365-day ERA5 temperature average."""
     source_url = (
         "https://sites.ecmwf.int/data/climatepulse/data/series/"
@@ -137,17 +137,17 @@ def fig_504_era5_temp_last_365_days():
             f"plot interval starting {plot_start_date:%Y-%m-%d}"
         )
     if (
-        not isinstance(figure504_days_linear_fit, int)
-        or figure504_days_linear_fit < 3
+        not isinstance(frame6_days_linear_fit, int)
+        or frame6_days_linear_fit < 3
     ):
         raise ValueError(
-            "Error_513 figure504_days_linear_fit must be an integer of at least 3; "
-            f"got {figure504_days_linear_fit!r}"
+            "Error_513 frame6_days_linear_fit must be an integer of at least 3; "
+            f"got {frame6_days_linear_fit!r}"
         )
     
     # 504.33 
     fit_start_date = latest_era5_date - pd.Timedelta(
-        days=figure504_days_linear_fit - 1
+        days=frame6_days_linear_fit - 1
     )
     # 504.35 fit_data
     fit_data = plot_data.loc[plot_data["date"] >= fit_start_date].copy()
@@ -155,7 +155,7 @@ def fig_504_era5_temp_last_365_days():
     if len(fit_data) < 3:
         raise ValueError(
             f"Error_514 At least three valid daily averages are required for the "
-            f"{figure504_days_linear_fit}-day fits; got {len(fit_data)}"
+            f"{frame6_days_linear_fit}-day fits; got {len(fit_data)}"
         )
     # 504.37 fit_data 
     fit_x = (fit_data["date"] - latest_era5_date).dt.days.to_numpy()
@@ -232,7 +232,7 @@ def fig_504_era5_temp_last_365_days():
         color="green",
         linestyle=":",
         linewidth=2,
-        label=f"Linear fit (last {figure504_days_linear_fit} days)",
+        label=f"Linear fit (last {frame6_days_linear_fit} days)",
     )
 
     ########
@@ -243,7 +243,7 @@ def fig_504_era5_temp_last_365_days():
         color="purple",
         linestyle="--",
         linewidth=2,
-        label=f"Quadratic fit (last {figure504_days_linear_fit} days)",
+        label=f"Quadratic fit (last {frame6_days_linear_fit} days)",
     )
 
     ####################################################
@@ -265,7 +265,7 @@ def fig_504_era5_temp_last_365_days():
     # 504.86 print the default headline
     else:
          ax.set_title(
-           f"Figure504_era5_temperature anomaly calculated as 365-day running average",
+           f"frame6_era5_temperature anomaly calculated as 365-day running average",
            loc="left",
            x=-0.05,
            fontsize=18,
@@ -348,10 +348,10 @@ def fig_504_era5_temp_last_365_days():
     )
 
     ##########################################
-    # 504.130 purple box for quadratic_formula figure504_days_linear_fit = 30
+    # 504.130 purple box for quadratic_formula frame6_days_linear_fit = 30
     quadratic_formula = (
         # f"{temp504_2027_quadratic:.3f} °C temperature for 2026 with ERA5 data"
-        f"{temp504_2027_quadratic:.3f} °C temperature with last {figure504_days_linear_fit} days analyzed."
+        f"{temp504_2027_quadratic:.3f} °C temperature with last {frame6_days_linear_fit} days analyzed."
         f"\n"
         # f"d = days since {latest_era5_date:%Y-%m-%d}\n"
         f"T = {quadratic_coefficients[0]:+.8f} × d² "
@@ -507,7 +507,7 @@ def fig_504_era5_temp_last_365_days():
     # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
     #
     dir1 = "temp/"
-    filename = "figure504_era5_temp_last_365_days.png"
+    filename = "frame6_era5_temp_last_365_days.png"
     if figure5_save > 1:
        save_file( fig , dir1 , filename )
 

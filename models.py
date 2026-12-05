@@ -1173,10 +1173,10 @@ def Figure_304():
 
 
 ###############################################################
-# 504    figure504     0    1   #########
+# 504    frame6     0    1   #########
 ###############################################################
-# figure504 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
-# figure504_days_linear_fit = 350 # use 30 days for quadratic fit
+# frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
+# frame6_days_linear_fit = 350 # use 30 days for quadratic fit
 # figure5_number = 6 # write figure 6 
 # figure5_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
 #
@@ -1408,7 +1408,7 @@ y_505max = 4 # maximum 4°C
 
 
 create a new figure 
-fig_504_era5_temp_last_365_days()
+temp_500_days_frame6()
 
 x axis shall be the date, having 500 days.
 (X=1) starting date shall be latest_era5_date - 1 year = 2025-11-25
@@ -1430,17 +1430,17 @@ ERA5 source date: 2026-11-24
 Average temperature of the last 365 days: 1.563 °C
 
 update
-fig_504_era5_temp_last_365_days()
+temp_500_days_frame6()
 and add a linear fit in dotted green
 and add a quadratic fit in dashed purple
 which use the last 30 days.
-figure504_days_linear_fit = 30 # use 30 days for quadratic fit
+frame6_days_linear_fit = 30 # use 30 days for quadratic fit
 
 add a text-box for linear fit in green
 add a text-box for quadratic fit in purple
 
 update
-fig_504_era5_temp_last_365_days()
+temp_500_days_frame6()
 add two variables and print in the boxes:
 temp504_2027_linear
 temp504_2027_quadratic
@@ -1449,7 +1449,7 @@ temp504_2027_linear is the calculated temperature for 2026-12-31
 temp504_2027_quadratic is the calculated temperature for 2026-12-31
 
 update
-fig_504_era5_temp_last_365_days()
+temp_500_days_frame6()
 make a pink band between 2027-01-01  2027-01-10
 add a red box in the upper middle:
 red_box = (
@@ -1557,24 +1557,17 @@ write the text in pink with texsize 18
 2026-11-27: 2.286 °C
 2026-11-28: 2.295 °C
 
-0.1
-0.22 0.35
-
-
-python
-how to skip read in lines beginning with a hash #
-pd.read_csv("temp/74_GISS_2026_04.csv")
 
 
 
-python how to read the asterik * values
-df = pd.read_csv("temp/74_GISS_2026_04.csv", comment="#")
-1880.0834,*
-1880.1666,*
-df = pd.read_csv("temp/74_GISS_2026_04.csv",
-                 comment="#",
-                 na_values=["*", "-999", "999.9", ""])
+frame6 = 1 #   5  1=create ERA5 trailing 365-day temperature figure
+frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
+temp_500_days_frame6
 
+shall be frame6 of f6
+
+temp_500_days_frame6
+temp_500_days_frame6
 
 
 """
