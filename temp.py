@@ -64,7 +64,7 @@ def convert_ceres_to_csv(input_file, output_file):
 # frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
 # frame6_days_linear_fit = 50 # use 30 days for quadratic fit
 #     frame6_days_linear_fit = 30
-# figure5_number = 5 # write figure 9 and use the 48 month averaging
+# frame_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
 def temp_500_days_frame6():
     """Plot the daily trailing 365-day ERA5 temperature average."""
@@ -111,16 +111,16 @@ def temp_500_days_frame6():
     # 504.20 calculate rolling 365 average
     data["temperature_average_365_days"] = (
         data["ano_91-20"].rolling(window=365, min_periods=365).mean()
-        + figure505_offset
+        + frame5_offset
     )
 
     # 504.24 last date
     latest_era5_date = data["date"].max()
-    temp_last_10_days = data["ano_91-20"].tail(10).mean() + figure505_offset
-    temp_last_30_days = data["ano_91-20"].tail(30).mean() + figure505_offset
-    temp_last_90_days = data["ano_91-20"].tail(90).mean() + figure505_offset
-    temp_last_180_days = data["ano_91-20"].tail(180).mean() + figure505_offset
-    temp_last_365_days = data["ano_91-20"].tail(365).mean() + figure505_offset
+    temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
+    temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
+    temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
+    temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
+    temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
 
 
 
@@ -247,16 +247,16 @@ def temp_500_days_frame6():
     )
 
     ####################################################
-    # 504.80 headline   header = f"Figure {figure5_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
-    if figure5_number > 0:
-        header = f"Figure {figure5_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    # 504.80 headline   header = f"Figure {frame_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    if frame_number > 0:
+        header = f"Figure {frame_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
         # 504.82 print the headline
         ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                             transform=ax.transAxes)
-    # 504.86 print the headline figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
-    elif figure5_headline != "0":
+    # 504.86 print the headline frame_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+    elif frame_headline != "0":
           ax.set_title(
-               figure5_headline,
+               frame_headline,
                loc="left",
                x=-0.05,
                fontsize=18,
@@ -272,10 +272,10 @@ def temp_500_days_frame6():
            pad=20,   # gap between title baseline and top of axes (points)
           )
 
-    # 504.90 latest_era5_temp = data["ano_91-20"].iloc[-1] + figure505_offset
+    # 504.90 latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
     latest_era5_temp = (
         data.loc[data["date"].eq(latest_era5_date), "ano_91-20"].iloc[-1]
-        + figure505_offset
+        + frame5_offset
     )
     # 504.100
     latest_365_day_average = plot_data.loc[
@@ -503,12 +503,12 @@ def temp_500_days_frame6():
     fig.tight_layout()
 
      ##########################################
-    # 504.240 figure5_save = 0 # 0=no save 2=save png desktop    9 save all
+    # 504.240 frame_save = 0 # 0=no save 2=save png desktop    9 save all
     # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
     #
     dir1 = "temp/"
     filename = "frame6_era5_temp_last_365_days.png"
-    if figure5_save > 1:
+    if frame_save > 1:
        save_file( fig , dir1 , filename )
 
        # output_path = save_root + dir1 + filename
@@ -528,9 +528,9 @@ def temp_500_days_frame6():
 
 
 
-# 505.2 fig_505_era5_temp_quadratic
-#  figure505 = 1461 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
-def fig_505_era5_temp_quadratic():
+# 505.2 temp_era5_frame5
+#  frame5 = 1461 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+def temp_era5_frame5():
     """Fetch ERA5 data, calculate its rolling average and trends, then plot/export."""
     source_url = (
         "https://sites.ecmwf.int/data/climatepulse/data/series/"
@@ -542,11 +542,11 @@ def fig_505_era5_temp_quadratic():
     # x_anf = 2000 from config.py
     # x_end = 2050
     # 505.10 consider 1461 days consider 4 years
-    rolling_rows = figure505
+    rolling_rows = frame5
 
     # 505.11 error 501
     if not isinstance(rolling_rows, int) or rolling_rows < 1:
-        raise ValueError(f"error 501 figure505 must be a positive integer; got {rolling_rows!r}")
+        raise ValueError(f"error 501 frame5 must be a positive integer; got {rolling_rows!r}")
 
     # 505.13 The source has descriptive comment lines before the CSV header.
     tls_context = ssl.create_default_context(cafile=certifi.where())
@@ -581,17 +581,17 @@ def fig_505_era5_temp_quadratic():
     # 505.26 interface the lastest date
     latest_era5_date = data["date"].max()
     # temp_last_1_day = data["date"].max()
-    # 505.27 interface the lastest temperature value figure505_offset = 0.91
-    latest_era5_temp = data["ano_91-20"].iloc[-1] + figure505_offset
+    # 505.27 interface the lastest temperature value frame5_offset = 0.91
+    latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
     last_14_days = data.tail(14).copy()
     last_14_days["temperature"] = (
-        last_14_days["ano_91-20"] + figure505_offset
+        last_14_days["ano_91-20"] + frame5_offset
     )
-    temp_last_10_days = data["ano_91-20"].tail(10).mean() + figure505_offset
-    temp_last_30_days = data["ano_91-20"].tail(30).mean() + figure505_offset
-    temp_last_90_days = data["ano_91-20"].tail(90).mean() + figure505_offset
-    temp_last_180_days = data["ano_91-20"].tail(180).mean() + figure505_offset
-    temp_last_365_days = data["ano_91-20"].tail(365).mean() + figure505_offset
+    temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
+    temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
+    temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
+    temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
+    temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
     # 505.28 leap year has 366 days
     days_in_year = np.where(data["date"].dt.is_leap_year, 366, 365)
     # 505.29 digital year
@@ -604,20 +604,20 @@ def fig_505_era5_temp_quadratic():
     data["T_average"] = data["ano_91-20"].rolling(  
         window=rolling_rows, # 4 years rolling average
         min_periods=rolling_rows,
-    ).mean() + figure505_offset # add 0.91°C to 1991 to 2020 value
+    ).mean() + frame5_offset # add 0.91°C to 1991 to 2020 value
     # 505.33 copy column "T_average" to column "T_average" 
     data["temp_average"] = data["T_average"]
     if (
-        not isinstance(figure505_days_linear_fit, int)
-        or figure505_days_linear_fit < 2
+        not isinstance(frame5_days_linear_fit, int)
+        or frame5_days_linear_fit < 2
     ):
         raise ValueError(
-            "figure505_days_linear_fit must be an integer of at least 2; "
-            f"got {figure505_days_linear_fit!r}"
+            "frame5_days_linear_fit must be an integer of at least 2; "
+            f"got {frame5_days_linear_fit!r}"
         )
     # 505.35
     linear_fit2_data = data.loc[data["temp_average"].notna()].tail(
-        figure505_days_linear_fit
+        frame5_days_linear_fit
     )
     # 505.36 Error_506
     if len(linear_fit2_data) < 2:
@@ -921,7 +921,7 @@ def fig_505_era5_temp_quadratic():
         color="orange",
         linestyle=":",
         linewidth=2.5,
-        label=f"Linear fit2 last {figure505_days_linear_fit} days",
+        label=f"Linear fit2 last {frame5_days_linear_fit} days",
     )
 
     ########################################
@@ -1012,12 +1012,12 @@ def fig_505_era5_temp_quadratic():
     ########################################
     # 505.171  red box4 text ERA5 Temperature moving average
     red_box = (
-        # f"ERA5 Temperature moving average over {figure505} days.\n"
+        # f"ERA5 Temperature moving average over {frame5} days.\n"
         f"{latest_era5_temp:.3f} °C     on    {latest_era5_date:%Y-%m-%d}        ERA5 data"
         f"\n"
         f"{temp_last_365_days:.3f} °C is the average temperature the last 365 days."
         f"\n"
-        f"The red curve above is the {figure505} day moving average."
+        f"The red curve above is the {frame5} day moving average."
     )
     # 505.172  red box4 plot
     ax.text(
@@ -1158,19 +1158,19 @@ def fig_505_era5_temp_quadratic():
 
     ###############################################################
     # 505.190 print the headline 
-    #    fig_505_era5_temp_quadratic
-    #   figure5_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
-    if figure5_number > 0:
+    #    temp_era5_frame5
+    #   frame_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+    if figure_number > 0:
           ax.set_title(
-           f"Figure {figure5_number}: ERA5 Temperature with quadratic and linear fits",
+           f"Figure {figure_number}: ERA5 Temperature with quadratic and linear fits",
            loc="left",
            x=-0.05,
            fontsize=18,
            pad=20,   # gap between title baseline and top of axes (points)
           )
-    elif figure5_headline != "0":
+    elif frame_headline != "0":
           ax.set_title(
-               figure5_headline,
+               frame_headline,
                loc="left",
                x=-0.05,
                fontsize=18,
@@ -1178,7 +1178,7 @@ def fig_505_era5_temp_quadratic():
               )
     else:
          ax.set_title(
-           f"Figure505_era5_temperature quadratic and linear fits",
+           f"frame5_era5_temperature quadratic and linear fits",
            loc="left",
            x=-0.05,
            fontsize=18,
@@ -1239,7 +1239,7 @@ def fig_505_era5_temp_quadratic():
         0.08, # x value 0.5 is middle  0.4 center
         0.01,
         f"{latest_era5_date:%Y-%m-%d} "
-        # f"  Temperature={latest_era5_temp}°C  10d={temp_last_10_days:.3f}°C   30d={temp_last_30_days:.3f}°C  90d={temp_last_90_days:.3f}°C  from ERA5 + {figure505_offset} ",
+        # f"  Temperature={latest_era5_temp}°C  10d={temp_last_10_days:.3f}°C   30d={temp_last_30_days:.3f}°C  90d={temp_last_90_days:.3f}°C  from ERA5 + {frame5_offset} ",
         f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
         f"  30d={temp_last_30_days:.3f}°C"
         f"  90d={temp_last_90_days:.3f}°C"
@@ -1349,12 +1349,12 @@ def fig_505_era5_temp_quadratic():
        print(f"year_pass_2C_linear2: {year_pass_2C_linear2:.3f}")
     
 
-    if figure5_save > 2:
+    if frame_save > 2:
        dir1 = save_dir # = f"temp/" 
-       filename = "figure505_era5_temperature.png"
+       filename = "frame5_era5_temperature.png"
        save_file( fig, dir1 , filename )
 
-    if figure5_save > 4:
+    if frame_save > 4:
        dir1 = save_dir # = f"temp/" 
        filename = "ERA5.csv"
        save_csv( output_data , dir1 , filename )
@@ -1364,6 +1364,6 @@ def fig_505_era5_temp_quadratic():
     save_png5(fig)
 
     if print_debug > 5:
-           print(f"temp_1239: end of figure505_era5_temperature.png ")
+           print(f"temp_1239: end of frame5_era5_temperature.png ")
 
     plt.close(fig)

@@ -1,5 +1,5 @@
 # main.py
-v = "5P69" # temp_500_days_frame6()
+v = "5P70" # temp_era5_frame5()
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -24,7 +24,7 @@ import sys
 # Import modules
 from temp import *
 #from temp import temp_500_days_frame6
-#from temp import fig_505_era5_temp_quadratic
+#from temp import temp_era5_frame5
 from config import *
 from data_processing import *
 from models import *
@@ -183,7 +183,7 @@ def load_plot_data():
 ####################################################################
 # save_file( fig , dir1 , filename ):
 ####################################################################
-# figure5_save =  0=no save 4=save png desktop   5=save csv  20 save all
+# frame_save =  0=no save 4=save png desktop   5=save csv  20 save all
 #                          14=save png in temp  15=save csv  20 save all
 # save_root = f"/Users/thomasboettcher/Desktop/save"  
 # save_dir  = f"temp/"    dir1 = "temp/"
@@ -191,22 +191,22 @@ def load_plot_data():
 #####################################################################
 def save_file( fig , dir1 , filename ):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
-    if figure5_save > 3:
+    if frame_save > 3:
         output_path = save_root + dir1 + filename
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     #
-    if figure5_save > 13:
+    if frame_save > 13:
        output_path = dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"main_207: {figure5_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+        print(f"main_207: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
 
 
 ####################################################################
 # save_csv( output_data , dir1 , filename ):
 ####################################################################
-# figure5_save =  0=no save 4=save png desktop   5=save csv  20 save all
+# frame_save =  0=no save 4=save png desktop   5=save csv  20 save all
 #                          14=save png in temp  15=save csv  20 save all
 # save_root = f"/Users/thomasboettcher/Desktop/save"  
 # filename = "ERA5.csv"
@@ -215,10 +215,10 @@ def save_file( fig , dir1 , filename ):
 #####################################################################
 def save_csv( output_data , dir1 , filename ):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
-    if figure5_save > 4: # save csv to desktop
+    if frame_save > 4: # save csv to desktop
         output_csv = save_root + dir1 + filename
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
-    if figure5_save > 14: # save csv to Dokumente python 
+    if frame_save > 14: # save csv to Dokumente python 
         output_csv =  dir1 + filename
         output_data.to_csv(output_csv, index=False, float_format="%.6f")
     if print_debug > 9:
@@ -227,12 +227,12 @@ def save_csv( output_data , dir1 , filename ):
 
 ####################################################################
 # 0=no save 4=save png desktop    5=save csv  12 = figure{figure100}_EEI_T.png
-# figure5_save =  12 = figure{figure100}_EEI_T.png
+# frame_save =  12 = figure{figure100}_EEI_T.png
 def save_png1(fig):
     output_dir = os.path.join(os.path.dirname(__file__), "png")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, f"figure{figure100}_EEI_T.png")
-    if figure5_save > 11: # 12 = figure{figure100}_EEI_T.png
+    if frame_save > 11: # 12 = figure{figure100}_EEI_T.png
        fig.savefig(path, dpi=300, bbox_inches="tight")
        if print_debug > 9:
           print(f"main_238: saved figure {figure100} to {path}")
@@ -243,7 +243,7 @@ def save_png1(fig):
 def save_png5(fig):
     filename = "figure_5_EEI"
     path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-    if figure5_save > 3: # save figure_5_EEI.png to desktop
+    if frame_save > 3: # save figure_5_EEI.png to desktop
        fig.savefig(path2, dpi=300, bbox_inches="tight")
        if print_debug > 9:
           print(f"main_244: saved figure_5 to desktop {path2}")
@@ -391,13 +391,12 @@ def main():
         Figure_304()
     if figure404 > 1:    # one figure 400
         fig_404_eei_quadratic()
+    if frame5 > 1:    # one figure 5 era5 temperature
+        temp_era5_frame5()
     if frame6 > 0:   # one figure 504 ERA5 trailing 365-day temperature
         temp_500_days_frame6()
 
 
-
-    if figure505 > 1:    # one figure 5 era5 temperature
-        fig_505_era5_temp_quadratic()
 
 
     

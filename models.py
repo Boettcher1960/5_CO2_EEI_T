@@ -1177,8 +1177,8 @@ def Figure_304():
 ###############################################################
 # frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 # frame6_days_linear_fit = 350 # use 30 days for quadratic fit
-# figure5_number = 6 # write figure 6 
-# figure5_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
+# frame_number = 6 # write figure 6 
+# frame_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
 #
 # save_file( fig , dir1 , filename )      /Desktop/save
 #            no save_csv
@@ -1187,13 +1187,13 @@ def Figure_304():
 
 
 ###############################################################
-# 505    figure505 = 1461  #  365, 720, 1095, 1461,  
+# 505    frame5 = 1461  #  365, 720, 1095, 1461,  
 ###############################################################
-# figure505 = 1461  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
-# figure505_offset = 0.90 # 0.91 ClimateCasino 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
-# figure505_days_linear_fit = 720 # 10 years 3652, 1461, 1095, 720, 365,   1826
-# figure5_save = 5 # 0=no save 2=save png desktop    20 save all
-# figure5_number = 6 # write figure 6 
+# frame5 = 1461  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+# frame5_offset = 0.90 # 0.91 ClimateCasino 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
+# frame5_days_linear_fit = 720 # 10 years 3652, 1461, 1095, 720, 365,   1826
+# frame_save = 5 # 0=no save 2=save png desktop    20 save all
+# frame_number = 6 # write figure 6 
 #
 # save_file( fig , dir1 , filename )      /Desktop/save
 # save_csv( output_data,dir1,filename):   /Desktop/save
@@ -1253,10 +1253,10 @@ ceres 400
   394                                           'work/_CERES_ASR.csv',                            
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 to read the values of
 https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
-and perform averaging for figure505 = 1461 rows
+and perform averaging for frame5 = 1461 rows
 and perform linear and quadratic fit
 and write temp/era5.csv with columns digital_date, date,2t,clim_91-20,ano_91-20,linear_fit,quadratic_fit
 and plot the x range x_anf = 2000  to x_end = 2050  
@@ -1264,38 +1264,38 @@ and write the date of the last entry below the plot "last era5 date = 2026-11-23
  
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 to write the quadratic formula inside the plot in purple
 and change the dotted quadratic line to dashed purple
 and print the quadratic formula
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 to write the quadratic formula inside the plot in a purple box below "Linear fit (through 2050)"
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 to write the linear formula inside the plot in a green box below "Linear fit (through 2050)"
 and print the linear formula
 
 update
 output_csv = "temp/era5.csv"
 with a new column T_average
-which is the moving average 1461 (  rolling_rows = figure505 )
+which is the moving average 1461 (  rolling_rows = frame5 )
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 the red curve labeled ERA5 1461-row.. shall plot all data - including 2026
 the red curve labeled ERA5 1461-row.. shall be the contens of the column T_average
 
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 the red curve labeled ERA5 1461-row.. shall be the rolling_rows average of the column "ano_91-20"
 the column T_average shall be the rolling_rows average of the column "ano_91-20"
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 use backward_average
  # 404.140 backward_average is the normal average
     backward_average = source_values.rolling(
@@ -1303,25 +1303,25 @@ use backward_average
     ).mean()
 
 update
-fig_505_era5_temp_quadratic()
-add figure505_offset = 0.88 to the red curve labeled ERA5 1461-row.. 
-add figure505_offset to the column T_average
+temp_era5_frame5()
+add frame5_offset = 0.88 to the red curve labeled ERA5 1461-row.. 
+add frame5_offset to the column T_average
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 make minor lines every 0.1°C parallel to x axis inside the plot area
 make major lines every 0.5°C  parallel to x axis inside the plot area
 make major lines every 5 years  parallel to Y axis inside the plot area
 
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 make a minor grid-net with long lines every 0.1°C parallel to x axis 
 make a major grid-net with long lines every 0.5°C parallel to x axis 
 make a minor grid-net with long lines every 5 years parallel to y axis 
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 make a minor grid-net mor bl
 
 move the headline more to the left and insert 10 space before the headline and 10 space between headline and plot
@@ -1333,66 +1333,66 @@ move the headline more to the left and insert 10 space before the headline and 1
     )
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the average temperature of the last 10 days
 in a variable temp_last_10_days
 print the variable    
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the year  the quadratic fit passes 2°C
 in a variable 
 year_pass_2C_quadratic
 and print year_pass_2C_quadratic 
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the year  the quadratic fit passes 1.7°C
 in a variable 
 year_pass_1C7_quadratic
 and print year_pass_1C7_quadratic 
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the year  the quadratic fit passes 2.5°C
 in a variable 
 year_pass_2C5_quadratic
 and print year_pass_2C5_quadratic
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 the new variable
-figure505_days_linear_fit = 3652
+frame5_days_linear_fit = 3652
 shall be used to calculate linear fit2 calculated from 
-figure505_days_linear_fit rows.
+frame5_days_linear_fit rows.
 The result shall be plotted in dotted orange and printed
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 the calculated linear fit2 formula shall be printed inside the plott field in a orange box.
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the year the linear fit2  passes 2°C
 in a variable 
 year_pass_2C_linear2
 and print year_pass_2C_linear2
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the year the linear fit -in green color-  passes 2°C
 in a variable 
 year_pass_2C_linear
 and print year_pass_2C_linear
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 instead of using "(year - 1950)"
 use "year"
 in all formulas
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 calculate the decadial temperature change 
 useing the calculated linear fit2 formula
 and store in the new variable
@@ -1400,7 +1400,7 @@ temp_linear2_decade
 and print
 
 update
-fig_505_era5_temp_quadratic()
+temp_era5_frame5()
 scale the y axis with:
 y_505min = 0 # manimum 0°C
 y_505max = 4 # maximum 4°C
@@ -1453,28 +1453,28 @@ temp_500_days_frame6()
 make a pink band between 2027-01-01  2027-01-10
 add a red box in the upper middle:
 red_box = (
-        # f"ERA5 Temperature moving average over {figure505} days.\n"
+        # f"ERA5 Temperature moving average over {frame5} days.\n"
         f"{latest_era5_temp:.3f} °C     on    {latest_era5_date:%Y-%m-%d}        ERA5 data"
         f"\n"
         f"{temp_last_365_days:.3f} °C is the average temperature the last 365 days."
         f"\n"
-        f"The red curve below is the {figure505} days moving average."
+        f"The red curve below is the {frame5} days moving average."
     )
 
 update
-fig_505_era5_temp_quadratic
+temp_era5_frame5
 the value of latest_era5_temp is wrong.
 
 correct is  Average temperature of the last 1 day : 2.159 °C
         1.259000 + 0.9 =  2.159000
 
-wrong is    "Average temperature of the last 1 day : 2.242 °C" in fig_505_era5_temp_quadratic()
+wrong is    "Average temperature of the last 1 day : 2.242 °C" in temp_era5_frame5()
 
 
 
 
 update
-fig_505_era5_temp_quadratic
+temp_era5_frame5
 Average temperature of the last  30 days: 2.015 °C is wrong.
 Average temperature of the last  30 days: 1.99 °C is correct.
 
@@ -1534,12 +1534,12 @@ make a textbox with text "year 2027" with an arrow pointing to 2027-01-01
 
 
 update
-fig_505_era5_temp_quadratic
+temp_era5_frame5
 to plot the last 14 temeratures in the plot as red dots with a legend "temperatre the last 14 days"
 and print the values of the last 14 day each in a row
 
 update
-fig_505_era5_temp_quadratic
+temp_era5_frame5
 write the text in pink with texsize 18
  "2.29°C record 2026-11-28"
 
@@ -1560,14 +1560,6 @@ write the text in pink with texsize 18
 
 
 
-frame6 = 1 #   5  1=create ERA5 trailing 365-day temperature figure
-frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
-temp_500_days_frame6
-
-shall be frame6 of f6
-
-temp_500_days_frame6
-temp_500_days_frame6
 
 
 """
