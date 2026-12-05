@@ -178,7 +178,7 @@ def temp_era5_frame2():
     ax.text(
         0.02, 0.84,
         (
-            f"https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv  (Nov. 1, 2026 downloaded)\n"
+            f"https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv  \n"
             f"https://github.com/Boettcher1960/5_CO2_EEI_T      version  {v} \n"
             f"\n"
             f"T = {coefficients[0]:.6f}(year - 2000)^2 "

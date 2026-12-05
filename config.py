@@ -12,10 +12,10 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 0   #  0 means create no old figure 1= make old figure
+frame1 = 1   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
-frame2 = 2 # 2=new figure with era5 temperature and quadratic curve 209
+frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
 frame3 = 0 # 3 , 4 
               # for frame3 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
@@ -29,7 +29,7 @@ frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 3  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
 frame_headline = "0"
@@ -95,7 +95,7 @@ play_64_ASR_anomaly = 0 #  12 , 24 , 48 # absorbed solar radiation ASR anomaly =
 play_65_ASR         = 0 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
 play_66_OLR         = 0 # 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
 play_67_albedo      = 0   # line2 1..12..48..99 create 1..12..48..99 CERES
-play68_ERA          = 0 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+play68_ERA          = 720 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 play69_AA           = 0 # 48 , 3,  7 , 11, 12, 13,48    albedo anomaly  # 69.12
 play69_AA_in = "work/69a_AA_Albedo_anomaly_2026_08.txt"  # 69.13  config.py   play69_AA_in = "69a_AA_Albedo_anomaly_2026_08.txt" input filename
 
@@ -104,16 +104,16 @@ plot72_AESS_T = 0 # 2 , 3
 plot73_ECS_T = 0 # 3
 global plot74_GIS_T 
 plot74_GIS_T = 2 # 2, 3,4,5,6,7 =right y axis
-linear_41_75 = 3 # 3 4 5
+linear_41_75 = 4 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
-plot_T_78 = 4 # 3 , 4 , 5 Tom Harris
+plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
 
 # variable to show play variable in line 4
 line2_play = 0  # 60 61  62
 line3_play = 68  # 60 play_62_EEA #   68 play68_ERA = 720
-line4_play = 60 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
-line5_play = 28  # 62 61 68
+line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
+line5_play = 0  # 62 61 68
 line6_play = 0
 line7_play = 99 # 99 no line 7 
 
@@ -264,7 +264,7 @@ y_55min = 2 # plot55_population_on = 5
 y_55max = 9 # plot55_population_on = 5
 
 y_60min = 0.5  #  Temperature in °C y axis left mode
-y_60max = 2.5  #  Temperature in °C y axis left mode
+y_60max = 2  #  Temperature in °C y axis left mode
 y_61min = 0  #  also for frame4  EEI in W/m2 y axis left mode
 y_61max = 2  #   also for frame4  EEI in W/m2 y axis left mode
 
@@ -285,7 +285,7 @@ y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
 y_68min = 0.5  # for era5 Temperature
-y_68max = 2.5 # for era5 Temperature 
+y_68max = 2 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
 y_69max = -1.6  # albedo anomaly in W/m2
@@ -300,10 +300,10 @@ y_72min = 0
 y_72max = 6 # 
 y_73min = 0
 y_73max = 6 # 
-y_74min = 0  # for GIS Temperature 
-y_74max = 3  # 1.6 for GIS Temperature 
-y_75min = 0 #  Temperature  
-y_75max = 3   #  Temperature 
+y_74min = 0.5  # for GIS Temperature 
+y_74max = 2  # 1.6 for GIS Temperature 
+y_75min = 0.5 #  Temperature  
+y_75max = 2   #  Temperature 
 y_76min = 0 #  Temperature  
 y_76max = 4   #  Temperature 
 y_77min = 0 #  Temperature  
