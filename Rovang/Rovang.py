@@ -58,7 +58,7 @@ def _create_figure(linear_x=False):
     # 303.34 create the output path for the figure
     os.makedirs(figure_dir, exist_ok=True)
     # 303.35 set the filename based on whether linear_x is True or False
-    filename = "figure_304.png" if linear_x else "frame3_log.png"
+    filename = "frame3_lin.png" if linear_x else "frame3_log.png"
     # 303.36 create the full output path for the figure
     output_path = os.path.join(figure_dir, filename)
     # 303.37 define a lambda function to calculate the logarithm base 2 of the ratio of p to B.C0
@@ -479,8 +479,8 @@ def frame3_log_Rovang():
     return _create_figure()
 
 
-def figure_304_Rovang():
-    """Create the linear-x Rovang figure and save figure_304_Rovang.png."""
+def frame3_lin_Rovang():
+    """Create the linear-x Rovang figure and save frame3_lin_Rovang.png."""
     return _create_figure(linear_x=True)
 
 

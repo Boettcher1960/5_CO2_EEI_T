@@ -1135,10 +1135,10 @@ def frame3_log():
     return create_figure()
 
 
-def Figure_304():
+def frame3_lin():
     """Create and save the linear-x Rovang Figure 2."""
     # from Rovang.Rovang_figure_1 import Rovang_figure_2 as create_figure
-    from Rovang.Rovang import figure_304_Rovang as create_figure
+    from Rovang.Rovang import frame3_lin_Rovang as create_figure
 
     return create_figure()
 

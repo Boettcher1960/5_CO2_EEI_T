@@ -1,5 +1,5 @@
 # main.py
-v = "5P78" # from Rovang.Rovang import figure_304_Rovang as create_figure
+v = "5P79" # from Rovang.Rovang import frame3_lin_Rovang as create_figure
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -388,7 +388,7 @@ def main():
     if frame3 == 3:   # one figure 300
         frame3_log()
     elif frame3 == 4: # one figure 300
-        Figure_304()
+        frame3_lin()
     if frame4 > 1:    # one figure 400
         ceres_eei_frame4()
     if frame5 > 1:    # one figure 5 era5 temperature
