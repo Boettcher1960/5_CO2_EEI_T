@@ -61,7 +61,15 @@ def convert_ceres_to_csv(input_file, output_file):
 
 
 
-# frame2.2 ceres.py line 422 eres_era5_frame2
+
+###########################################################################
+#    frame2.2 
+###########################################################################
+# frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
+# frame6_days_linear_fit = 50 # use 30 days for quadratic fit
+#     frame6_days_linear_fit = 30
+# figure_number = 5 # write figure 9 and use the 48 month averaging
+###########################################################################
 def temp_era5_frame2():
     """Plot ERA5 temperature averages with linear and quadratic trends to 2055."""
     # input_path = "work/_48_era5_in.csv"
@@ -265,7 +273,23 @@ def temp_era5_frame2():
     fig.autofmt_xdate()
     fig.tight_layout()
 
-    fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    dir1 =  f"temp/" 
+    filename = "frame2_era5_temp.png"
+    if frame_save > 2:
+       output_path = save_root + dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    #
+    if frame_save > 3: # save figure_5_EEI.png to desktop
+       # filename = "figure_5_EEI"
+       path2 = f"/Users/thomasboettcher/Desktop/figure_5_EEI"
+       fig.savefig(path2, dpi=300, bbox_inches="tight")
+    if frame_save > 13:
+       output_path = dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    # 
+    if print_debug > 9:
+        print(f"ceres_1046: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+    # fig.savefig(output_path, dpi=300, bbox_inches="tight")
     
     # frame2.79 Print both fitted equations and R² values to the console.
     print(
