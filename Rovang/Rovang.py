@@ -39,6 +39,7 @@ CLK = "#3b1f8f"           # Clark, deep violet-blue - separated from EPICA in hu
 XLO, XHI = 125, 1500        # see config.py for the x axis CO2 limits, x_303min, x_303max
 YLO, YHI = 5, 40            # see config.py for the y axis T limits, y_303min, y_303max
 
+
 # 303.30 create the figure and axes with a specific size
 def _create_figure(linear_x=False):
     """Create a Rovang figure using logarithmic or linear CO2 scaling."""
@@ -461,8 +462,23 @@ def _create_figure(linear_x=False):
                transform=ax.transAxes)
 
 
+    dir1 =  f"rovang/" 
+    filename = "frame3_T_CO2.png"
+    if frame_save > 2:
+       output_path = save_root + dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    #
+    if frame_save > 3: # save figure_5_EEI.png to desktop
+       # filename = "figure_5_EEI"
+       path2 = f"/Users/thomasboettcher/Desktop/figure_5_EEI"
+       fig.savefig(path2, dpi=300, bbox_inches="tight")
+    if frame_save > 13:
+       output_path = dir1 + filename
+       fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    #fig.savefig(output_path, dpi=200, bbox_inches="tight")
 
-    fig.savefig(output_path, dpi=200, bbox_inches="tight")
+
+
     plt.show()
     plt.close(fig)
 
