@@ -427,7 +427,7 @@ def ceres_process_data():
     # 68.12 the main.py part line 266
     if play68_ERA > 0: #       
        if print_debug > 9:
-          print(f"ceres248:  68.13 play68_ERA={play68_ERA}")
+          print(f"ceres430:  68.13 play68_ERA={play68_ERA}")
 
        # part 68.13 set some variables
        window_months=play68_ERA
@@ -437,10 +437,10 @@ def ceres_process_data():
           min1_periods=play68_ERA
        use_center=False
        column_read    ='ano_91-20'
-       column_average ='temp_average'
+       column_average ='T_average'
        # part 68.15  call create68_running_average for global era5 temperatue)
-       # df68c = create68_running_average( 'work/_68_era5_daily_series_2026_10_13.csv', 
-       df68c = create68_running_average( 'work/68_era5_daily_series_2026_10_30.csv', 
+       # df68c = create68_running_average( 'work/68_era5_daily_series_2026_10_30.csv',
+       df68c = create68_running_average( 'temp/era5.csv', 
                                          'work/_68_out.csv',
                                           column_read,             #  column_name='ano_91-20')
                                           column_average,          #  column_name='temp_average')

@@ -1470,12 +1470,12 @@ def plot_9_create_all_plots(ax1, data):
     if play68_ERA > 0: # 67.44 plotting.py line 1044 plot era_68 data
         if line2_play == 68:
            # Plot on the left axis (ax1) instead of creating a right axis
-           ax1.plot(data['era_68']["decimal_year"], data['era_68']["temp_average"], '-', 
+           ax1.plot(data['era_68']["decimal_year"], data['era_68']["T_average"], '-', 
                              label="era5 temperature K68", color=c68, linewidth=2)
            # The left axis is already configured in plot_1_axe
         else:
            ax68 = ax1.twinx()
-           ax68.plot(data['era_68']["decimal_year"], data['era_68']["temp_average"], '-', 
+           ax68.plot(data['era_68']["decimal_year"], data['era_68']["T_average"], '-', 
                   label="era5 temperature K68", color=c68, linewidth=2)
            ax68.tick_params(axis="y", labelcolor=c68)
            ax68.set_ylim(y_68min, y_68max)
