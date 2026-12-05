@@ -1,5 +1,5 @@
 # main.py
-v = "5P75" # frame2 = 2 # 2=new figure with era5 temperature and quadratic curve 209
+v = "5P76" # frame2 = 2 # 2=new figure with era5 temperature and quadratic curve 209
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -384,7 +384,7 @@ def main():
     if frame1 > 0:    # one figure 100
         main_frame1()
     if frame2  > 0:    # one figure 200
-        ceres_era5_frame2()
+        temp_era5_frame2()
     if figure303 == 3:   # one figure 300
         Figure_303()
     elif figure303 == 4: # one figure 300
@@ -404,6 +404,6 @@ def main():
 
 if __name__ == "__main__":
     if "--visualize-era5-temp-average" in sys.argv[1:]:
-        ceres_era5_frame2() # in ceres.py line 420
+        temp_era5_frame2() # in ceres.py line 420
     else:
         main()

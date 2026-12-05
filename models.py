@@ -1558,12 +1558,11 @@ write the text in pink with texsize 18
 
 
 
-eres_era5_frame2
 
-ceres_era5_frame2
 
-# frame2.
-# frame2.
 
+temp_era5_frame2
+
+temp_era5_frame2
 
 """
