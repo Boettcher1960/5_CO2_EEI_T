@@ -346,7 +346,7 @@ def T_model76(t):
 # Tom Harris starts at Februar 2003 plank surface radiation 0...2.5W/m/m
 # 4year averge era4 T is 0.74°C  0.740300°C
 # plank48_= 5 # plank feedback is 68_ERA temperature * 3.22
-# run play68_ERA = 1461 creates work/_68_out.csv create68_running_average()
+# run play68_ERA = 1461 creates work/_68_out.csv data_processing_create68_running_average()
 # copy /_68_out.csv to work/_48_era5_in.csv
 #       
 #          Alle Linienstile (linestyle)
@@ -410,7 +410,7 @@ def T_model76(t):
 # Tom Harris starts at Februar 2003 plank surface radiation 0...2.5W/m/m
 # 4year averge era4 T is 0.74°C  0.740300°C
 # plank48_= 5 # plank feedback is 68_ERA temperature * 3.22
-# run play68_ERA = 1461 creates work/_68_out.csv create68_running_average()
+# run play68_ERA = 1461 creates work/_68_out.csv data_processing_create68_running_average()
 # copy /_68_out.csv to work/_48_era5_in.csv
 # if plot45_OLR == 3:         outward_right =  ( 2.5 *  yr_60 ) - yr_150
 #         2.5 *  yr_60 = 150  
@@ -759,7 +759,7 @@ def T_model76(t):
 # 68.7 the column ano_91-20 are the temperature data 
 # 68.8 in config.py declare   play68_ERA = 48
 # 68.10 the main.py part lin2 266
-# 68.15  call create68_running_average for global era5 temperature from main
+# 68.15  call data_processing_create68_running_average for global era5 temperature from main
 # 68.17 DP read work/_68_era5_daily_series_2026_10_13.csv data-frame
 # 68.33 data_processing.py end line 507 (end perform averaging for play68_ERA )
 # 68.39 main.py line 377 read  work/_68_out.csv into  'era_68'

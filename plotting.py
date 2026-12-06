@@ -36,7 +36,7 @@ from models import *
 from text import *
 # from config import plot34_CO2_emission
 
-if print_debug > 12:
+if print_debug > 33:
    print("plotting: TOA", y_TOAmin, y_TOAmax, plot34_CO2_emission, play_61_EEI)
 
 
@@ -345,7 +345,7 @@ def plot_6_remove_axe1(axes,yr6_delete):
        axes[i].spines['right'].set_visible(False)
        axes[i].set_ylabel('') # Remove any label
     elif yr6_delete == -1:
-       if print_debug > 9:
+       if print_debug > 19:
           print("plot_349: no x axe removed ", i, len(axes)) 
 
 # plot8_right_y_axe_for_ppm_22  plot22_CO2_Mauna_Loa                         ,   line  415
@@ -1478,8 +1478,8 @@ def plot_9_create_all_plots(ax1, data):
                   label="era5 temperature K68", color=c68, linewidth=2)
            ax68.tick_params(axis="y", labelcolor=c68)
            ax68.set_ylim(y_68min, y_68max)
-           if print_debug > 9:
-              print(f"plot1051: ax68 68.48 ={play68_ERA}")
+           if print_debug > 19:
+              print(f"plot_1482: ax68 68.48 ={play68_ERA}")
            if play68_ERA > 2:
               plot8_right_y_axe_for_C_68( ax68 , 0 ) # part
     if play69_AA > 0:            # 69.61

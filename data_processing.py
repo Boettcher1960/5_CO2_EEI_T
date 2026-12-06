@@ -479,7 +479,7 @@ def create49_fb1_olr48_sum(input_fb1, input_olr48, output_csv):
 
 
 # part 68.16
-def create68_running_average(input_csv,  # 'work/_68_era5_daily_series_2026_10_13.csv'
+def data_processing_create68_running_average(input_csv,  # 'work/_68_era5_daily_series_2026_10_13.csv'
                              output_csv, # 'work/__68_out.csv',
                              column_read,             #  column_name='ano_91-20'
                              column_average,          #  column_name='temp_average')
@@ -512,7 +512,8 @@ def create68_running_average(input_csv,  # 'work/_68_era5_daily_series_2026_10_1
         window=window_months, 
         center=center,
         min_periods=min_periods
-    ).mean() + 0.88
+    ).mean() + frame5_offset                #  ).mean() + 0.88
+
 
     # part 68.22 Convert the column to datetime objects not needed as 
     #            df["date"] is identical to df["datetime"]

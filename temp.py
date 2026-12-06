@@ -24,37 +24,11 @@ from plotting import *
 from text import *
 from Rovang import *
 
+#    frame2 line 40
+#    frame5 line 293
+#    frame6 line 1137
+#    not_used_convert_ceres_to_csv(input_file, output_file): line 1609
 
-
-# part 62.b convert download.txt to CERES.csv (no averaging) convert_ceres_to_csv(input_file, output_file)
-def convert_ceres_to_csv(input_file, output_file):
-    """Convert CERES TOA flux ASCII file to CSV format"""
-    data = []
-    with open(input_file, 'r') as f:
-        lines = f.readlines()
-        for line in lines:
-            line = line.strip()
-            if not line or line.startswith('#') or line.startswith('CERES'):
-                continue
-            parts = line.split()
-            if len(parts) >= 3:
-                try:
-                    year = int(parts[0])
-                    month = int(parts[1])
-                    flux = float(parts[2])
-                    data.append([year, month, flux])
-                except ValueError:
-                    continue
-    
-    df = pd.DataFrame(data, columns=['year', 'month', 'toa_net_flux_w_m2'])
-    df['date'] = pd.to_datetime(df['year'].astype(str) + '-' + df['month'].astype(str) + '-01')
-    df['decimal_year'] = df['year'] + (df['month'] - 0.5) / 12
-    df = df[['date', 'year', 'month', 'toa_net_flux_w_m2', 'decimal_year']]
-    df.to_csv(output_file, index=False, float_format='%.6f')
-    if print_debug_DP > 19:
-        print(f"DataP_40: Successfully converted {len(df)} records to {output_file}")
-    return df
-    # end part 62.b convert download.txt to CERES.csv (no averaging)
 
 
 
@@ -63,7 +37,7 @@ def convert_ceres_to_csv(input_file, output_file):
 
 
 ###########################################################################
-#    frame2.2 
+#    frame2 line 40
 ###########################################################################
 # figure_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
@@ -221,19 +195,20 @@ def temp_era5_frame2():
             va="top",
         )
 
-
-
+    # frame2.50 Set axis labels, include projected values in y-limits, and end x-axis in 2055.
     ax.set_xlabel("Date")
     ax.set_ylabel("Temperature anomaly (°C)")
+    # frame2.51 Set y-limits to include the minimum and maximum of observed and projected values, as well as the benchmark.
     ax.set_ylim(
         min(float(plot_data["T_average"].min()), benchmark, float(quadratic_forecast.min()), float(linear_forecast.min())) - 0.05,
         max(float(plot_data["T_average"].max()), benchmark, float(quadratic_forecast.max()), float(linear_forecast.max())) + 0.05,
     )
 
-
+    # frame2.52 Set x-limits to start from the earliest observed date and end at December 31 of the specified final year.
     ax.set_xlim(plot_data["date"].min(), pd.Timestamp(year=x_end, month=12, day=31))
+    # frame2.53 Format the x-axis to show years and set major ticks every 5 years.
     ax.grid(True, alpha=0.3)
-
+    # frame2.54 Format the x-axis to show years and set major ticks every 5 years.
     renderer = fig.canvas.get_renderer()
     # frame2.63 Measure the headline's top margin in points.
     headline_bbox = headline_artist.get_window_extent(renderer)
@@ -264,24 +239,25 @@ def temp_era5_frame2():
             plot_top - axes_position.y0,
         )
     )
-    # frame2.70 Create the output folder if it does not already exist.
-
-
-
+   
+    # frame2.71 Save the figure to the specified output path with high resolution and tight layout.
     ax.legend(loc="upper left", bbox_to_anchor=(0, 0.68))
+    # frame2.72 Rotate x-axis labels for better readability and adjust layout.
     fig.autofmt_xdate()
+    # frame2.73 Use tight layout to minimize whitespace and ensure all elements fit within the figure.
     fig.tight_layout()
-
+    # frame2.74 Save the figure to the specified output path with high resolution and tight layout.
     dir1 =  f"temp/" 
     filename = "frame2_era5_temp.png"
     if frame_save > 2:
        output_path = save_root + dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
-    #
+    # frame2.75 Save the figure to the desktop.
     if frame_save > 3: # save figure_5_EEI.png to desktop
        # filename = "figure_5_EEI"
        path2 = f"/Users/thomasboettcher/Desktop/figure_5_EEI"
        fig.savefig(path2, dpi=300, bbox_inches="tight")
+    # frame2.76 Save the figure to the main save file if specified.
     if frame_save > 13:
        output_path = dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
@@ -303,489 +279,26 @@ def temp_era5_frame2():
         f"{linear_coefficients[1]:+.9f}; "
         f"R² = {linear_r_squared:.6f}"
     )
-
-
     print(f"ceres729: Saved ERA5 temperature visualization to {output_path}")
+     # frame2.80 Show the plot and close the figure to free memory.
     plt.show()
+     # frame2.81 Close the figure to free memory.
     plt.close(fig)
-
-
-
+    # end frame 2
 
 
 
 
 ###########################################################################
-#     frame6 = 4
+#     frame5  line 293
 ###########################################################################
-# frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
-# frame6_days_linear_fit = 50 # use 30 days for quadratic fit
-#     frame6_days_linear_fit = 30
+# frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+# frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
+# frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
+# frame5 = 4 # 1=create ERA5 trailing 365-day temperature figure
 # figure_number = 5 # write figure 9 and use the 48 month averaging
 ###########################################################################
-def temp_500_days_frame6():
-    """Plot the daily trailing 365-day ERA5 temperature average."""
-    source_url = (
-        "https://sites.ecmwf.int/data/climatepulse/data/series/"
-        "era5_daily_series_2t_global.csv"
-    )
-    output_plot = "temp/figure4_era5_temp_last_365_days.png"
-    tls_context = ssl.create_default_context(cafile=certifi.where())
-    # 504.10 read ERA5 raw data since 1940 one row per day
-    with urlopen(source_url, context=tls_context, timeout=30) as response:
-        data = pd.read_csv(response, comment="#")
-    # 504.11 read ERA5 raw data
-    required_columns = {"date", "ano_91-20"}
-    print("temp__80: ", required_columns)
-    # 504.13 Error_510 
-    missing_columns = required_columns.difference(data.columns)
-    if missing_columns:
-        raise ValueError(
-            "Error_510  ERA5 source is missing required columns: "
-            f"{', '.join(sorted(missing_columns))}"
-        )
-    # 504.15 copy into data field
-    data = data.loc[:, ["date", "ano_91-20"]].copy()
-    # 504.16
-    data["date"] = pd.to_datetime(data["date"], errors="raise")
-    # 504.1
-    data["ano_91-20"] = pd.to_numeric(data["ano_91-20"], errors="raise")
-    # 504.18
-    data = (
-        data.dropna(subset=["date", "ano_91-20"])
-        .sort_values("date")
-        .drop_duplicates(subset="date", keep="last")
-        .reset_index(drop=True)
-    )
-    # 504.19 Error_511
-    if len(data) < 365:
-        raise ValueError(
-            "Error_511 ERA5 source must contain at least 365 valid daily records to "
-            f"calculate the trailing average; got {len(data)}"
-        )
-    
-    ######################################
-    # 504.20 calculate rolling 365 average
-    data["temperature_average_365_days"] = (
-        data["ano_91-20"].rolling(window=365, min_periods=365).mean()
-        + frame5_offset
-    )
-
-    # 504.24 last date
-    latest_era5_date = data["date"].max()
-    temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
-    temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
-    temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
-    temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
-    temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
-
-
-
-    plot_start_date = latest_era5_date - pd.DateOffset(years=1)
-    plot_end_date = latest_era5_date + pd.Timedelta(days=135)
-    plot_data = data.loc[
-        data["date"].between(plot_start_date, latest_era5_date)
-        & data["temperature_average_365_days"].notna()
-    ]
-    # 504.29 Error_512
-    if plot_data.empty:
-        raise ValueError(
-            "Error_512 ERA5 source has no valid 365-day averages in the requested "
-            f"plot interval starting {plot_start_date:%Y-%m-%d}"
-        )
-    if (
-        not isinstance(frame6_days_linear_fit, int)
-        or frame6_days_linear_fit < 3
-    ):
-        raise ValueError(
-            "Error_513 frame6_days_linear_fit must be an integer of at least 3; "
-            f"got {frame6_days_linear_fit!r}"
-        )
-    
-    # 504.33 
-    fit_start_date = latest_era5_date - pd.Timedelta(
-        days=frame6_days_linear_fit - 1
-    )
-    # 504.35 fit_data
-    fit_data = plot_data.loc[plot_data["date"] >= fit_start_date].copy()
-    # 504.36 Error_514
-    if len(fit_data) < 3:
-        raise ValueError(
-            f"Error_514 At least three valid daily averages are required for the "
-            f"{frame6_days_linear_fit}-day fits; got {len(fit_data)}"
-        )
-    # 504.37 fit_data 
-    fit_x = (fit_data["date"] - latest_era5_date).dt.days.to_numpy()
-    fit_y = fit_data["temperature_average_365_days"].to_numpy()
-    # 504.39 fit_data linear
-    linear_coefficients = np.polyfit(fit_x, fit_y, 1)
-    # 504.40 fit_data quadratic
-    quadratic_coefficients = np.polyfit(fit_x, fit_y, 2)
-    # 504.41 fit_data
-    target_date = pd.Timestamp("2026-12-31")
-    target_days = (target_date - latest_era5_date).days
-    # 504.43 fit_data temperature 2027 with linear fit
-    temp504_2027_linear = float(
-        np.polyval(linear_coefficients, target_days)
-    )
-    # 504.44 fit_data temperature 2027 with quadratic fit
-    temp504_2027_quadratic = float(
-        np.polyval(quadratic_coefficients, target_days)
-    )
-
-    linear_fit_values = np.polyval(linear_coefficients, fit_x)
-    quadratic_fit_values = np.polyval(quadratic_coefficients, fit_x)
-
-    fit_curve_dates = pd.date_range(fit_start_date, plot_end_date, freq="D")
-    fit_curve_x = (fit_curve_dates - latest_era5_date).days.to_numpy()
-    linear_fit_curve = np.polyval(linear_coefficients, fit_curve_x)
-    # 504.49
-    quadratic_fit_curve = np.polyval(quadratic_coefficients, fit_curve_x)
-    # 504.5
-    total_sum_squares = np.sum((fit_y - fit_y.mean()) ** 2)
-    # 504.51
-    linear_r_squared = (
-        1 - np.sum((fit_y - linear_fit_values) ** 2) / total_sum_squares
-        if total_sum_squares > 0
-        else float("nan")
-    )
-     # 504.55
-    quadratic_r_squared = (
-        1 - np.sum((fit_y - quadratic_fit_values) ** 2) / total_sum_squares
-        if total_sum_squares > 0
-        else float("nan")
-    )
-     # 504.58
-    os.makedirs(os.path.dirname(output_plot), exist_ok=True)
-
-    ########################################
-    # 504.59 size 13 inch wide 7 inch high
-    fig, ax = plt.subplots(figsize=(13, 8))
-
-    ########
-    # 504.60 a pink band for first days in 2027
-    ax.axvspan(
-        pd.Timestamp("2027-01-01"),
-        pd.Timestamp("2027-01-10"),
-        color="pink",
-        alpha=0.25,
-        zorder=0,
-    )
-
-    # 504.65
-    ax.plot(
-        plot_data["date"],
-        plot_data["temperature_average_365_days"],
-        color="#b22222",
-        linewidth=2,
-        label="ERA5 trailing 365-day average",
-    )
-
-    ########
-    # 504.70 green for linear_formula
-    ax.plot(
-        fit_curve_dates,
-        linear_fit_curve,
-        color="green",
-        linestyle=":",
-        linewidth=2,
-        label=f"Linear fit (last {frame6_days_linear_fit} days)",
-    )
-
-    ########
-    # 504.75 purple for quadratic_fit_curve
-    ax.plot(
-        fit_curve_dates,
-        quadratic_fit_curve,
-        color="purple",
-        linestyle="--",
-        linewidth=2,
-        label=f"Quadratic fit (last {frame6_days_linear_fit} days)",
-    )
-
-    ####################################################
-    # 504.80 headline   header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
-    if figure_number > 0:
-        header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
-        # 504.82 print the headline
-        ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
-                            transform=ax.transAxes)
-    # 504.86 print the headline frame_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
-    elif frame_headline != "0":
-          ax.set_title(
-               frame_headline,
-               loc="left",
-               x=-0.05,
-               fontsize=18,
-               pad=20,   # gap between title baseline and top of axes (points)
-              )
-    # 504.86 print the default headline
-    else:
-         ax.set_title(
-           f"frame6_era5_temperature anomaly calculated as 365-day running average",
-           loc="left",
-           x=-0.05,
-           fontsize=18,
-           pad=20,   # gap between title baseline and top of axes (points)
-          )
-
-    # 504.90 latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
-    latest_era5_temp = (
-        data.loc[data["date"].eq(latest_era5_date), "ano_91-20"].iloc[-1]
-        + frame5_offset
-    )
-    # 504.100
-    latest_365_day_average = plot_data.loc[
-        plot_data["date"].eq(latest_era5_date),
-        "temperature_average_365_days",
-    ].iloc[-1]
-
-    ##########################################
-    # 504.110 red box for overview
-    temp_diff = 1.6 - latest_365_day_average
-    red_box = (
-        f"{latest_era5_temp:.3f} °C     with    "
-        f"{latest_era5_date:%Y-%m-%d}        ERA5 data"
-        f"\n"
-        f"{latest_365_day_average:.3f} °C is the average temperature "
-        f"over the last 365 days."
-        f"\n"
-        f"1.600°C was the globaly hottest year 2024. "
-        f"\n"
-        f"The red curve below is the 365-day moving average."
-        f"\n"
-        f"\n"
-        f"{temp_diff:.3f} °C are needed to make 2026 warmer than 2024."
-        #f"\n"
-    )
-    # 504.114 red box for overview
-    ax.text(
-        0.3,
-        0.95,
-        red_box,
-        transform=ax.transAxes,
-        ha="left",
-        va="top",
-        color="red",
-        bbox={
-            "facecolor": "white",
-            "alpha": 0.9,
-            "edgecolor": "red",
-            "boxstyle": "round,pad=0.4",
-        },
-    )
-
-    ##########################################
-    # 504.120 green box for linear_formula
-    linear_formula = (
-        f"Linear fit R² = {linear_r_squared:.4f} see green dotted curve"
-        f"\n"
-        f"T = {linear_coefficients[0]:+.6f} × d "
-        f"{linear_coefficients[1]:+.6f} °C"
-        f"\n"
-        f"d = days since {latest_era5_date:%Y-%m-%d}"
-        f"\n"
-        f"{temp504_2027_linear:.3f} °C"
-        f" is the linear forecast {target_date:%Y-%m-%d} "
-    )
-    # 504.124 green box for linear_formula
-    ax.text(
-        0.2,
-        0.5,
-        linear_formula,
-        transform=ax.transAxes,
-        va="top",
-        color="green",
-        bbox={
-            "facecolor": "white",
-            "alpha": 0.9,
-            "edgecolor": "green",
-            "boxstyle": "round,pad=0.4",
-        },
-    )
-
-    ##########################################
-    # 504.130 purple box for quadratic_formula frame6_days_linear_fit = 30
-    quadratic_formula = (
-        # f"{temp504_2027_quadratic:.3f} °C temperature for 2026 with ERA5 data"
-        f"{temp504_2027_quadratic:.3f} °C temperature with last {frame6_days_linear_fit} days analyzed."
-        f"\n"
-        # f"d = days since {latest_era5_date:%Y-%m-%d}\n"
-        f"T = {quadratic_coefficients[0]:+.8f} × d² "
-        f"{quadratic_coefficients[1]:+.6f} × d "
-        f"{quadratic_coefficients[2]:+.6f} °C"
-        f"\n"
-        f"Quadratic fit R² = {quadratic_r_squared:.4f} see purple curve"
-        f"\n"
-        f"{temp504_2027_quadratic:.3f} °C"
-        f" is the quadratic forecast {target_date:%Y-%m-%d} "
-    )
-    # 504.134 purple box for quadratic_formula
-    ax.text(
-        0.2,
-        0.70,
-        quadratic_formula,
-        transform=ax.transAxes,
-        va="top",
-        color="purple",
-        bbox={
-            "facecolor": "white",
-            "alpha": 0.9,
-            "edgecolor": "purple",
-            "boxstyle": "round,pad=0.4",
-        },
-        )
-
-   
-    ##########################################
-    # 504.136 texbox pointing to 2027
-    ax.annotate(
-        "will 1.6°C\nbe reached\nend of 2026\n         ?",
-        xy=(
-            pd.Timestamp("2027-01-01"),
-            1.6 ,  # (y_504min + y_504max) / 2,
-        ),
-        xycoords="data",
-        xytext=(0.88, 0.70),
-        textcoords="axes fraction",
-        ha="left", #  ha="center"
-        va="center",
-        bbox={
-            "boxstyle": "round,pad=0.4",
-            "facecolor": "white",
-            "edgecolor": "black",
-            "alpha": 0.95,
-        },
-        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
-        zorder=15,
-    )
-
-    ##########################################
-    # 504.140 texbox pointing to now 2026-11-26
-    #   f"{latest_era5_date:%Y-%m-%d} "
-    date141 = f"{latest_era5_date:%Y-%m-%d}"
-    text142 = f"latest date\n {latest_era5_date:%Y-%m-%d}"
-    ax.annotate(
-          text142,   # "latest date\n2026-11-28",
-          xy=(
-              pd.Timestamp(date141),  # pd.Timestamp("2026-11-28"),
-              1.55 ,  # (y_504min + y_504max) / 2,
-          ),
-          xycoords="data",
-          xytext=(0.88, 0.50),
-          textcoords="axes fraction",
-          ha="left", #  ha="center"
-          va="center",
-          bbox={
-              "boxstyle": "round,pad=0.4",
-              "facecolor": "white",
-              "edgecolor": "black",
-              "alpha": 0.95,
-          },
-          arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
-          zorder=15,
-      )
-
-
-    ##########################################
-    # 504.150 text line 1 below the plot
-    text_below1 = (f"{latest_era5_date:%Y-%m-%d} "
-        f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
-        f"  30d={temp_last_30_days:.3f}°C"
-        f"  90d={temp_last_90_days:.3f}°C"
-        f"  180d={temp_last_180_days:.3f}°C"
-        f"  last year={temp_last_365_days:.3f}°C "
-        )
-    # 504.154 line 1 below the plot   lry = -0.4     tr2y = -.26  tr4y = -.40
-    lry = -0.21
-    lrx = -0.06
-    ax.text(lrx, lry , text_below1, color="black", fontname="Arial", fontsize=12,
-            transform=ax.transAxes)
-
-    ##########################################
-    # 504.160 text line 2 below the plot
-    text_below2 = (f"Source"
-                  f" https://sites.ecmwf.int/data/climatepulse/data/series/"
-                  f" era5_daily_series_2t_global.csv"
-                  f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
-                )
-    # 504.164 line 2 below the plot
-    lrx = -0.06
-    lry = -0.26
-    ax.text(lrx, lry , text_below2, color="black", fontname="Arial", fontsize=12,
-            transform=ax.transAxes)
-
-    ##########################################
-    # 504.170 text line 3 below the plot
-    text_below3 = (f"     https://thomas1960.substack.com/ "
-                  f"   "
-                  f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
-                  f"                  version ={v}"
-                  f"  ")
-    # 504.174 text line 3
-    lry = -0.32
-    ax.text(-0.08, lry , text_below3, color="black", fontname="Arial", fontsize=12,
-            transform=ax.transAxes)
-
-    ##########################################
-    # 504.180
-    ax.set_xlabel("Date")
-    ax.set_ylabel("Temperature Anomaly (°C)")
-
-    ax.set_xlim(plot_start_date, plot_end_date)
-    # 504.190   scale the y axis
-    ax.set_ylim(y_504min, y_504max)
-
-    # 504.195 temperature band 1.5 to 2.0 °C
-    ax.axhspan(1.5, 1.6, color="#2196D19A", alpha=0.06, zorder=0)
-
-    ##########################################
-    # 504.200 grid net
-    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m-%d"))
-    ax.yaxis.set_major_locator(MultipleLocator(0.05))
-    ax.yaxis.set_minor_locator(MultipleLocator(0.01))
-
-    ax.grid(True, which="major", alpha=0.3)
-    ax.grid(True, which="minor", axis="y", alpha=0.15)
-
-    ##########################################
-    # 504.220 grey line for the latest era5 date
-    ax.axvline(latest_era5_date, color="0.4", linestyle="--", linewidth=1)
-
-    ##########################################
-    # 504.230 the smal legend inside the plot
-    ax.legend(loc="upper left")
-    fig.autofmt_xdate()
-    fig.tight_layout()
-
-     ##########################################
-    # 504.240 frame_save = 0 # 0=no save 2=save png desktop    9 save all
-    # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
-    #
-    dir1 = "temp/"
-    filename = "frame6_era5_temp_last_365_days.png"
-    if frame_save > 1:
-       main_save_file( fig , dir1 , filename )
-
-       # output_path = save_root + dir1 + filename
-
-    # 504.250 
-    print(
-        f"ERA5 source date: {latest_era5_date:%Y-%m-%d}; "
-        f"Average temperature of the last 365 days: "
-        f"{latest_365_day_average:.3f} °C"
-    )
-    # 504.260 
-    plt.show()
-    # 504.270
-    plt.close(fig)
-    # 504.280.end
-
-
-
-
-# 505.2 temp_era5_frame5
+# frame5.2 temp_era5_frame5
 #  frame5 = 1461 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 def temp_era5_frame5():
     """Fetch ERA5 data, calculate its rolling average and trends, then plot/export."""
@@ -798,32 +311,32 @@ def temp_era5_frame5():
     # output_plot2 = "temp/figure6_era5.png"
     # x_anf = 2000 from config.py
     # x_end = 2050
-    # 505.10 consider 1461 days consider 4 years
+    # frame5.10 consider 1461 days consider 4 years
     rolling_rows = frame5
 
-    # 505.11 error 501
+    # frame5.11 error 501
     if not isinstance(rolling_rows, int) or rolling_rows < 1:
         raise ValueError(f"error 501 frame5 must be a positive integer; got {rolling_rows!r}")
 
-    # 505.13 The source has descriptive comment lines before the CSV header.
+    # frame5.13 The source has descriptive comment lines before the CSV header.
     tls_context = ssl.create_default_context(cafile=certifi.where())
-    # 505.14 open the file sites.ecmwf.int/data/climatepulse/data/series/
-    # 505.15               copy the contents to data field
+    # frame5.14 open the file sites.ecmwf.int/data/climatepulse/data/series/
+    # frame5.15               copy the contents to data field
     with urlopen(source_url, context=tls_context, timeout=30) as response:
         data = pd.read_csv(response, comment="#")
-    # 505.16 read all columns
+    # frame5.16 read all columns
     required_columns = {"date", "2t", "clim_91-20", "ano_91-20"}
 
     missing_columns = required_columns.difference(data.columns)
-    # 505.18 error 2 if one column is missing
+    # frame5.18 error 2 if one column is missing
     if missing_columns:
         raise ValueError(
             f"error 502 ERA5 source is missing required columns: {', '.join(sorted(missing_columns))}"
         )
-    # 505.20 copy data to
+    # frame5.20 copy data to
     data = data.loc[:, ["date", "2t", "clim_91-20", "ano_91-20"]].copy()
     data["date"] = pd.to_datetime(data["date"], errors="raise")
-    # 505.22 sort the data field
+    # frame5.22 sort the data field
     for column in ("2t", "clim_91-20", "ano_91-20"):
         data[column] = pd.to_numeric(data[column], errors="raise")
     data = (
@@ -831,14 +344,14 @@ def temp_era5_frame5():
         .sort_values("date")
         .reset_index(drop=True)
     )
-    # 505.25 error 503
+    # frame5.25 error 503
     if data.empty:
         raise ValueError("error 503 ERA5 source contains no valid daily temperature records")
     
-    # 505.26 interface the lastest date
+    # frame5.26 interface the lastest date
     latest_era5_date = data["date"].max()
     # temp_last_1_day = data["date"].max()
-    # 505.27 interface the lastest temperature value frame5_offset = 0.91
+    # frame5.27 interface the lastest temperature value frame5_offset = 0.91
     latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
     last_14_days = data.tail(14).copy()
     last_14_days["temperature"] = (
@@ -849,20 +362,20 @@ def temp_era5_frame5():
     temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
     temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
     temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
-    # 505.28 leap year has 366 days
+    # frame5.28 leap year has 366 days
     days_in_year = np.where(data["date"].dt.is_leap_year, 366, 365)
-    # 505.29 digital year
+    # frame5.29 digital year
     data["digital_date"] = (
         data["date"].dt.year + data["date"].dt.dayofyear / days_in_year
     )
-    # 505.30 Calculate the backward rolling average 
-    # 505.31 source column is  "ano_91-20" the 1991 to 2020 value
-    # 505.32 result is stored in column T_average
+    # frame5.30 Calculate the backward rolling average 
+    # frame5.31 source column is  "ano_91-20" the 1991 to 2020 value
+    # frame5.32 result is stored in column T_average
     data["T_average"] = data["ano_91-20"].rolling(  
         window=rolling_rows, # 4 years rolling average
         min_periods=rolling_rows,
     ).mean() + frame5_offset # add 0.91°C to 1991 to 2020 value
-    # 505.33 copy column "T_average" to column "T_average" 
+    # frame5.33 copy column "T_average" to column "T_average" 
     data["temp_average"] = data["T_average"]
     if (
         not isinstance(frame5_days_linear_fit, int)
@@ -872,25 +385,25 @@ def temp_era5_frame5():
             "frame5_days_linear_fit must be an integer of at least 2; "
             f"got {frame5_days_linear_fit!r}"
         )
-    # 505.35
+    # frame5.35
     linear_fit2_data = data.loc[data["temp_average"].notna()].tail(
         frame5_days_linear_fit
     )
-    # 505.36 Error_506
+    # frame5.36 Error_506
     if len(linear_fit2_data) < 2:
         raise ValueError(
             "Error_506: At least two valid rolling-average rows are required for "
             f"linear fit2; got {len(linear_fit2_data)}"
         )
-    # 505.37
+    # frame5.37
     linear_fit2_x = linear_fit2_data["digital_date"] - x_anf
-    # 505.38
+    # frame5.38
     linear_fit2_coefficients = np.polyfit(
         linear_fit2_x, linear_fit2_data["temp_average"], 1
     )
-    # 505.40 calculate the decadial temperature change
+    # frame5.40 calculate the decadial temperature change
     temp_linear2_decade = float(linear_fit2_coefficients[0] * 10)
-    # 505.41
+    # frame5.41
     linear_fit2_year_coefficients = np.array(
         [
             linear_fit2_coefficients[0],
@@ -898,30 +411,30 @@ def temp_era5_frame5():
             - linear_fit2_coefficients[0] * x_anf,
         ]
     )
-    # 505.43
+    # frame5.43
     linear_fit2_crossing_year = (
         x_anf
         + (2.0 - linear_fit2_coefficients[1]) / linear_fit2_coefficients[0]
         if linear_fit2_coefficients[0] > 0
         else float("nan")
     )
-    # 505.45
+    # frame5.45
     latest_era5_digital_year = data["digital_date"].iloc[-1]
-    # 505.46
+    # frame5.46
     year_pass_2C_linear2 = (
         float(linear_fit2_crossing_year)
         if linear_fit2_crossing_year > latest_era5_digital_year
         else float("nan")
     )
-    # 505.47
+    # frame5.47
     linear_fit2_values = np.polyval(
         linear_fit2_coefficients, linear_fit2_x
     )
-    # 505.48
+    # frame5.48
     linear_fit2_total_sum_squares = np.sum(
         (linear_fit2_data["temp_average"] - linear_fit2_data["temp_average"].mean()) ** 2
     )
-    # 505.50
+    # frame5.50
     linear_fit2_r_squared = (
         1
         - np.sum((linear_fit2_data["temp_average"] - linear_fit2_values) ** 2)
@@ -930,7 +443,7 @@ def temp_era5_frame5():
         else float("nan")
     )
 
-    # 505.54  Fit only valid smoothed observations within the requested fitting period.
+    # frame5.54  Fit only valid smoothed observations within the requested fitting period.
     fit_data = data.loc[
         data["date"].between(
             pd.Timestamp(year=x_anf, month=1, day=1),
@@ -938,17 +451,17 @@ def temp_era5_frame5():
         )
         & data["temp_average"].notna()
     ].copy()
-    # 505.58 error 507
+    # frame5.58 error 507
     if len(fit_data) < 3:
         raise ValueError(
             f"error 507 At least three valid {rolling_rows}-row averages from "
             f"{x_anf} through {x_end} are required for fitting"
         )
-    # 505.60 length of data rows
+    # frame5.60 length of data rows
     fit_x = fit_data["digital_date"] - x_anf
-    # 505.61 quadratic_coefficients
+    # frame5.61 quadratic_coefficients
     quadratic_coefficients = np.polyfit(fit_x, fit_data["temp_average"], 2)
-    # 505.65 Find the first upward 2°C crossing after the latest observation.
+    # frame5.65 Find the first upward 2°C crossing after the latest observation.
     threshold_roots = np.roots(
         [
             quadratic_coefficients[0],
@@ -956,9 +469,9 @@ def temp_era5_frame5():
             quadratic_coefficients[2] - 2.0,
         ]
     )
-    # 505.66
+    # frame5.66
     latest_fit_x = data["digital_date"].iloc[-1] - x_anf
-    # 505.67
+    # frame5.67
     future_upward_roots = [
         root.real
         for root in threshold_roots
@@ -967,13 +480,13 @@ def temp_era5_frame5():
         and 2 * quadratic_coefficients[0] * root.real
         + quadratic_coefficients[1] > 0
     ]
-    # 505.68
+    # frame5.68
     year_pass_2C_quadratic = (
         float(min(future_upward_roots) + x_anf)
         if future_upward_roots
         else float("nan")
     )
-    # 505.70
+    # frame5.70
     threshold_roots_1C7 = np.roots(
         [
             quadratic_coefficients[0],
@@ -981,7 +494,7 @@ def temp_era5_frame5():
             quadratic_coefficients[2] - 1.7,
         ]
     )
-    # 505.72
+    # frame5.72
     future_upward_roots_1C7 = [
         root.real
         for root in threshold_roots_1C7
@@ -990,13 +503,13 @@ def temp_era5_frame5():
         and 2 * quadratic_coefficients[0] * root.real
         + quadratic_coefficients[1] > 0
     ]
-    # 505.74
+    # frame5.74
     year_pass_1C7_quadratic = (
         float(min(future_upward_roots_1C7) + x_anf)
         if future_upward_roots_1C7
         else float("nan")
     )
-    # 505.76
+    # frame5.76
     threshold_roots_2C5 = np.roots(
         [
             quadratic_coefficients[0],
@@ -1004,7 +517,7 @@ def temp_era5_frame5():
             quadratic_coefficients[2] - 2.5,
         ]
     )
-    # 505.78
+    # frame5.78
     future_upward_roots_2C5 = [
         root.real
         for root in threshold_roots_2C5
@@ -1013,22 +526,22 @@ def temp_era5_frame5():
         and 2 * quadratic_coefficients[0] * root.real
         + quadratic_coefficients[1] > 0
     ]
-    # 505.80
+    # frame5.80
     year_pass_2C5_quadratic = (
         float(min(future_upward_roots_2C5) + x_anf)
         if future_upward_roots_2C5
         else float("nan")
     )
-    # 505.82 linear_coefficients
+    # frame5.82 linear_coefficients
     linear_coefficients = np.polyfit(fit_x, fit_data["temp_average"], 1)
-    # 505.83
+    # frame5.83
     linear_year_coefficients = np.array(
         [
             linear_coefficients[0],
             linear_coefficients[1] - linear_coefficients[0] * x_anf,
         ]
     )
-    # 505.85
+    # frame5.85
     quadratic_year_coefficients = np.array(
         [
             quadratic_coefficients[0],
@@ -1039,27 +552,27 @@ def temp_era5_frame5():
             + quadratic_coefficients[2],
         ]
     )
-    # 505.87
+    # frame5.87
     linear_crossing_year = (
         x_anf + (2.0 - linear_coefficients[1]) / linear_coefficients[0]
         if linear_coefficients[0] > 0
         else float("nan")
     )
-    # 505.88
+    # frame5.88
     year_pass_2C_linear = (
         float(linear_crossing_year)
         if linear_crossing_year > latest_era5_digital_year
         else float("nan")
     )
-    # 505.90 
+    # frame5.90 
     quadratic_fit = np.polyval(quadratic_coefficients, fit_x)
-    # 505.94
+    # frame5.94
     linear_fit = np.polyval(linear_coefficients, fit_x)
-    # 505.95
+    # frame5.95
     total_sum_squares = np.sum(
         (fit_data["temp_average"] - fit_data["temp_average"].mean()) ** 2
     )
-    # 505.97
+    # frame5.97
     if total_sum_squares > 0:
         quadratic_r_squared = 1 - np.sum(
             (fit_data["temp_average"] - quadratic_fit) ** 2
@@ -1070,53 +583,53 @@ def temp_era5_frame5():
     else:
         quadratic_r_squared = linear_r_squared = float("nan")
 
-    # 505.100 Save the source series and fitted values using the requested column order.
+    # frame5.100 Save the source series and fitted values using the requested column order.
     output_data = data.loc[
         :, ["digital_date", "date", "2t", "clim_91-20", "ano_91-20"]
     ].copy()
-    # 505.103 Export the moving average of the ERA5 anomaly column.
+    # frame5.103 Export the moving average of the ERA5 anomaly column.
     output_data["T_average"] = data["T_average"]
-    # 505.105
+    # frame5.105
     output_data["linear_fit"] = np.nan
-    # 505.106
+    # frame5.106
     output_data["quadratic_fit"] = np.nan
-    # 505.107
+    # frame5.107
     all_fit_x = data["digital_date"] - x_anf
-    # 505.108
+    # frame5.108
     fit_rows = data["date"] >= pd.Timestamp(year=x_anf, month=1, day=1)
-    # 505.110
+    # frame5.110
     output_data.loc[fit_rows, "linear_fit"] = np.polyval(
         linear_coefficients, all_fit_x.loc[fit_rows]
     )
-    # 505.111
+    # frame5.111
     output_data.loc[fit_rows, "quadratic_fit"] = np.polyval(
         quadratic_coefficients, all_fit_x.loc[fit_rows]
     )
     
 
-    # 505.115 Extend both fitted curves monthly to the requested end year.
+    # frame5.115 Extend both fitted curves monthly to the requested end year.
     forecast_dates = pd.date_range(
         f"{x_anf}-01-01", f"{x_end}-12-01", freq="MS"
     )
-    # 505.116 
+    # frame5.116 
     forecast_decimal_year = (
         forecast_dates.year
         + forecast_dates.dayofyear
         / np.where(forecast_dates.is_leap_year, 366, 365)
     )
-    # 505.118
+    # frame5.118
     forecast_x = forecast_decimal_year - x_anf
-    # 505.119
+    # frame5.119
     forecast_quadratic_fit = np.polyval(quadratic_coefficients, forecast_x)
-    # 505.120
+    # frame5.120
     forecast_linear_fit = np.polyval(linear_coefficients, forecast_x)
-    # 505.121
+    # frame5.121
     forecast_fit2_mask = forecast_dates >= linear_fit2_data["date"].iloc[0]
-    # 505.122
+    # frame5.122
     forecast_linear_fit2 = np.polyval(
         linear_fit2_coefficients, forecast_x[forecast_fit2_mask]
     )
-    # 505.123
+    # frame5.123
     plot_data = data.loc[
         data["date"].between(
             pd.Timestamp(year=x_anf, month=1, day=1),
@@ -1124,15 +637,15 @@ def temp_era5_frame5():
         )
         & data["temp_average"].notna()
     ]
-    # 505.125
+    # frame5.125
     average_plot_data = data.loc[data["T_average"].notna()]
     
     #######################################################
-    # 505.126  size of the figure 13 inch wide  7 inch high
+    # frame5.126  size of the figure 13 inch wide  7 inch high
     ########################################################
     fig, ax = plt.subplots(figsize=(13, 7))
     c501 = "#AA060EC9"
-    # 505.127 upper legend  line1 and text for red curve 1
+    # frame5.127 upper legend  line1 and text for red curve 1
     ax.plot(
         average_plot_data["date"],
         average_plot_data["T_average"],
@@ -1141,7 +654,7 @@ def temp_era5_frame5():
         label=f"Temperature moving average {rolling_rows } ",
     )
     #######################################################
-    # 505.130  plot the last 14 days 
+    # frame5.130  plot the last 14 days 
     c502 = "#DD14C9CB"
     ax.scatter(
         last_14_days["date"],
@@ -1152,7 +665,7 @@ def temp_era5_frame5():
         label="Temperature the last 14 days",
     )
 
-    # 505.132  upper legend  line2 and text for purple quadratic_fit
+    # frame5.132  upper legend  line2 and text for purple quadratic_fit
     ax.plot(
         forecast_dates,
         forecast_quadratic_fit,
@@ -1161,7 +674,7 @@ def temp_era5_frame5():
         linewidth=2.5,
         label=f"Quadratic fit3 since {x_anf}",
     )
-    # 505.133  upper legend  line3 and text for green linear_fit
+    # frame5.133  upper legend  line3 and text for green linear_fit
     ax.plot(
         forecast_dates,
         forecast_linear_fit,
@@ -1171,7 +684,7 @@ def temp_era5_frame5():
         label=f"Linear fit1 since {x_anf}",
     )
 
-    # 505.134  upper legend  line4 and text for orange linear_fit2
+    # frame5.134  upper legend  line4 and text for orange linear_fit2
     ax.plot(
         forecast_dates[forecast_fit2_mask],
         forecast_linear_fit2,
@@ -1182,7 +695,7 @@ def temp_era5_frame5():
     )
 
     ########################################
-    # 505.141  purple quadratic_fit box1 text 0.1 
+    # frame5.141  purple quadratic_fit box1 text 0.1 
     quadratic_formula = (
         #f"T = {quadratic_year_coefficients[0]:.5f} * year² "
         #f"{quadratic_year_coefficients[1]:+.1f} * year "
@@ -1192,7 +705,7 @@ def temp_era5_frame5():
         f"\n"
         f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
-    # 505.144   purple quadratic_fit box1 plot
+    # frame5.144   purple quadratic_fit box1 plot
     ax.text(
         0.55,  # x   0....1 right  
         0.1,  # y   0....1 top    0.55
@@ -1212,7 +725,7 @@ def temp_era5_frame5():
     )
 
     ########################################
-    # 505.151  green linear_formula box2 text
+    # frame5.151  green linear_formula box2 text
     linear_formula = (
         #f"T = {linear_year_coefficients[0]:.4f} * year "
         #f"{linear_year_coefficients[1]:+.1f} °C     R² = {linear_r_squared:.4f}\n"
@@ -1220,7 +733,7 @@ def temp_era5_frame5():
         f"\n"
         f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
-    # 505.154  green linear_formula box2 plot
+    # frame5.154  green linear_formula box2 plot
     ax.text(
         0.55, # x   0....1 right  
         0.35 , # y   0....1 top 
@@ -1239,7 +752,7 @@ def temp_era5_frame5():
         },
     )
     ########################################
-    # 505.161  orange linear2_formula box3 text
+    # frame5.161  orange linear2_formula box3 text
     linear_fit2_formula = (
         #f"T = {linear_fit2_year_coefficients[0]:.5f} * year "
         #f"{linear_fit2_year_coefficients[1]:+.1f} °C   R² = {linear_fit2_r_squared:.4f}"
@@ -1248,7 +761,7 @@ def temp_era5_frame5():
         f"\n"
         f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
     )
-    # 505.164  orange linear2_formula box3 plot
+    # frame5.164  orange linear2_formula box3 plot
     ax.text(
         0.55,  # x   0....1 right  0.02
         0.22, # y   0....1 top    0.55
@@ -1267,7 +780,7 @@ def temp_era5_frame5():
         },
     )
     ########################################
-    # 505.171  red box4 text ERA5 Temperature moving average
+    # frame5.171  red box4 text ERA5 Temperature moving average
     red_box = (
         # f"ERA5 Temperature moving average over {frame5} days.\n"
         f"{latest_era5_temp:.3f} °C     on    {latest_era5_date:%Y-%m-%d}        ERA5 data"
@@ -1276,7 +789,7 @@ def temp_era5_frame5():
         f"\n"
         f"The red curve above is the {frame5} day moving average."
     )
-    # 505.172  red box4 plot
+    # frame5.172  red box4 plot
     ax.text(
         0.02,  # x   0....1 right
         0.15,  # y   0....1 top
@@ -1295,7 +808,7 @@ def temp_era5_frame5():
     )
 
     ##########################################
-    # 505.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
+    # frame5.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
     ax.annotate(
         "2.30°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
         xy=(
@@ -1324,7 +837,7 @@ def temp_era5_frame5():
    
 
     ##########################################
-    # 505.182 texbox pointing to 2026-11-25: 2.173 °C
+    # frame5.182 texbox pointing to 2026-11-25: 2.173 °C
     if print_debug > 31: 
        ax.annotate(
         "2.173°C     2026-11-25",
@@ -1354,7 +867,7 @@ def temp_era5_frame5():
 
 
     ##########################################
-    # 505.184 texbox pointing to 2026-12-01: 2.143 °C
+    # frame5.184 texbox pointing to 2026-12-01: 2.143 °C
     ax.annotate(
         "2026-12-01: 2.143 °C",
         xy=(
@@ -1382,7 +895,7 @@ def temp_era5_frame5():
 
 
     ##########################################
-    # 505.186 texbox pointing to 2026-11-27: 2.286 °C
+    # frame5.186 texbox pointing to 2026-11-27: 2.286 °C
     ax.annotate(
         "November 2026 is first month above 2.06°C",
         xy=(
@@ -1409,7 +922,7 @@ def temp_era5_frame5():
     )
 
     ###############################################################
-    # 505.190 print the headline 
+    # frame5.190 print the headline 
     #    temp_era5_frame5
     #   frame_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
     if figure_number > 0:
@@ -1438,33 +951,30 @@ def temp_era5_frame5():
           )
 
 
-
-
-
-    # 505.200 x axis
+    # frame5.200 x axis
     ax.set_xlabel("Year")
-    # 505.160 y axis
+    # frame5.160 y axis
     ax.set_ylabel("Temperature Anomaly (°C)")
-    # 505.170 
+    # frame5.170 
     ax.set_xlim(
         pd.Timestamp(year=x_anf, month=1, day=1),
         pd.Timestamp(year=x_end, month=12, day=31),
     )
-    # 505.174 scale the y axis, as declared in config.py
+    # frame5.174 scale the y axis, as declared in config.py
     ax.set_ylim(y_505min, y_505max)
     
-    # 505.180 print legend inside the plot
+    # frame5.180 print legend inside the plot
     ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.yaxis.set_minor_locator(MultipleLocator(0.1))
     ax.xaxis.set_major_locator(mdates.YearLocator(5))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    # 505.200
+    # frame5.200
     year_gridlines = pd.date_range(
         start=f"{x_anf}-01-01",
         end=f"{x_end}-01-01",
         freq="5YS",
     )
-    # 505.210
+    # frame5.210
     ax.vlines(
         year_gridlines,
         0,
@@ -1474,19 +984,19 @@ def temp_era5_frame5():
         linewidth=0.5,
         zorder=0,
     )
-    # 505.220
+    # frame5.220
     ax.grid(True, which="major", axis="y", alpha=0.3)
     ax.grid(True, which="minor", axis="y", alpha=0.15)
-    # 505.225 temperature band 1.5 to 2.0 °C
+    # frame5.225 temperature band 1.5 to 2.0 °C
     ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
 
-    # 505.230 print the legend (line 1 line 2 line 3)
+    # frame5.230 print the legend (line 1 line 2 line 3)
     ax.legend(loc="upper left")
 
     ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
 
 
-    # 505.240   print in line 12 below the plot
+    # frame5.240   print in line 12 below the plot
     fig.text(
         0.08, # x value 0.5 is middle  0.4 center
         0.01,
@@ -1502,29 +1012,27 @@ def temp_era5_frame5():
     )
 
 
-    # 505.240   print in line 14 below the plot
+    # frame5.240   print in line 14 below the plot
     # text_4_add_text(ax, tr2x, tr2y, text68, c68, trs) # from text.py 
 
-
-   
  
     # text_4_add_text(ax, tr2x, tr2y, text68, c68, trs) # from text.py 
 
-    # 505.250  line 14 (f"-0.4 Source"
+    # frame5.250  line 14 (f"-0.4 Source"
     text_below = (f"Source"
                   f" https://sites.ecmwf.int/data/climatepulse/data/series/"
                   f" era5_daily_series_2t_global.csv"
                   f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
                 )
-    # 505.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
+    # frame5.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
     lry = -0.21
     lrx = -0.06
     ax.text(lrx, lry , text_below, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
 
-    # 505.250  text_1_print_line(ax)
-    # 505.260  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
+    # frame5.250  text_1_print_line(ax)
+    # frame5.260  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
     lry = -0.45
     lrx = -0.06
     # ax.text(lrx, lry , text_below, color="black", fontname="Arial", fontsize=12,
@@ -1533,19 +1041,19 @@ def temp_era5_frame5():
 
 
 
-    # 505.350  text_1_print_line(ax)
+    # frame5.350  text_1_print_line(ax)
     text_below = (f"    https://thomas1960.substack.com/ "
                   f"   "
                   f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
                   f"                  version ={v}"
                   f"  ")
     
-    # 505.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
+    # frame5.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
     lry = -0.26
     ax.text(-0.08, lry , text_below, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
-    # 505.270
+    # frame5.270
     # left = 0	Left edge of subplot area at x = 0 (very left of figure)
     # bottom = 0.05	Subplots can't go below 5% from the bottom
     # right = 1	Right edge at x = 1 (very right of figure)
@@ -1619,3 +1127,514 @@ def temp_era5_frame5():
            print(f"temp_1239: end of frame5_era5_temperature.png ")
 
     plt.close(fig)
+    # end frame 5
+
+
+
+
+
+###########################################################################
+#   frame6 line 1137
+###########################################################################
+# frame6 = 4 # 1=create ERA5 trailing 365-day temperature figure
+# frame6_days_linear_fit = 50 # use 30 days for quadratic fit
+#     frame6_days_linear_fit = 30
+# figure_number = 5 # write figure 9 and use the 48 month averaging
+###########################################################################
+def temp_500_days_frame6():
+    """Plot the daily trailing 365-day ERA5 temperature average."""
+    source_url = (
+        "https://sites.ecmwf.int/data/climatepulse/data/series/"
+        "era5_daily_series_2t_global.csv"
+    )
+    output_plot = "temp/figure4_era5_temp_last_365_days.png"
+    tls_context = ssl.create_default_context(cafile=certifi.where())
+    # frame6.10 read ERA5 raw data since 1940 one row per day
+    with urlopen(source_url, context=tls_context, timeout=30) as response:
+        data = pd.read_csv(response, comment="#")
+    # frame6.11 read ERA5 raw data
+    required_columns = {"date", "ano_91-20"}
+    print("temp__80: ", required_columns)
+    # frame6.13 Error_510 
+    missing_columns = required_columns.difference(data.columns)
+    if missing_columns:
+        raise ValueError(
+            "Error_510  ERA5 source is missing required columns: "
+            f"{', '.join(sorted(missing_columns))}"
+        )
+    # frame6.15 copy into data field
+    data = data.loc[:, ["date", "ano_91-20"]].copy()
+    # frame6.16
+    data["date"] = pd.to_datetime(data["date"], errors="raise")
+    # frame6.1
+    data["ano_91-20"] = pd.to_numeric(data["ano_91-20"], errors="raise")
+    # frame6.18
+    data = (
+        data.dropna(subset=["date", "ano_91-20"])
+        .sort_values("date")
+        .drop_duplicates(subset="date", keep="last")
+        .reset_index(drop=True)
+    )
+    # frame6.19 Error_511
+    if len(data) < 365:
+        raise ValueError(
+            "Error_511 ERA5 source must contain at least 365 valid daily records to "
+            f"calculate the trailing average; got {len(data)}"
+        )
+    
+    ######################################
+    # frame6.20 calculate rolling 365 average
+    data["temperature_average_365_days"] = (
+        data["ano_91-20"].rolling(window=365, min_periods=365).mean()
+        + frame5_offset
+    )
+
+    # frame6.24 last date
+    latest_era5_date = data["date"].max()
+    temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
+    temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
+    temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
+    temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
+    temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
+
+
+
+    plot_start_date = latest_era5_date - pd.DateOffset(years=1)
+    plot_end_date = latest_era5_date + pd.Timedelta(days=135)
+    plot_data = data.loc[
+        data["date"].between(plot_start_date, latest_era5_date)
+        & data["temperature_average_365_days"].notna()
+    ]
+    # frame6.29 Error_512
+    if plot_data.empty:
+        raise ValueError(
+            "Error_512 ERA5 source has no valid 365-day averages in the requested "
+            f"plot interval starting {plot_start_date:%Y-%m-%d}"
+        )
+    if (
+        not isinstance(frame6_days_linear_fit, int)
+        or frame6_days_linear_fit < 3
+    ):
+        raise ValueError(
+            "Error_513 frame6_days_linear_fit must be an integer of at least 3; "
+            f"got {frame6_days_linear_fit!r}"
+        )
+    
+    # frame6.33 
+    fit_start_date = latest_era5_date - pd.Timedelta(
+        days=frame6_days_linear_fit - 1
+    )
+    # frame6.35 fit_data
+    fit_data = plot_data.loc[plot_data["date"] >= fit_start_date].copy()
+    # frame6.36 Error_514
+    if len(fit_data) < 3:
+        raise ValueError(
+            f"Error_514 At least three valid daily averages are required for the "
+            f"{frame6_days_linear_fit}-day fits; got {len(fit_data)}"
+        )
+    # frame6.37 fit_data 
+    fit_x = (fit_data["date"] - latest_era5_date).dt.days.to_numpy()
+    fit_y = fit_data["temperature_average_365_days"].to_numpy()
+    # frame6.39 fit_data linear
+    linear_coefficients = np.polyfit(fit_x, fit_y, 1)
+    # frame6.40 fit_data quadratic
+    quadratic_coefficients = np.polyfit(fit_x, fit_y, 2)
+    # frame6.41 fit_data
+    target_date = pd.Timestamp("2026-12-31")
+    target_days = (target_date - latest_era5_date).days
+    # frame6.43 fit_data temperature 2027 with linear fit
+    temp504_2027_linear = float(
+        np.polyval(linear_coefficients, target_days)
+    )
+    # frame6.44 fit_data temperature 2027 with quadratic fit
+    temp504_2027_quadratic = float(
+        np.polyval(quadratic_coefficients, target_days)
+    )
+
+    linear_fit_values = np.polyval(linear_coefficients, fit_x)
+    quadratic_fit_values = np.polyval(quadratic_coefficients, fit_x)
+
+    fit_curve_dates = pd.date_range(fit_start_date, plot_end_date, freq="D")
+    fit_curve_x = (fit_curve_dates - latest_era5_date).days.to_numpy()
+    linear_fit_curve = np.polyval(linear_coefficients, fit_curve_x)
+    # frame6.49
+    quadratic_fit_curve = np.polyval(quadratic_coefficients, fit_curve_x)
+    # frame6.5
+    total_sum_squares = np.sum((fit_y - fit_y.mean()) ** 2)
+    # frame6.51
+    linear_r_squared = (
+        1 - np.sum((fit_y - linear_fit_values) ** 2) / total_sum_squares
+        if total_sum_squares > 0
+        else float("nan")
+    )
+     # frame6.55
+    quadratic_r_squared = (
+        1 - np.sum((fit_y - quadratic_fit_values) ** 2) / total_sum_squares
+        if total_sum_squares > 0
+        else float("nan")
+    )
+     # frame6.58
+    os.makedirs(os.path.dirname(output_plot), exist_ok=True)
+
+    ########################################
+    # frame6.59 size 13 inch wide 7 inch high
+    fig, ax = plt.subplots(figsize=(13, 8))
+
+    ########
+    # frame6.60 a pink band for first days in 2027
+    ax.axvspan(
+        pd.Timestamp("2027-01-01"),
+        pd.Timestamp("2027-01-10"),
+        color="pink",
+        alpha=0.25,
+        zorder=0,
+    )
+
+    # frame6.65
+    ax.plot(
+        plot_data["date"],
+        plot_data["temperature_average_365_days"],
+        color="#b22222",
+        linewidth=2,
+        label="ERA5 trailing 365-day average",
+    )
+
+    ########
+    # frame6.70 green for linear_formula
+    ax.plot(
+        fit_curve_dates,
+        linear_fit_curve,
+        color="green",
+        linestyle=":",
+        linewidth=2,
+        label=f"Linear fit (last {frame6_days_linear_fit} days)",
+    )
+
+    ########
+    # frame6.75 purple for quadratic_fit_curve
+    ax.plot(
+        fit_curve_dates,
+        quadratic_fit_curve,
+        color="purple",
+        linestyle="--",
+        linewidth=2,
+        label=f"Quadratic fit (last {frame6_days_linear_fit} days)",
+    )
+
+    ####################################################
+    # frame6.80 headline   header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+    if figure_number > 0:
+        header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
+        # frame6.82 print the headline
+        ax.text(-0.05, 1.05, header, color="black", fontname="Arial", fontsize=trs,
+                            transform=ax.transAxes)
+    # frame6.86 print the headline frame_headline = "Figure 27-11 a plot with ERA5 Temperature and some fits"
+    elif frame_headline != "0":
+          ax.set_title(
+               frame_headline,
+               loc="left",
+               x=-0.05,
+               fontsize=18,
+               pad=20,   # gap between title baseline and top of axes (points)
+              )
+    # frame6.86 print the default headline
+    else:
+         ax.set_title(
+           f"frame6_era5_temperature anomaly calculated as 365-day running average",
+           loc="left",
+           x=-0.05,
+           fontsize=18,
+           pad=20,   # gap between title baseline and top of axes (points)
+          )
+
+    # frame6.90 latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
+    latest_era5_temp = (
+        data.loc[data["date"].eq(latest_era5_date), "ano_91-20"].iloc[-1]
+        + frame5_offset
+    )
+    # frame6.100
+    latest_365_day_average = plot_data.loc[
+        plot_data["date"].eq(latest_era5_date),
+        "temperature_average_365_days",
+    ].iloc[-1]
+
+    ##########################################
+    # frame6.110 red box for overview
+    temp_diff = 1.6 - latest_365_day_average
+    red_box = (
+        f"{latest_era5_temp:.3f} °C     with    "
+        f"{latest_era5_date:%Y-%m-%d}        ERA5 data"
+        f"\n"
+        f"{latest_365_day_average:.3f} °C is the average temperature "
+        f"over the last 365 days."
+        f"\n"
+        f"1.600°C was the globaly hottest year 2024. "
+        f"\n"
+        f"The red curve below is the 365-day moving average."
+        f"\n"
+        f"\n"
+        f"{temp_diff:.3f} °C are needed to make 2026 warmer than 2024."
+        #f"\n"
+    )
+    # frame6.114 red box for overview
+    ax.text(
+        0.3,
+        0.95,
+        red_box,
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        color="red",
+        bbox={
+            "facecolor": "white",
+            "alpha": 0.9,
+            "edgecolor": "red",
+            "boxstyle": "round,pad=0.4",
+        },
+    )
+
+    ##########################################
+    # frame6.120 green box for linear_formula
+    linear_formula = (
+        f"Linear fit R² = {linear_r_squared:.4f} see green dotted curve"
+        f"\n"
+        f"T = {linear_coefficients[0]:+.6f} × d "
+        f"{linear_coefficients[1]:+.6f} °C"
+        f"\n"
+        f"d = days since {latest_era5_date:%Y-%m-%d}"
+        f"\n"
+        f"{temp504_2027_linear:.3f} °C"
+        f" is the linear forecast {target_date:%Y-%m-%d} "
+    )
+    # frame6.124 green box for linear_formula
+    ax.text(
+        0.2,
+        0.5,
+        linear_formula,
+        transform=ax.transAxes,
+        va="top",
+        color="green",
+        bbox={
+            "facecolor": "white",
+            "alpha": 0.9,
+            "edgecolor": "green",
+            "boxstyle": "round,pad=0.4",
+        },
+    )
+
+    ##########################################
+    # frame6.130 purple box for quadratic_formula frame6_days_linear_fit = 30
+    quadratic_formula = (
+        # f"{temp504_2027_quadratic:.3f} °C temperature for 2026 with ERA5 data"
+        f"{temp504_2027_quadratic:.3f} °C temperature with last {frame6_days_linear_fit} days analyzed."
+        f"\n"
+        # f"d = days since {latest_era5_date:%Y-%m-%d}\n"
+        f"T = {quadratic_coefficients[0]:+.8f} × d² "
+        f"{quadratic_coefficients[1]:+.6f} × d "
+        f"{quadratic_coefficients[2]:+.6f} °C"
+        f"\n"
+        f"Quadratic fit R² = {quadratic_r_squared:.4f} see purple curve"
+        f"\n"
+        f"{temp504_2027_quadratic:.3f} °C"
+        f" is the quadratic forecast {target_date:%Y-%m-%d} "
+    )
+    # frame6.134 purple box for quadratic_formula
+    ax.text(
+        0.2,
+        0.70,
+        quadratic_formula,
+        transform=ax.transAxes,
+        va="top",
+        color="purple",
+        bbox={
+            "facecolor": "white",
+            "alpha": 0.9,
+            "edgecolor": "purple",
+            "boxstyle": "round,pad=0.4",
+        },
+        )
+
+   
+    ##########################################
+    # frame6.136 texbox pointing to 2027
+    ax.annotate(
+        "will 1.6°C\nbe reached\nend of 2026\n         ?",
+        xy=(
+            pd.Timestamp("2027-01-01"),
+            1.6 ,  # (y_504min + y_504max) / 2,
+        ),
+        xycoords="data",
+        xytext=(0.88, 0.70),
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center",
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": "black",
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        zorder=15,
+    )
+
+    ##########################################
+    # frame6.140 texbox pointing to now 2026-11-26
+    #   f"{latest_era5_date:%Y-%m-%d} "
+    date141 = f"{latest_era5_date:%Y-%m-%d}"
+    text142 = f"latest date\n {latest_era5_date:%Y-%m-%d}"
+    ax.annotate(
+          text142,   # "latest date\n2026-11-28",
+          xy=(
+              pd.Timestamp(date141),  # pd.Timestamp("2026-11-28"),
+              1.55 ,  # (y_504min + y_504max) / 2,
+          ),
+          xycoords="data",
+          xytext=(0.88, 0.50),
+          textcoords="axes fraction",
+          ha="left", #  ha="center"
+          va="center",
+          bbox={
+              "boxstyle": "round,pad=0.4",
+              "facecolor": "white",
+              "edgecolor": "black",
+              "alpha": 0.95,
+          },
+          arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+          zorder=15,
+      )
+
+
+    ##########################################
+    # frame6.150 text line 1 below the plot
+    text_below1 = (f"{latest_era5_date:%Y-%m-%d} "
+        f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
+        f"  30d={temp_last_30_days:.3f}°C"
+        f"  90d={temp_last_90_days:.3f}°C"
+        f"  180d={temp_last_180_days:.3f}°C"
+        f"  last year={temp_last_365_days:.3f}°C "
+        )
+    # frame6.154 line 1 below the plot   lry = -0.4     tr2y = -.26  tr4y = -.40
+    lry = -0.21
+    lrx = -0.06
+    ax.text(lrx, lry , text_below1, color="black", fontname="Arial", fontsize=12,
+            transform=ax.transAxes)
+
+    ##########################################
+    # frame6.160 text line 2 below the plot
+    text_below2 = (f"Source"
+                  f" https://sites.ecmwf.int/data/climatepulse/data/series/"
+                  f" era5_daily_series_2t_global.csv"
+                  f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
+                )
+    # frame6.164 line 2 below the plot
+    lrx = -0.06
+    lry = -0.26
+    ax.text(lrx, lry , text_below2, color="black", fontname="Arial", fontsize=12,
+            transform=ax.transAxes)
+
+    ##########################################
+    # frame6.170 text line 3 below the plot
+    text_below3 = (f"     https://thomas1960.substack.com/ "
+                  f"   "
+                  f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
+                  f"                  version ={v}"
+                  f"  ")
+    # frame6.174 text line 3
+    lry = -0.32
+    ax.text(-0.08, lry , text_below3, color="black", fontname="Arial", fontsize=12,
+            transform=ax.transAxes)
+
+    ##########################################
+    # frame6.180
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Temperature Anomaly (°C)")
+
+    ax.set_xlim(plot_start_date, plot_end_date)
+    # frame6.190   scale the y axis
+    ax.set_ylim(y_504min, y_504max)
+
+    # frame6.195 temperature band 1.5 to 2.0 °C
+    ax.axhspan(1.5, 1.6, color="#2196D19A", alpha=0.06, zorder=0)
+
+    ##########################################
+    # frame6.200 grid net
+    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m-%d"))
+    ax.yaxis.set_major_locator(MultipleLocator(0.05))
+    ax.yaxis.set_minor_locator(MultipleLocator(0.01))
+
+    ax.grid(True, which="major", alpha=0.3)
+    ax.grid(True, which="minor", axis="y", alpha=0.15)
+
+    ##########################################
+    # frame6.220 grey line for the latest era5 date
+    ax.axvline(latest_era5_date, color="0.4", linestyle="--", linewidth=1)
+
+    ##########################################
+    # frame6.230 the smal legend inside the plot
+    ax.legend(loc="upper left")
+    fig.autofmt_xdate()
+    fig.tight_layout()
+
+     ##########################################
+    # frame6.240 frame_save = 0 # 0=no save 2=save png desktop    9 save all
+    # save_root = f"/Users/thomasboettcher/Desktop/save"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+    #
+    dir1 = "temp/"
+    filename = "frame6_era5_temp_last_365_days.png"
+    if frame_save > 1:
+       main_save_file( fig , dir1 , filename )
+
+       # output_path = save_root + dir1 + filename
+
+    # frame6.250 
+    print(
+        f"ERA5 source date: {latest_era5_date:%Y-%m-%d}; "
+        f"Average temperature of the last 365 days: "
+        f"{latest_365_day_average:.3f} °C"
+    )
+    # frame6.260 
+    plt.show()
+    # frame6.270
+    plt.close(fig)
+    # frame6.280.end
+
+
+
+
+
+
+###########################################################################
+#   not_used_convert_ceres_to_csv(input_file, output_file): line 1609
+###########################################################################
+# part 62.b convert download.txt to CERES.csv (no averaging) convert_ceres_to_csv(input_file, output_file)
+def not_used_convert_ceres_to_csv(input_file, output_file):
+    """Convert CERES TOA flux ASCII file to CSV format"""
+    data = []
+    with open(input_file, 'r') as f:
+        lines = f.readlines()
+        for line in lines:
+            line = line.strip()
+            if not line or line.startswith('#') or line.startswith('CERES'):
+                continue
+            parts = line.split()
+            if len(parts) >= 3:
+                try:
+                    year = int(parts[0])
+                    month = int(parts[1])
+                    flux = float(parts[2])
+                    data.append([year, month, flux])
+                except ValueError:
+                    continue
+    
+    df = pd.DataFrame(data, columns=['year', 'month', 'toa_net_flux_w_m2'])
+    df['date'] = pd.to_datetime(df['year'].astype(str) + '-' + df['month'].astype(str) + '-01')
+    df['decimal_year'] = df['year'] + (df['month'] - 0.5) / 12
+    df = df[['date', 'year', 'month', 'toa_net_flux_w_m2', 'decimal_year']]
+    df.to_csv(output_file, index=False, float_format='%.6f')
+    if print_debug_DP > 19:
+        print(f"DataP_40: Successfully converted {len(df)} records to {output_file}")
+    return df
+    # end part 62.b convert download.txt to CERES.csv (no averaging)
+

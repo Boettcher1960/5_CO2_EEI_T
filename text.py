@@ -143,7 +143,7 @@ def text_2_print_head_line(ax1, x_anf, x_end, yl_mode):
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot74_GIS_T == 2:
         # header = f"Global Surface Temperature GISS (74 Hansen +0.3°C ) years {x_anf} to {x_end}."   
-        header = f"Global Surface Temperature in °C       year {x_anf} to {x_end}."       
+        header = f"Frame1  Global Surface Temperature in °C       year {x_anf} to {x_end}."       
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
     elif yl_mode == 4:
         header = f"Earth Energy Imbalance CERES_EBAF-TOA_Ed4.2.1 Aug. 2026 data. Plot {x_anf} to {x_end}."
