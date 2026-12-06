@@ -1,5 +1,5 @@
 # main.py
-v = "5P87" # play68_ERA          = 365 
+v = "5P88" # play68_ERA          = 11 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv 
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -310,7 +310,7 @@ def main_frame1_data():
                                           column_read,             #  column_name='ano_91-20')
                                           column_average,          #  column_name='T_average')
                                             window_months=play68_ERA,
-                                            min_periods=12,
+                                            min_periods=min1_periods,
                                             center=use_center)
 
         data['era_68'] = pd.read_csv("work/_68_out.csv")
