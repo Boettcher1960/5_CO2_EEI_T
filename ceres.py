@@ -423,30 +423,6 @@ def ceres_process_data():
        if print_debug > 9:
           print(f"ceres420:  done play_67_albedo={play_67_albedo}")
 
-
-    # 68.12 the main.py part line 266
-    if play68_ERA > 0: #       
-       if print_debug > 9:
-          print(f"ceres430:  68.13 play68_ERA={play68_ERA}")
-
-       # part 68.13 set some variables
-       window_months=play68_ERA
-       if play68_ERA > 11:
-          min1_periods=12
-       else:
-          min1_periods=play68_ERA
-       use_center=False
-       column_read    ='ano_91-20'
-       column_average ='T_average'
-       # part 68.15  call create68_running_average for global era5 temperatue)
-       # df68c = create68_running_average( 'work/68_era5_daily_series_2026_10_30.csv',
-       df68c = create68_running_average( 'temp/era5.csv', 
-                                         'work/_68_out.csv',
-                                          column_read,             #  column_name='ano_91-20')
-                                          column_average,          #  column_name='temp_average')
-                                            window_months=play68_ERA,
-                                            min_periods=12,
-                                            center=use_center)
        
     if play69_AA > 1:                                       # 69.20  main.py   line 267  if play69_AA > 1: 
        df69b = convert62_txt_to_csv( play69_AA_in,      # 69.22    input file

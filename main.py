@@ -1,5 +1,5 @@
 # main.py
-v = "5P85" # work in main.py 
+v = "5P86" # play68_ERA          = 365 
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -48,7 +48,7 @@ import ceres as ceres_module
 
 if print_debug > 19:
    print("")
-   print("main_030: start main ", line2_play , line3_play , line4_play)
+   print("main_051: start main ", line2_play , line3_play , line4_play)
    
 
 ####################################################################
@@ -137,14 +137,12 @@ def main_frame1():  # make one figure only
     
     # Add temperature band if temperature plots are active # 74.9
     if plot71_temperature > 0 or plot72_AESS_T > 0 or plot73_ECS_T > 0 or plot74_GIS_T > 0:
-        if print_debug > 13:
-            print(f"main_372: bug6 temperature band on left y axis only plot74_GIS_T={plot74_GIS_T} {'='*5}")
         add_temperature_band(ax1) # 1.5 to 2 on left y axis
         # Find the active temperature axis
         for ax in [ax1] + ax1.get_figure().get_axes():
             if hasattr(ax, 'get_ylabel') and 'Temperature' in ax.get_ylabel():
                 add_temperature_band(ax)
-                print(f"main_378{'='*1} temperature_band")
+                # print(f"main_378{'='*1} temperature_band")
                 break
     
     # Add text annotations
@@ -293,9 +291,32 @@ def main_frame1_data():
         if print_debug > 9:
            print(f"main_355: 67.49 read ={play_67_albedo}")  
     if play68_ERA > 0: # 68.39 main.py line 377 read  work/_68_out.csv into  'era_68'
-        data['era_68'] = pd.read_csv("work/_68_out.csv")
+        # 68.12 the main.py part line 266     
         if print_debug > 9:
+           print(f"main_296:  68.13 play68_ERA={play68_ERA}")
+        # part 68.13 set some variables
+        window_months=play68_ERA
+        if play68_ERA > 11:
+           min1_periods=12
+        else:
+           min1_periods=play68_ERA
+        use_center=False
+        column_read    ='ano_91-20'
+        column_average ='T_average'
+        # part 68.15  call create68_running_average for global era5 temperatue)
+        # df68c = create68_running_average( 'temp/era5.csv', 
+        df68c = create68_running_average( 'temp/era5.csv', 
+                                         'work/_68_out.csv',
+                                          column_read,             #  column_name='ano_91-20')
+                                          column_average,          #  column_name='T_average')
+                                            window_months=play68_ERA,
+                                            min_periods=12,
+                                            center=use_center)
+
+        data['era_68'] = pd.read_csv("work/_68_out.csv")
+        if print_debug > 19:
            print(f"main_298: 68.41 read ={play68_ERA}")  
+
     if play69_AA > 0: # 69.55 read
         data['ceres_69'] = pd.read_csv("work/69c_AA.csv") # 69.56 read into data field
         if print_debug > 9:
@@ -387,7 +408,7 @@ def save_png1(fig):
     if frame_save > 11: # 12 = figure{frame1}_EEI_T.png
        fig.savefig(path, dpi=300, bbox_inches="tight")
        if print_debug > 9:
-          print(f"main_238: saved figure {frame1} to {path}")
+          print(f"main_391: saved figure {frame1} to {path}")
 
 
 ####################################################################
@@ -397,8 +418,8 @@ def save_png5(fig):
     path2 = f"/Users/thomasboettcher/Desktop/{filename}"
     if frame_save > 3: # save figure_5_EEI.png to desktop
        fig.savefig(path2, dpi=300, bbox_inches="tight")
-       if print_debug > 9:
-          print(f"main_249: saved figure_5 to desktop {path2}")
+       if print_debug > 19:
+          print(f"main_401: saved figure_5 to desktop {path2}")
 
 
 ####################################################################

@@ -40,7 +40,6 @@ if print_debug > 12:
    print("plotting: TOA", y_TOAmin, y_TOAmax, plot34_CO2_emission, play_61_EEI)
 
 
-color_left = "blue" # color of left y axis
 
 def setup_figure(scale_mode=10):
     """Setup the figure with appropriate size"""
