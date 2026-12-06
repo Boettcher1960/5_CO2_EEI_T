@@ -14,7 +14,7 @@ from urllib.request import urlopen
 
 # Import modules
 from main import *
-from main import save_file
+from main import main_save_file
 from main import save_png5
 
 from config import *
@@ -287,7 +287,7 @@ def temp_era5_frame2():
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"ceres_1046: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+        print(f"ceres_1046: {frame_save}save  {save_root} to {dir1}  {filename}   main_save_file "  )
     # fig.savefig(output_path, dpi=300, bbox_inches="tight")
     
     # frame2.79 Print both fitted equations and R² values to the console.
@@ -766,7 +766,7 @@ def temp_500_days_frame6():
     dir1 = "temp/"
     filename = "frame6_era5_temp_last_365_days.png"
     if frame_save > 1:
-       save_file( fig , dir1 , filename )
+       main_save_file( fig , dir1 , filename )
 
        # output_path = save_root + dir1 + filename
 
@@ -1604,12 +1604,12 @@ def temp_era5_frame5():
     if frame_save > 2:
        dir1 = save_dir # = f"temp/" 
        filename = "frame5_era5_temperature.png"
-       save_file( fig, dir1 , filename )
+       main_save_file( fig, dir1 , filename )
 
     if frame_save > 4:
        dir1 = save_dir # = f"temp/" 
        filename = "ERA5.csv"
-       save_csv( output_data , dir1 , filename )
+       main_save_csv( output_data , dir1 , filename )
 
 
     plt.show()

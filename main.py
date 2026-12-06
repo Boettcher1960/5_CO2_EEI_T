@@ -1,5 +1,5 @@
 # main.py
-v = "5P84" # line3_play = 68
+v = "5P85" # work in main.py 
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -12,8 +12,15 @@ v = "5P84" # line3_play = 68
 # andrew dessler python for perciptation
 #    https://github.com/aedessler/precipitable-water
 #
-#  
+# main():  line 55
+# main_frame1():        # make frame1 only  line 98
+# main_frame1_data():     line 192 
+# main_save_csv( output_data , dir1 , filename ): line 333
+# main_save_file( fig , dir1 , filename ): line 356
+
+# 
 #
+
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -44,18 +51,147 @@ if print_debug > 19:
    print("main_030: start main ", line2_play , line3_play , line4_play)
    
 
-def hide_other_right_axes(ax1, keep_axis):
-    """Hide all right y-axes except the one we want to keep"""
-    # Get all axes in the figure
-    all_axes = ax1.get_figure().get_axes()
-    for ax in all_axes:
-        if ax != ax1 and ax != keep_axis:
-            # Check if this is a right y-axis (has a spine on the right)
-            if ax.spines['right'].get_visible():
-                ax.spines["right"].set_visible(False)
-                ax.tick_params(right=False, labelright=False)
+####################################################################
+# main():  line 55
+####################################################################
+def main():
+    """Main execution function"""
+    global frame1
 
-def load_plot_data():
+    # process 5 figure ibn one run:  figure102....figure110 
+    if run_10_frames > 10:
+        for figure_id in (102, 103, 105, 106, 110):
+            apply_frame1_settings(figure_id)
+            main_frame1()
+    elif run_10_frames  == 3:
+        figure_id = 103
+        apply_frame1_settings(figure_id)
+        main_frame1()
+    elif run_10_frames  == 5:
+        figure_id = 105
+        apply_frame1_settings(figure_id)
+        main_frame1()
+    elif run_10_frames  == 6:
+        figure_id = 106
+        apply_frame1_settings(figure_id)
+        main_frame1()
+
+    if frame1 > 0:    # one figure 100
+        main_frame1()
+    if frame2  > 0:    # one figure 200
+        temp_era5_frame2()
+    if frame3 == 3:   # one figure 300
+        frame3_log()
+    elif frame3 == 4: # one figure 300
+        frame3_lin()
+    if frame4 > 1:    # one figure 400
+        ceres_eei_frame4()
+    if frame5 > 1:    # one figure 5 era5 temperature
+        temp_era5_frame5()
+    if frame6 > 0:   # one figure 504 ERA5 trailing 365-day temperature
+        temp_500_days_frame6()
+# end main():
+
+
+
+####################################################################
+# main_frame1():        # make frame1 only  line 98
+####################################################################
+def main_frame1():  # make one figure only
+    """Main execution function"""
+    global frame1
+    
+    # Create header parameter string
+    header_parameter = (f" "
+                       f"2({plot22_CO2_Mauna_Loa}{plot23_Glen_CO2}{plot25_long_CO2}" 
+                       f" 3({plot31_CO2_emission}{plot34_CO2_emission} 4({plot42_EEI_48month}"
+                       f"{plot43_eei_12month}{plot45_OLR}{plot46_ASR}{plot47_albedo48}_{plank48}{plot49} 5({plot52_delta_CO2_red_bars}"
+                       f"{plot53_CO2_orange2025}{plot54_Glen_delta_on}{plot55_population_on}"
+                       f" 6({play_61_EEI}{play_62_EEA}{play_63_CB}_{play_64_ASR_anomaly}{play_65_ASR}{play_66_OLR}_{play_67_albedo}{play68_ERA}{play69_AA}"
+                       f" 7({plot71_temperature}{plot72_AESS_T}{plot73_ECS_T}{plot74_GIS_T}"
+                       f"{linear_41_75}{plot76_my_T}")
+    
+    if print_debug > 9:
+       print("main_199: start figure_1 =", frame1)
+
+    # Process CERES data
+    ceres_process_data()
+    
+    # Setup figure
+    fig, ax1 = setup_figure(scale_mode)
+    
+    # Load data
+    data = main_frame1_data()
+    
+    # 8.3 print the left y axis  # Configure axes plotting.py 
+    ax1 = plot_1_axe(ax1)
+    
+    # call plotting.py line 200 to line 500
+    plot_9_create_all_plots(ax1, data)
+    
+    # Add grid lines
+    add_grid_lines(ax1)
+    
+    # Add vertical bands
+    add_vertical_bands(ax1, C280)
+    
+    # Add temperature band if temperature plots are active # 74.9
+    if plot71_temperature > 0 or plot72_AESS_T > 0 or plot73_ECS_T > 0 or plot74_GIS_T > 0:
+        if print_debug > 13:
+            print(f"main_372: bug6 temperature band on left y axis only plot74_GIS_T={plot74_GIS_T} {'='*5}")
+        add_temperature_band(ax1) # 1.5 to 2 on left y axis
+        # Find the active temperature axis
+        for ax in [ax1] + ax1.get_figure().get_axes():
+            if hasattr(ax, 'get_ylabel') and 'Temperature' in ax.get_ylabel():
+                add_temperature_band(ax)
+                print(f"main_378{'='*1} temperature_band")
+                break
+    
+    # Add text annotations
+    text_9_print_7_lines(fig, ax1, header_parameter)
+    
+    # Add x-axis label
+    ax1.set_xlabel("year", fontsize=20)
+    plt.xticks(fontsize=20)
+    ax1.tick_params(axis="x", labelcolor="black", labelsize=20)
+    
+    axes = plt.gcf().get_axes()
+    # Keep axes 0, 1, 2, hide all others
+    # print("main_468: call plot_6_remove_axe1.")
+    #plot_6_remove_axe1(axes,yr_delete)
+    plot_6_remove_axe1(axes,-1) # -1= no delete, print only
+    #plot_6_remove_axe1(axes,0) # delete axe 
+    # plot_6_remove_axe1(axes,1) # delete axe 
+    #plot_6_remove_axe1(axes,2) # delete axe 
+    #plot_6_remove_axe1(axes,3) # delete axe 
+    #plot_6_remove_axe1(axes,4) # delete axe 
+    #plot_6_remove_axe1(axes,5) # delete axe 5, not axe 0
+    #plot_6_remove_axe1(axes,6)  # delete axe 6
+    
+    # Adjust layout
+    fig.tight_layout()
+    plt.tight_layout()
+    
+    # Show plot
+    plt.show()
+    
+    # Save plot
+
+    save_png1(fig)
+
+    save_png5(fig)
+
+    # Close figure
+    plt.close(fig)
+
+# end main_frame1()    make frame1 only
+
+
+
+####################################################################
+# main_frame1_data():     line 192 
+####################################################################
+def main_frame1_data():
     data = {}
     # Load CO2 data if needed
     if plot22_CO2_Mauna_Loa > 0:  # 22.3 load the mauna loa CO2 data
@@ -123,7 +259,7 @@ def load_plot_data():
     # -----------------------------
     if plot52_delta_CO2_red_bars > 0: # 52.3
         if print_debug > 9:
-           print(f"main_193: plot52_delta_CO2_red_bars # 52.3 ={plot52_delta_CO2_red_bars}")
+           print(f"main_262: plot52_delta_CO2_red_bars # 52.3 ={plot52_delta_CO2_red_bars}")
 
     if play_60_T_E > 0: # 60.9 read
         # data['ceres_62'] = pd.read_csv("work/62c_EEA.csv")
@@ -159,7 +295,7 @@ def load_plot_data():
     if play68_ERA > 0: # 68.39 main.py line 377 read  work/_68_out.csv into  'era_68'
         data['era_68'] = pd.read_csv("work/_68_out.csv")
         if print_debug > 9:
-           print(f"main_162: 68.41 read ={play68_ERA}")  
+           print(f"main_298: 68.41 read ={play68_ERA}")  
     if play69_AA > 0: # 69.55 read
         data['ceres_69'] = pd.read_csv("work/69c_AA.csv") # 69.56 read into data field
         if print_debug > 9:
@@ -173,15 +309,51 @@ def load_plot_data():
         data['Hansen_75'] = pd.read_csv("temp/75_Hansen_increase_41C.csv",  comment="#")
 
     return data
-    # end load_plot_data():
-
-
-
+    # end main_frame1_data():
 
 
 
 ####################################################################
-# save_file( fig , dir1 , filename ):
+# 
+####################################################################
+def hide_other_right_axes(ax1, keep_axis):
+    """Hide all right y-axes except the one we want to keep"""
+    # Get all axes in the figure
+    all_axes = ax1.get_figure().get_axes()
+    for ax in all_axes:
+        if ax != ax1 and ax != keep_axis:
+            # Check if this is a right y-axis (has a spine on the right)
+            if ax.spines['right'].get_visible():
+                ax.spines["right"].set_visible(False)
+                ax.tick_params(right=False, labelright=False)
+
+
+
+####################################################################
+# main_save_csv( output_data , dir1 , filename ): line 333
+####################################################################
+# frame_save =  0=no save 4=save png desktop   5=save csv  20 save all
+#                          14=save png in temp  15=save csv  20 save all
+# save_root = f"/Users/thomasboettcher/Desktop/save"  
+# filename = "ERA5.csv"
+# dir1     = save_dir # = f"temp/" 
+# filename = "ERA5.csv"
+#####################################################################
+def main_save_csv( output_data , dir1 , filename ):
+    #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
+    if frame_save > 4: # save csv to desktop
+        output_csv = save_root + dir1 + filename
+        output_data.to_csv(output_csv, index=False, float_format="%.6f")
+    if frame_save > 14: # save csv to Dokumente python 
+        output_csv =  dir1 + filename
+        output_data.to_csv(output_csv, index=False, float_format="%.6f")
+    if print_debug > 9:
+       print(f"main_351: save csv  {save_root} to {dir1}  {filename}   main_save_csv "  )
+
+
+
+####################################################################
+# main_save_file( fig , dir1 , filename ): line 356
 ####################################################################
 # frame_save =  0=no save 4=save png desktop   5=save csv  20 save all
 #                          14=save png in temp  15=save csv  20 save all
@@ -189,7 +361,7 @@ def load_plot_data():
 # save_dir  = f"temp/"    dir1 = "temp/"
 # filename  = "figure4_era5_temp_last_365_days.png"
 #####################################################################
-def save_file( fig , dir1 , filename ):
+def main_save_file( fig , dir1 , filename ):
     #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
     if frame_save > 3:
         output_path = save_root + dir1 + filename
@@ -200,29 +372,9 @@ def save_file( fig , dir1 , filename ):
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"main_203: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+        print(f"main_375: {frame_save}save  {save_root} to {dir1}  {filename}   main_save_file "  )
 
 
-####################################################################
-# save_csv( output_data , dir1 , filename ):
-####################################################################
-# frame_save =  0=no save 4=save png desktop   5=save csv  20 save all
-#                          14=save png in temp  15=save csv  20 save all
-# save_root = f"/Users/thomasboettcher/Desktop/save"  
-# filename = "ERA5.csv"
-# dir1     = save_dir # = f"temp/" 
-# filename = "ERA5.csv"
-#####################################################################
-def save_csv( output_data , dir1 , filename ):
-    #                               save_root = f"/Users/thomasboettcher/Desktop/save" 
-    if frame_save > 4: # save csv to desktop
-        output_csv = save_root + dir1 + filename
-        output_data.to_csv(output_csv, index=False, float_format="%.6f")
-    if frame_save > 14: # save csv to Dokumente python 
-        output_csv =  dir1 + filename
-        output_data.to_csv(output_csv, index=False, float_format="%.6f")
-    if print_debug > 9:
-       print(f"main_225: save csv  {save_root} to {dir1}  {filename}   save_csv "  )
 
 
 ####################################################################
@@ -249,99 +401,8 @@ def save_png5(fig):
           print(f"main_249: saved figure_5 to desktop {path2}")
 
 
-
 ####################################################################
-# main_frame1():  # make one figure only
-####################################################################
-def main_frame1():  # make one figure only
-    """Main execution function"""
-    global frame1
-    
-    # Create header parameter string
-    header_parameter = (f" "
-                       f"2({plot22_CO2_Mauna_Loa}{plot23_Glen_CO2}{plot25_long_CO2}" 
-                       f" 3({plot31_CO2_emission}{plot34_CO2_emission} 4({plot42_EEI_48month}"
-                       f"{plot43_eei_12month}{plot45_OLR}{plot46_ASR}{plot47_albedo48}_{plank48}{plot49} 5({plot52_delta_CO2_red_bars}"
-                       f"{plot53_CO2_orange2025}{plot54_Glen_delta_on}{plot55_population_on}"
-                       f" 6({play_61_EEI}{play_62_EEA}{play_63_CB}_{play_64_ASR_anomaly}{play_65_ASR}{play_66_OLR}_{play_67_albedo}{play68_ERA}{play69_AA}"
-                       f" 7({plot71_temperature}{plot72_AESS_T}{plot73_ECS_T}{plot74_GIS_T}"
-                       f"{linear_41_75}{plot76_my_T}")
-    
-    if print_debug > 9:
-       print("main_199: start figure_1 =", frame1)
-
-    # Process CERES data
-    ceres_process_data()
-    
-    # Setup figure
-    fig, ax1 = setup_figure(scale_mode)
-    
-    # Load data
-    data = load_plot_data()
-    
-    # 8.3 print the left y axis  # Configure axes plotting.py 
-    ax1 = plot_1_axe(ax1)
-    
-    # call plotting.py line 200 to line 500
-    plot_9_create_all_plots(ax1, data)
-    
-    # Add grid lines
-    add_grid_lines(ax1)
-    
-    # Add vertical bands
-    add_vertical_bands(ax1, C280)
-    
-    # Add temperature band if temperature plots are active # 74.9
-    if plot71_temperature > 0 or plot72_AESS_T > 0 or plot73_ECS_T > 0 or plot74_GIS_T > 0:
-        if print_debug > 13:
-            print(f"main_372: bug6 temperature band on left y axis only plot74_GIS_T={plot74_GIS_T} {'='*5}")
-        add_temperature_band(ax1) # 1.5 to 2 on left y axis
-        # Find the active temperature axis
-        for ax in [ax1] + ax1.get_figure().get_axes():
-            if hasattr(ax, 'get_ylabel') and 'Temperature' in ax.get_ylabel():
-                add_temperature_band(ax)
-                print(f"main_378{'='*1} temperature_band")
-                break
-    
-    # Add text annotations
-    text_9_print_7_lines(fig, ax1, header_parameter)
-    
-    # Add x-axis label
-    ax1.set_xlabel("year", fontsize=20)
-    plt.xticks(fontsize=20)
-    ax1.tick_params(axis="x", labelcolor="black", labelsize=20)
-    
-    axes = plt.gcf().get_axes()
-    # Keep axes 0, 1, 2, hide all others
-    # print("main_468: call plot_6_remove_axe1.")
-    #plot_6_remove_axe1(axes,yr_delete)
-    plot_6_remove_axe1(axes,-1) # -1= no delete, print only
-    #plot_6_remove_axe1(axes,0) # delete axe 
-    # plot_6_remove_axe1(axes,1) # delete axe 
-    #plot_6_remove_axe1(axes,2) # delete axe 
-    #plot_6_remove_axe1(axes,3) # delete axe 
-    #plot_6_remove_axe1(axes,4) # delete axe 
-    #plot_6_remove_axe1(axes,5) # delete axe 5, not axe 0
-    #plot_6_remove_axe1(axes,6)  # delete axe 6
-    
-    # Adjust layout
-    fig.tight_layout()
-    plt.tight_layout()
-    
-    # Show plot
-    plt.show()
-    
-    # Save plot
-
-    save_png1(fig)
-
-    save_png5(fig)
-
-    # Close figure
-    plt.close(fig)
-    # end main_frame1() make one figure only
-
-
+# 
 def apply_frame1_settings(figure_id):
     """Apply one Figure 100 configuration to every module that consumes it."""
     settings = config_module.apply_frame1_settings(figure_id)
@@ -354,49 +415,6 @@ def apply_frame1_settings(figure_id):
         ceres_module,
     ):
         vars(module).update(settings)
-
-
-
-
-def main():
-    """Main execution function"""
-    global frame1
-
-    # process 5 figure ibn one run:  figure102....figure110 
-    if run_10_frames > 10:
-        for figure_id in (102, 103, 105, 106, 110):
-            apply_frame1_settings(figure_id)
-            main_frame1()
-    elif run_10_frames  == 3:
-        figure_id = 103
-        apply_frame1_settings(figure_id)
-        main_frame1()
-    elif run_10_frames  == 5:
-        figure_id = 105
-        apply_frame1_settings(figure_id)
-        main_frame1()
-    elif run_10_frames  == 6:
-        figure_id = 106
-        apply_frame1_settings(figure_id)
-        main_frame1()
-
-
-    if frame1 > 0:    # one figure 100
-        main_frame1()
-    if frame2  > 0:    # one figure 200
-        temp_era5_frame2()
-    if frame3 == 3:   # one figure 300
-        frame3_log()
-    elif frame3 == 4: # one figure 300
-        frame3_lin()
-    if frame4 > 1:    # one figure 400
-        ceres_eei_frame4()
-    if frame5 > 1:    # one figure 5 era5 temperature
-        temp_era5_frame5()
-    if frame6 > 0:   # one figure 504 ERA5 trailing 365-day temperature
-        temp_500_days_frame6()
-
-
 
 
     

@@ -95,7 +95,7 @@ play_64_ASR_anomaly = 0 #  12 , 24 , 48 # absorbed solar radiation ASR anomaly =
 play_65_ASR         = 0 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
 play_66_OLR         = 0 # 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
 play_67_albedo      = 0   # line2 1..12..48..99 create 1..12..48..99 CERES
-play68_ERA          = 720 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+play68_ERA          = 365 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 play69_AA           = 0 # 48 , 3,  7 , 11, 12, 13,48    albedo anomaly  # 69.12
 play69_AA_in = "work/69a_AA_Albedo_anomaly_2026_08.txt"  # 69.13  config.py   play69_AA_in = "69a_AA_Albedo_anomaly_2026_08.txt" input filename
 
@@ -284,7 +284,7 @@ y_67max = 0.2862  # 0.286 albedo in %
 y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 0.5  # for era5 Temperature
+y_68min = 0.6  # for era5 Temperature
 y_68max = 2 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
@@ -300,9 +300,9 @@ y_72min = 0
 y_72max = 6 # 
 y_73min = 0
 y_73max = 6 # 
-y_74min = 0.5  # for GIS Temperature 
+y_74min = 0.6  # for GIS Temperature 
 y_74max = 2  # 1.6 for GIS Temperature 
-y_75min = 0.5 #  Temperature  
+y_75min = 0.6 #  Temperature  
 y_75max = 2   #  Temperature 
 y_76min = 0 #  Temperature  
 y_76max = 4   #  Temperature 
@@ -330,7 +330,7 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 2005   # 2005   2000
+x_anf = 2000   # 2005   2000
 x_end = 2035   # 2028   2065
 
 # XLO, XHI = 125, 1500

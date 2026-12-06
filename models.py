@@ -1179,8 +1179,8 @@ def frame3_lin():
 # figure_number = 6 # write figure 6 
 # frame_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
 #
-# save_file( fig , dir1 , filename )      /Desktop/save
-#            no save_csv
+# main_save_file( fig , dir1 , filename )      /Desktop/save
+#            no main_save_csv
 # 
 
 
@@ -1194,8 +1194,8 @@ def frame3_lin():
 # frame_save = 5 # 0=no save 2=save png desktop    20 save all
 # figure_number = 6 # write figure 6 
 #
-# save_file( fig , dir1 , filename )      /Desktop/save
-# save_csv( output_data,dir1,filename):   /Desktop/save
+# main_save_file( fig , dir1 , filename )      /Desktop/save
+# main_save_csv( output_data,dir1,filename):   /Desktop/save
 #
 
 
@@ -1558,18 +1558,11 @@ write the text in pink with texsize 18
 
 
 
+main_save_file
 
-frame3
-frame3
-
-temp_era5_frame3
-
-temp_era5_frame2
+main_main_save_file
 
 
-frame3_log
-
-frame3_log
 
 
 """

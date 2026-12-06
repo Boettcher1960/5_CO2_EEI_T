@@ -10,7 +10,7 @@ import sys
 
 # Import modules
 from main import *
-#from main import save_file
+#from main import main_save_file
 #from main import save_png5
 from config import *
 from data_processing import *
@@ -813,7 +813,7 @@ def ceres_eei_frame4():
     # 404.70 Create the output folder 
     # os.makedirs(os.path.dirname(output_path), exist_ok=True)
     # fig.savefig(output_path, dpi=300, bbox_inches="tight")
-    # save_file( fig, dir1 , filename ) error main.py is not recognized
+    # main_save_file( fig, dir1 , filename ) error main.py is not recognized
     # dir1 = save_dir # = f"temp/" 
     dir1 =  f"ceres/" 
     filename = "frame4_eei_ceres.png"
@@ -830,7 +830,7 @@ def ceres_eei_frame4():
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
     if print_debug > 9:
-        print(f"ceres_1046: {frame_save}save  {save_root} to {dir1}  {filename}   save_file "  )
+        print(f"ceres_1046: {frame_save}save  {save_root} to {dir1}  {filename}   main_save_file "  )
 
 
     # 404.72 Print the quadratic fit equation and R-squared value.
