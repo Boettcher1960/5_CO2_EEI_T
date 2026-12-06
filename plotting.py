@@ -1474,8 +1474,8 @@ def plot_9_create_all_plots(ax1, data):
            # The left axis is already configured in plot_1_axe
         else:
            ax68 = ax1.twinx()
-           if play68_ERA < 15:  lw=0.1
-           elif play68_ERA < 50:  lw=0.2
+           if play68_ERA < 15:  lw=0.5
+           elif play68_ERA < 50:  lw=0.7
            else:  lw=2
            ax68.plot(data['era_68']["decimal_year"], data['era_68']["T_average"], '-', 
                   label="era5 temperature K68", color=c68, linewidth=lw)

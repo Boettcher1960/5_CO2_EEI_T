@@ -1110,12 +1110,12 @@ def temp_era5_frame5():
     
 
     if frame_save > 2:
-       dir1 = save_dir # = f"temp/" 
+       dir1 = f"temp/" # dir1 = save_dir # = f"temp/"  
        filename = "frame5_era5_temperature.png"
        main_save_file( fig, dir1 , filename )
 
     if frame_save > 4:
-       dir1 = save_dir # = f"temp/" 
+       dir1 = f"temp/" # dir1 = save_dir # = f"temp/"  
        filename = "ERA5.csv"
        main_save_csv( output_data , dir1 , filename )
 
@@ -1604,37 +1604,4 @@ def temp_500_days_frame6():
 
 
 
-
-###########################################################################
-#   not_used_convert_ceres_to_csv(input_file, output_file): line 1609
-###########################################################################
-# part 62.b convert download.txt to CERES.csv (no averaging) convert_ceres_to_csv(input_file, output_file)
-def not_used_convert_ceres_to_csv(input_file, output_file):
-    """Convert CERES TOA flux ASCII file to CSV format"""
-    data = []
-    with open(input_file, 'r') as f:
-        lines = f.readlines()
-        for line in lines:
-            line = line.strip()
-            if not line or line.startswith('#') or line.startswith('CERES'):
-                continue
-            parts = line.split()
-            if len(parts) >= 3:
-                try:
-                    year = int(parts[0])
-                    month = int(parts[1])
-                    flux = float(parts[2])
-                    data.append([year, month, flux])
-                except ValueError:
-                    continue
-    
-    df = pd.DataFrame(data, columns=['year', 'month', 'toa_net_flux_w_m2'])
-    df['date'] = pd.to_datetime(df['year'].astype(str) + '-' + df['month'].astype(str) + '-01')
-    df['decimal_year'] = df['year'] + (df['month'] - 0.5) / 12
-    df = df[['date', 'year', 'month', 'toa_net_flux_w_m2', 'decimal_year']]
-    df.to_csv(output_file, index=False, float_format='%.6f')
-    if print_debug_DP > 19:
-        print(f"DataP_40: Successfully converted {len(df)} records to {output_file}")
-    return df
-    # end part 62.b convert download.txt to CERES.csv (no averaging)
 

@@ -1,5 +1,5 @@
 # main.py
-v = "5P89" # play68_ERA          = 11 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv 
+v = "5P90" # play68_ERA     
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -174,6 +174,10 @@ def main_frame1():  # make one figure only
     plt.show()
     
     # Save plot
+    if frame_save > 2:
+       dir1 = f"temp/" # dir1 = save_dir # = f"temp/"  
+       filename = "frame1.png"
+       main_save_file( fig, dir1 , filename )
 
     save_png1(fig)
 
@@ -408,7 +412,7 @@ def save_png1(fig):
     if frame_save > 11: # 12 = figure{frame1}_EEI_T.png
        fig.savefig(path, dpi=300, bbox_inches="tight")
        if print_debug > 9:
-          print(f"main_391: saved figure {frame1} to {path}")
+          print(f"main_411: saved figure {frame1} to {path}")
 
 
 ####################################################################
