@@ -1,5 +1,5 @@
 # main.py
-v = "5P83" # line3_play = 68
+v = "5P84" # line3_play = 68
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -159,7 +159,7 @@ def load_plot_data():
     if play68_ERA > 0: # 68.39 main.py line 377 read  work/_68_out.csv into  'era_68'
         data['era_68'] = pd.read_csv("work/_68_out.csv")
         if print_debug > 9:
-           print(f"main_380: 68.41 read ={play68_ERA}")  
+           print(f"main_162: 68.41 read ={play68_ERA}")  
     if play69_AA > 0: # 69.55 read
         data['ceres_69'] = pd.read_csv("work/69c_AA.csv") # 69.56 read into data field
         if print_debug > 9:
