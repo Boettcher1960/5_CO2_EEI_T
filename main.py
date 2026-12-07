@@ -1,5 +1,5 @@
 # main.py
-v = "5P91" # play68_ERA     
+v = "5P92" # era365_79 = 365 # era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826  
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -297,7 +297,7 @@ def main_frame1_data():
     if play68_ERA > 0: # 68.39 main.py line 377 read  work/_68_out.csv into  'era_68'
         # 68.12 the main.py part line 266     
         if print_debug > 9:
-           print(f"main_296:  68.13 play68_ERA={play68_ERA}")
+           print(f"main_300:  68.13 play68_ERA={play68_ERA}")
         # part 68.13 set some variables
         window_months=play68_ERA
         if play68_ERA > 11:
@@ -332,6 +332,35 @@ def main_frame1_data():
                                         na_values=["*", "-999", "999.9", ""])
     if linear_41_75 > 0: # 75.55 read df75 = pd.read_csv("read_csv/_75_hansen_41C.csv") # our world in data file
         data['Hansen_75'] = pd.read_csv("temp/75_Hansen_increase_41C.csv",  comment="#")
+    if era365_79 > 0: # 79.39 main.py line 377 read  work/_68_out.csv into  'era_68'
+        # 68.12 the main.py part line 266     
+        if print_debug > 9:
+           print(f"main_338:  79.13 era365_79={era365_79}")
+        # part 79.13 set some variables
+        window_months=era365_79
+        if era365_79 > 11:
+           min1_periods=12
+        else:
+           min1_periods=era365_79
+        use_center=False
+        column_read    ='ano_91-20'
+        column_average ='T_average'
+        # part 79.15  call data_processing_create68_running_average for global era5 temperatue)
+        # df68c = data_processing_create68_running_average( 'temp/era5.csv', 
+        df68c = data_processing_create68_running_average( 'temp/era5.csv', 
+                                         'work/_79_out.csv',
+                                          column_read,             #  column_name='ano_91-20')
+                                          column_average,          #  column_name='T_average')
+                                            window_months=era365_79,
+                                            min_periods=min1_periods,
+                                            center=use_center)
+
+        data['era_79'] = pd.read_csv("work/_79_out.csv")
+        if print_debug > 19:
+           print(f"main_360: 79.41 read ={era365_79}")  
+
+
+
 
     return data
     # end main_frame1_data():

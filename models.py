@@ -854,7 +854,7 @@ def T_71_rees(t):
     return 0.000617965091650558 * t**2 - 2.45858656778789 * t + 2446.05792853123
 # 2026.10.22 plots plot71_temperature = 2
 # 2026.10.22 plots plot71_temperature = 3
-#
+# 2026.12.07 plots plot71_temperature = 5
 
 
 #########################################################
@@ -889,7 +889,7 @@ def T_72(t):
           return temp72
 # 2026.10.22 plots plot72_AESS_T = 2
 # 2026.10.22 plots plot72_AESS_T = 3
-
+# 2026.12.07 plots plot72_AESS_T = 5
 
 #########################################################
 # 73     plot73_ECS_T     ##############################
@@ -912,7 +912,7 @@ def T_73(t):
            ECS = 4.5
            temp73 = ECS * log2_value
            return temp73
-# 2026.10.22 plots plot73_ECS_T = 3
+# 2026.12.07 plots plot73_ECS_T = 5
 
 
 
@@ -1006,7 +1006,7 @@ def T_76(t): # my best try
 #
 #
 # 2026.10.22 plots plot76_my_T = 3
-
+# 2026.12.07 plots plot76_my_T = 5
 
 
 #########################################################
@@ -1050,6 +1050,8 @@ def T_77(t):
         return term1 + term2 + term3
 #
 # 2026.10.22 plots   plot_T_77  = 3
+# 2026.12.07 plots   plot_T_77 = 5
+
 
 
 #########################################################
@@ -1090,6 +1092,44 @@ def T_78(t):
 # github recovery codes e2d71-a6654
 # plot_T_78 = 4 # 3 , 4 , 5 Tom Harris
 # 2026.12.04  works    plot_T_78 = 4
+
+
+
+
+#########################################################
+# 79   era365_79          ##############################
+#########################################################
+# 79.0 note https://bsky.app/profile/climatecasino.net/post/3mxoo2l7acs26 made a 4 years 
+#  running average plot with this path 
+# 79.1 browse https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+# 79.2 make empty csv file work/empty.csv
+# 79.3 open https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+# 79.4 select all and copy
+# 79.5 in csv file work/_era5_empty.csv paste all
+# 79.6a save as work/_79_era5_daily_series_2026_10_13.csv and delete the first lines with #
+# 79.6b save as work/79_era5_daily_series_2026_10_30.csv and delete the first lines with #
+#       the columns are date,2t,clim_91-20,ano_91-20,status
+# 79.7 the column ano_91-20 are the temperature data 
+# 79.8 in config.py declare   era365_79 = 48
+# 79.10 the main.py part lin2 266
+# 79.15  call data_processing_create68_running_average for global era5 temperature from main
+# 79.17 DP read work/_79_era5_daily_series_2026_10_13.csv data-frame
+# 79.33 data_processing.py end line 507 (end perform averaging for era365_79 )
+# 79.39 main.py line 377 read  work/_79_out.csv into  'era_79'
+# 79.44 plotting.py line 1044 plot era_79 data
+#
+#  https://pulse.climate.copernicus.eu/
+#  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
+#  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
+#  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+#        https://earthkit.ecmwf.int/
+#
+# 2026.10.20 works with era365_79 = 1095 # 1461, 1095, 720, 365, 24  
+# 2026.10.31 works with era365_79 = 1461 and line5_era365 = 79
+# 2026.11.01 works with era365_79 = 1461 and line5_era365 = 79
+
+
+
 
 
 ###############################################################

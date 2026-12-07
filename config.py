@@ -20,16 +20,16 @@ frame3 = 0 # 3 , 4
               # for frame3 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
-frame5 = 365  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 
-frame6 = 1 #   5  1=create ERA5 trailing 365-day temperature figure
+frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 77  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
 frame_headline = "0"
@@ -103,17 +103,18 @@ plot71_temperature = 0 # 2 3 5
 plot72_AESS_T = 0 # 2 , 3 
 plot73_ECS_T = 0 # 3
 global plot74_GIS_T 
-plot74_GIS_T = 2 # 2, 3,4,5,6,7 =right y axis
+plot74_GIS_T = 0 # 2, 3,4,5,6,7 =right y axis
 linear_41_75 = 4 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
+era365_79 = 365 # era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
-line2_play = 0  # 60 61  62
+line2_play = 79  # 60 61  62
 line3_play = 68  # 60 play_62_EEA #   68 play68_ERA = 720
 line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
-line5_play = 0  # 62 61 68
+line5_play = 0  # 62 61 68 79
 line6_play = 0
 line7_play = 99 # 99 no line 7 
 
@@ -167,6 +168,7 @@ c75 = "#6EC91FB3"
 c76 = "#13DF2F84"
 c77 = "#34753D84"
 c78 = "#9D2A9984"
+c79 = "#BF2F2F84"
 
 # Text definitions (added missing print texts)
 blue22_text      = "blue dots: CO$_2$ measured at Mauna Loa (2025 = 427.35 ppm)                            22"
@@ -207,7 +209,7 @@ text75 = "Hansen          linear  temperature  increase  +0.41°C  every  decade
 text76 = "Temperature in °C   my guess quadratic increase                                                      76" 
 text77 = "Temperature in °C   quadratic           1950=0.2°C     2013=1°C     2022=1.5°C       77" 
 text78 = "Temperature in °C   quadratic       Tom Harris   T = 0.0004x²  + 0.0019x + 0.5079      78" 
-
+text79 = "Temperature in °C  from ERA5  with   365 days running average                             79" 
 
 # Axis ranges
 y_min = 310 # 250 ppm CO2 
@@ -308,8 +310,10 @@ y_76min = 0 #  Temperature
 y_76max = 4   #  Temperature 
 y_77min = 0 #  Temperature  
 y_77max = 2.5 #  Temperature 
-y_78min = 0 #  for Tom Harris Temperature 
-y_78max = 3 #  for Tom Harris Temperature
+y_78min = 0.6 #  for Tom Harris Temperature 
+y_78max = 2.4 #  for Tom Harris Temperature
+y_79min = 0.6 #  for era5 365 days Temperature
+y_79max = 2.4 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
 x_303min = 200   # 125  frame3 CO2 x axis 

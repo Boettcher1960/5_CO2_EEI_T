@@ -245,8 +245,6 @@ def plot_1_axe(ax1):
          y_minor_ticks = 0.10 # 0.050
          ax1.yaxis.set_major_locator(MultipleLocator(y_mayor_ticks))
          ax1.yaxis.set_minor_locator(MultipleLocator(y_minor_ticks))
-
-
     elif plot71_temperature == 2:  # 71.5 y axe left  red quadratic Temperature = 0.000618t² - 2.459 t + 2446.0579 in °C 71
         # ax42.spines.right.set_position(("outward", outward_right))
         ax1.spines.left.set_position(("outward", 0))
@@ -300,6 +298,15 @@ def plot_1_axe(ax1):
         ax1.tick_params(axis="y", labelcolor=c76, labelsize=20)
         y_mayor_ticks = 0.5 
         y_minor_ticks = 0.1
+        ax1.yaxis.set_major_locator(MultipleLocator(y_mayor_ticks))
+        ax1.yaxis.set_minor_locator(MultipleLocator(y_minor_ticks))
+    elif line2_play == 79:
+        ax1.spines.left.set_position(("outward", 0))
+        ax1.set_ylim(y_79min, y_79max)
+        ax1.set_ylabel("Temperature from ERA5    [°C] ", color=c79, fontsize=20)
+        ax1.tick_params(axis="y", labelcolor=c79, labelsize=20)
+        y_mayor_ticks = 0.500 # 0.200 
+        y_minor_ticks = 0.10 # 0.050
         ax1.yaxis.set_major_locator(MultipleLocator(y_mayor_ticks))
         ax1.yaxis.set_minor_locator(MultipleLocator(y_minor_ticks))
     else:    
@@ -730,7 +737,7 @@ def plot8_right_y_axe_for_T_72(ax72,right52): # 72.6 plot71_temperature
     elif plot72_AESS_T == 4: # 71.62 scale for line 4 the second y axis on the left
             outward_right =  ( 4.5 * yr_60 ) - yr_150    
     else: # 71.62 scale for 
-        outward_right =  ( plot71_temperature * yr_60 ) - yr_150
+        outward_right =  ( plot72_AESS_T * yr_60 ) - yr_150
     # 71.67    
     ax72.spines.right.set_position(("outward", outward_right))    # 71.67 
     ax72.set_ylabel("Temperature in °C    72", color=c72, fontname="Arial",fontsize=18)  # 71.68
@@ -839,6 +846,23 @@ def plot8_right_y_axe_for_T_78(ax78,right52): # 78.6
     else:    
        ax78.set_ylabel("Temperature in °C  Tom Harris     78", color=c78, fontname="Arial",fontsize=18)
        ax78.tick_params(axis="y", labelcolor=c78)
+
+
+#  moving average 48 month 
+def plot8_right_y_axe_for_C_79(ax79,right79): # 79.50
+    if era365_79 > 0 and line3_play == 79:
+        outward_right =  ( 2.5 *  60 ) - yr_150
+    elif era365_79 > 0 and line4_play == 79:
+        outward_right =  ( 3.5 *  60 ) - yr_150
+    elif era365_79 > 0 and line5_play == 79:
+        outward_right =  ( 4.5 *  60 ) - yr_150
+    else:
+       outward_right =  ( 3 *  yr_60 ) - yr_150
+    ax79.spines.right.set_position(("outward", outward_right))
+    ax79.set_ylabel("ERA5 Temperature in °C     79", color=c79, fontname="Arial",fontsize=18)
+    ax79.tick_params(axis="y", labelcolor=c79)
+    ax79.set_ylim(y_79min, y_79max) #
+
 
       
 # plot_9_create_all_plots(ax1, data): line 436 600
@@ -1657,6 +1681,28 @@ def plot_9_create_all_plots(ax1, data):
        if plot_T_78 > 2 and frame1 < 99:
             plot8_right_y_axe_for_T_78(ax78,0) # 78.5 line 540
        # end 78.66 plot_T_78
+
+    if era365_79 > 0: # 79.44 plotting.py line 1044 plot era_79 data
+        if line2_play == 79:
+           # Plot on the left axis (ax1) instead of creating a right axis
+           ax1.plot(data['era_79']["decimal_year"], data['era_79']["T_average"], '-', 
+                             label="era5 temperature K79", color=c79, linewidth=2)
+           # The left axis is already configured in plot_1_axe
+        else:
+           ax79 = ax1.twinx()
+           if era365_79 < 15:  lw=0.1
+           elif era365_79 < 50:  lw=0.4
+           else:  lw=2
+           ax79.plot(data['era_79']["decimal_year"], data['era_79']["T_average"], '-', 
+                  label="era5 temperature K79", color=c79, linewidth=lw)
+           ax79.tick_params(axis="y", labelcolor=c79)
+           ax79.set_ylim(y_79min, y_79max)
+           if print_debug > 19:
+              print(f"plot_1482: ax79 79.48 ={era365_79}")
+           if era365_79 > 2:
+              plot8_right_y_axe_for_C_79( ax79 , 0 ) # part
+
+
 
 
     # end plot_9_create_all_plots(ax1, data):

@@ -145,6 +145,9 @@ def text_2_print_head_line(ax1, x_anf, x_end, yl_mode):
         # header = f"Global Surface Temperature GISS (74 Hansen +0.3°C ) years {x_anf} to {x_end}."   
         header = f"Frame1  Global Surface Temperature in °C       year {x_anf} to {x_end}."       
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
+    elif line2_play == 79:
+        header = f"Frame1  era5 {era365_79}days  Global Surface Temperature in °C       year {x_anf} to {x_end}."       
+        ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
     elif yl_mode == 4:
         header = f"Earth Energy Imbalance CERES_EBAF-TOA_Ed4.2.1 Aug. 2026 data. Plot {x_anf} to {x_end}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
@@ -305,7 +308,9 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c76)
         text_4_add_text(ax1, tr2x, tr2y, 
                     "Temperature in °C   my guess                                                                      76", c76, trs)
-   
+    elif era365_79 > 0 and line2_play == 79:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c79)
+        text_4_add_text(ax1, tr2x, tr2y, text79, c79, trs)
 
     ########################## row 3 ################################
     # print line 3 below the plot
@@ -613,6 +618,15 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c68)
         p68_text = f"Temperature in °C climate.copernicus.eu/datasets/-era5-single-levels {play68_ERA} days    68"
         text_4_add_text(ax1, tr2x, tr5y, p68_text, c68, trs)
+    elif plot71_temperature == 5:  
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c71)
+        text_4_add_text(ax1, tr2x, tr5y, text71, c71, trs)
+    elif plot72_AESS_T == 5: # 72.5 legend
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c72)
+        text_4_add_text(ax1, tr2x, tr5y, text72, c72, trs)
+    elif plot73_ECS_T == 5: # 73.5 legend
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c73)
+        text_4_add_text(ax1, tr2x, tr5y, text73, c73, trs)
     elif plot74_GIS_T == 5: # 74.6
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c74)
         text_4_add_text(ax1, tr2x, tr5y, 
@@ -620,9 +634,17 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     elif plot76_my_T == 5: # 76.5.3 legend
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c76)
         text_4_add_text(ax1, tr2x, tr5y, text76, c76, trs)
+    elif plot_T_77 == 5: # 77.5.3 legend
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c77)
+        text_4_add_text(ax1, tr2x, tr5y, 
+                            "Temperature in °C   quadratic           1950=0.2°C     2013=1°C     2023=1.5°C         77", c77, trs)
     elif plot_T_78 == 5: # 78.5.3 legend
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c78)
         text_4_add_text(ax1, tr2x, tr5y, text78, c78, trs)
+    elif era365_79 > 0 and line5_play == 79:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c79)
+        text_4_add_text(ax1, tr2x, tr5y, text79, c79, trs)
+
     # end row 5 display 
 
     # row 6,      print line 6 below the plot ,     text_9_print_7_lines() ,           line 308
