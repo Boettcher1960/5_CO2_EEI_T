@@ -29,7 +29,7 @@ frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 77  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
 frame_headline = "0"
@@ -330,8 +330,8 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 2026   # 2005   2000
-x_end = 2027   # 2028   2065
+x_anf = 2000   # 2005   2000
+x_end = 2035   # 2028   2065
 
 # XLO, XHI = 125, 1500
 

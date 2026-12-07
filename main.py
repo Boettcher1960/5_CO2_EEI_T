@@ -1,5 +1,5 @@
 # main.py
-v = "5P90" # play68_ERA     
+v = "5P91" # play68_ERA     
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

@@ -897,10 +897,10 @@ def temp_era5_frame5():
     ##########################################
     # frame5.186 texbox pointing to 2026-11-27: 2.286 °C
     ax.annotate(
-        "November 2026 is first month above 2.06°C",
+        "November 2026 is first month above 2.05°C",
         xy=(
             pd.Timestamp("2026-11-27"),   # x   0....1 right
-            2.07,  # (y_504min + y_504max)
+            2.05,  # (y_504min + y_504max)
         ),
         xycoords="data",
         xytext=(
