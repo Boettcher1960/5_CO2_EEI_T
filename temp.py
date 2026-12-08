@@ -1646,19 +1646,11 @@ def temp_500_days_frame6():
                   f" {row2['date']:%Y-%m-%d}: "
                   f"{row2['temperature']:.3f} °C"     
                   f"  Difference: {diff:.3f} °C")
-
-
-
-    if print_debug > 8:
-        
-        row = last_400_days.iloc[35]
-        print(
-               f"last year({row['date']:%Y-%m-%d}): "
-               f"{row['temperature']:.3f} °C  "  )
-        row = last_400_days.iloc[36]
-        print(
-               f"last year({row['date']:%Y-%m-%d}): "
-               f"{row['temperature']:.3f} °C  "  )
+       for i in range(35, 55):
+           row = last_400_days.iloc[i]
+           print(
+               f"{i}: {row['date']:%Y-%m-%d}: "
+               f"{row['temperature']:.3f} °C           {i}:  last year"  )
 
 
     plt.show()
