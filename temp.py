@@ -1220,7 +1220,7 @@ def temp_500_days_frame6():
     # frame6.29 plot_start_date
     plot_start_date = latest_era5_date - pd.DateOffset(years=1) 
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
-    plot_start_date =plot_start_date - pd.Timedelta(days=30)  # subtract one day to include the last year
+    plot_start_date =plot_start_date - pd.Timedelta(days=90)  # subtract one day to include the last year
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
     # frame6.30 plot_end_date
     plot_end_date = latest_era5_date + pd.Timedelta(days=90)  # add 90 days to include the last year
@@ -1573,7 +1573,7 @@ def temp_500_days_frame6():
     # frame6.180
     ax.set_xlabel("Date")
     ax.set_ylabel("Temperature Anomaly (°C)")
-
+     # frame6.188   scale the x axis
     ax.set_xlim(plot_start_date, plot_end_date)
     # frame6.190   scale the y axis
     ax.set_ylim(y_504min, y_504max)
@@ -1594,6 +1594,9 @@ def temp_500_days_frame6():
     ##########################################
     # frame6.220 grey line for the latest era5 date
     ax.axvline(latest_era5_date, color="0.4", linestyle="--", linewidth=1)
+
+    # frame6.222 grey line for the latest era5 date - 365
+    ax.axvline(latest_era5_date - pd.Timedelta(days=365), color="0.4", linestyle="--", linewidth=1)
 
     ##########################################
     # frame6.230 the smal legend inside the plot
@@ -1641,7 +1644,7 @@ def temp_500_days_frame6():
            print(
                f"Temperature 365 days ago ({row['date']:%Y-%m-%d}): "
                f"{row['temperature']:.3f} °C"    )
-     # frame6.280 print year 2025 to 2026 difference
+    # frame6.280 print year 2025 to 2026 difference
     if print_debug > 8:
        for i in range(19, 35):
            row = last_400_days.iloc[i]
@@ -1652,6 +1655,7 @@ def temp_500_days_frame6():
                   f" {row2['date']:%Y-%m-%d}: "
                   f"{row2['temperature']:.3f} °C"     
                   f"  Difference: {diff:.3f} °C")
+       # frame6.290 print year 2025
        for i in range(35, 38):
            row = last_400_days.iloc[i]
            print(
@@ -1660,7 +1664,7 @@ def temp_500_days_frame6():
 
 
 
-    # frame6.320 
+    # frame6.300 
     plt.show()
     # frame6.323 save on desktop
     save_png5(fig)
