@@ -1,5 +1,5 @@
 # main.py
-v = "5P93" # era365_79 = 365 # era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826  
+v = "5P94" # 
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

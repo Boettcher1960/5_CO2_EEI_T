@@ -1624,6 +1624,7 @@ def temp_500_days_frame6():
        print("Temperatures for the last 30 days:")
     if print_debug > 8:
        for row in last_30_days.itertuples(index=False):
+           # print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C row = {row}")
            print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
        if temperature_365_days_ago.empty:
            print(
@@ -1636,8 +1637,82 @@ def temp_500_days_frame6():
                f"Temperature 365 days ago ({row['date']:%Y-%m-%d}): "
                f"{row['temperature']:.3f} °C"
            )
-
-
+    if print_debug > 28:
+        row = last_400_days.iloc[35]
+        print(
+               f"Temperature iloc[35] ({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C")
+        row = last_400_days.iloc[36]
+        print(
+               f"Temperature iloc[36] ({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C")
+        row = last_400_days.iloc[37]
+        print(
+               f"Temperature iloc[37] ({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C")
+    if print_debug > 8:
+        row = last_400_days.iloc[29]
+        row2 = last_400_days.iloc[394]
+        diff = row2['temperature'] - row['temperature']
+        print(
+                       f"last year({row['date']:%Y-%m-%d}): "
+                       f"{row['temperature']:.3f} °C  "
+                       f"2026 ({row2['date']:%Y-%m-%d}): "
+                       f"{row2['temperature']:.3f} °C"     
+                       f"  Difference: {diff:.3f} °C")
+        row = last_400_days.iloc[30]
+        row2 = last_400_days.iloc[395]
+        diff = row2['temperature'] - row['temperature']
+        print(
+               f"last year({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C  "
+               f"2026 ({row2['date']:%Y-%m-%d}): "
+               f"{row2['temperature']:.3f} °C"     
+               f"  Difference: {diff:.3f} °C")
+        row = last_400_days.iloc[31]
+        row2 = last_400_days.iloc[396]
+        diff = row2['temperature'] - row['temperature']
+        print(
+                f"last year({row['date']:%Y-%m-%d}): "
+                f"{row['temperature']:.3f} °C  "
+                f"2026 ({row2['date']:%Y-%m-%d}): "
+                f"{row2['temperature']:.3f} °C"     
+                f"  Difference: {diff:.3f} °C")
+        row = last_400_days.iloc[32]
+        row2 = last_400_days.iloc[397]
+        diff = row2['temperature'] - row['temperature']
+        print(
+                        f"last year({row['date']:%Y-%m-%d}): "
+                        f"{row['temperature']:.3f} °C  "
+                        f"2026 ({row2['date']:%Y-%m-%d}): "
+                        f"{row2['temperature']:.3f} °C"     
+                        f"  Difference: {diff:.3f} °C")
+        row = last_400_days.iloc[33]
+        row2 = last_400_days.iloc[398]
+        diff = row2['temperature'] - row['temperature']
+        print(
+                        f"last year({row['date']:%Y-%m-%d}): "
+                        f"{row['temperature']:.3f} °C  "
+                        f"2026 ({row2['date']:%Y-%m-%d}): "
+                        f"{row2['temperature']:.3f} °C"     
+                        f"  Difference: {diff:.3f} °C")
+        row = last_400_days.iloc[34]
+        row2 = last_400_days.iloc[399]
+        diff = row2['temperature'] - row['temperature']
+        print(
+                        f"last year({row['date']:%Y-%m-%d}): "
+                        f"{row['temperature']:.3f} °C  "
+                        f"2026 ({row2['date']:%Y-%m-%d}): "
+                        f"{row2['temperature']:.3f} °C"     
+                        f"  Difference: {diff:.3f} °C")
+        row = last_400_days.iloc[35]
+        print(
+               f"last year({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C  "  )
+        row = last_400_days.iloc[36]
+        print(
+               f"last year({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C  "  )
 
 
     plt.show()
