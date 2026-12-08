@@ -1,5 +1,5 @@
 # main.py
-v = "5P96" # 
+v = "5P97" # 
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -425,8 +425,8 @@ def main_save_file( fig , dir1 , filename ):
        output_path = dir1 + filename
        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     # 
-    if print_debug > 9:
-        print(f"main_375: {frame_save}save  {save_root} to {dir1}  {filename}   main_save_file "  )
+    if print_debug > 19:
+        print(f"main_429: {frame_save}save  {save_root} to {dir1}  {filename}   main_save_file "  )
 
 
 

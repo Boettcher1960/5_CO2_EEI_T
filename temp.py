@@ -1154,7 +1154,7 @@ def temp_500_days_frame6():
         data = pd.read_csv(response, comment="#")
     # frame6.11 read ERA5 raw data
     required_columns = {"date", "ano_91-20"}
-    print("temp__80: ", required_columns)
+    # print("temp__80: ", required_columns)
     # frame6.13 Error_510 
     missing_columns = required_columns.difference(data.columns)
     if missing_columns:
@@ -1217,14 +1217,19 @@ def temp_500_days_frame6():
     temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
 
 
-
-    plot_start_date = latest_era5_date - pd.DateOffset(years=1)
-    plot_end_date = latest_era5_date + pd.Timedelta(days=135)
+    # frame6.29 plot_start_date
+    plot_start_date = latest_era5_date - pd.DateOffset(years=1) 
+    print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
+    plot_start_date =plot_start_date - pd.Timedelta(days=30)  # subtract one day to include the last year
+    print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
+    # frame6.30 plot_end_date
+    plot_end_date = latest_era5_date + pd.Timedelta(days=90)  # add 90 days to include the last year
+    print(f"temp_era5_frame6: plot_end_date = {plot_end_date:%Y-%m-%d}")
     plot_data = data.loc[
         data["date"].between(plot_start_date, latest_era5_date)
         & data["temperature_average_365_days"].notna()
     ]
-    # frame6.29 Error_512
+    # frame6.32 Error_512
     if plot_data.empty:
         raise ValueError(
             "Error_512 ERA5 source has no valid 365-day averages in the requested "
@@ -1613,7 +1618,7 @@ def temp_500_days_frame6():
         f"Average temperature of the last 365 days: "
         f"{latest_365_day_average:.3f} °C"
     )
-    # frame6.260 
+    # frame6.260 print the averages
 
     if print_debug > 8:
        print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
@@ -1621,8 +1626,9 @@ def temp_500_days_frame6():
        print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
        print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
        print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
+    # frame6.270 print some dates
+    if print_debug > 18:
        print("Temperatures for the last 30 days:")
-    if print_debug > 8:
        for i in range(27, 30):
            row = last_30_days.iloc[i]
            print(f"{row['date']:%Y-%m-%d}: {row['temperature']:.3f} °C")
@@ -1635,9 +1641,9 @@ def temp_500_days_frame6():
            print(
                f"Temperature 365 days ago ({row['date']:%Y-%m-%d}): "
                f"{row['temperature']:.3f} °C"    )
-
+     # frame6.280 print year 2025 to 2026 difference
     if print_debug > 8:
-       for i in range(15, 35):
+       for i in range(19, 35):
            row = last_400_days.iloc[i]
            row2 = last_400_days.iloc[i+365]
            diff = row2['temperature'] - row['temperature']
@@ -1646,16 +1652,21 @@ def temp_500_days_frame6():
                   f" {row2['date']:%Y-%m-%d}: "
                   f"{row2['temperature']:.3f} °C"     
                   f"  Difference: {diff:.3f} °C")
-       for i in range(35, 55):
+       for i in range(35, 38):
            row = last_400_days.iloc[i]
            print(
                f"{i}: {row['date']:%Y-%m-%d}: "
                f"{row['temperature']:.3f} °C           {i}:  last year"  )
 
 
+
+    # frame6.320 
     plt.show()
-    # frame6.270
+    # frame6.323 save on desktop
+    save_png5(fig)
+
+    # frame6.327
     plt.close(fig)
-    # frame6.280.end
+    # frame6.333.end
 
 
