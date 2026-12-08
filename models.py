@@ -1609,5 +1609,10 @@ for row in last_40_days.itertuples(index=False):
 
 to print the last 30 days and add print the temperature 365 days ago using  last_400_days
 
+temp_500_days_frame6():
+make a for i=10 to i=20 loop out of this:
+for row in last_30_days.itertuples(index=False):
+           print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
+
 
 """
