@@ -1602,7 +1602,12 @@ main_save_file
 
 main_main_save_file
 
+modify 
+temp_500_days_frame6():
+for row in last_40_days.itertuples(index=False):
+           print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
 
+to print the last 30 days and add print the temperature 365 days ago using  last_400_days
 
 
 """

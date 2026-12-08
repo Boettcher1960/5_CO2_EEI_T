@@ -1189,8 +1189,27 @@ def temp_500_days_frame6():
         + frame5_offset
     )
 
+    ######################################
+    # frame6.21 copy last 30 days for statistic
+    last_30_days = data.tail(30).copy()
+    last_30_days["temperature"] = (
+        last_30_days["ano_91-20"] + frame5_offset
+    )
+
+    ######################################
+    # frame6.22 copy last 400 days for statistic
+    last_400_days = data.tail(400).copy()
+    last_400_days["temperature"] = (
+        last_400_days["ano_91-20"] + frame5_offset
+    )
+
+
     # frame6.24 last date
     latest_era5_date = data["date"].max()
+    date_365_days_ago = latest_era5_date - pd.Timedelta(days=365)
+    temperature_365_days_ago = last_400_days.loc[
+        last_400_days["date"] == date_365_days_ago
+    ]
     temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
     temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
     temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
@@ -1595,12 +1614,36 @@ def temp_500_days_frame6():
         f"{latest_365_day_average:.3f} °C"
     )
     # frame6.260 
+
+    if print_debug > 8:
+       print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
+       print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
+       print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
+       print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
+       print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
+       print("Temperatures for the last 30 days:")
+    if print_debug > 8:
+       for row in last_30_days.itertuples(index=False):
+           print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
+       if temperature_365_days_ago.empty:
+           print(
+               f"Temperature 365 days ago ({date_365_days_ago:%Y-%m-%d}) "
+               "is unavailable."
+           )
+       else:
+           row = temperature_365_days_ago.iloc[0]
+           print(
+               f"Temperature 365 days ago ({row['date']:%Y-%m-%d}): "
+               f"{row['temperature']:.3f} °C"
+           )
+
+
+
+
     plt.show()
     # frame6.270
     plt.close(fig)
     # frame6.280.end
-
-
 
 
 
