@@ -1526,7 +1526,7 @@ def temp_500_days_frame6():
             1.6 ,  # (y_601min + y_601max) / 2,
         ),
         xycoords="data",
-        xytext=(0.88, 0.70),
+        xytext=(0.92, 0.70),
         textcoords="axes fraction",
         ha="left", #  ha="center"
         va="center",
@@ -1549,10 +1549,39 @@ def temp_500_days_frame6():
           text142,   # "latest date\n2026-11-28",
           xy=(
               pd.Timestamp(date141),  # pd.Timestamp("2026-11-28"),
-              1.55 ,  # (y_601min + y_601max) / 2,
+              y_601min ,  # (y_601min + y_601max) / 2,
           ),
           xycoords="data",
-          xytext=(0.88, 0.50),
+          xytext=(0.92, 0.20),
+          textcoords="axes fraction",
+          ha="left", #  ha="center"
+          va="center",
+          bbox={
+              "boxstyle": "round,pad=0.4",
+              "facecolor": "white",
+              "edgecolor": "black",
+              "alpha": 0.95,
+          },
+          arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+          zorder=15,
+      )
+
+##########################################
+    # frame6.142 texbox pointing to last year 2025-12-07
+    row = last_400_days.iloc[34]
+    #         f"{row['date']:%Y-%m-%d}: "
+    #         f"{row['temperature']:.3f} °C           {i}:  last year"  )
+    date143 = f"{row['date']:%Y-%m-%d}"
+
+    text144 = f"last year\n{row['date']:%Y-%m-%d}:\n{row['temperature']:.3f}°C"
+    ax.annotate(
+          text144,   # "latest date\n2026-11-28",
+          xy=(
+              pd.Timestamp(date143),  # pd.Timestamp("2026-11-28"),
+              y_601min ,  # (y_601min + y_601max) / 2,
+          ),
+          xycoords="data",
+          xytext=(0.02, 0.20),
           textcoords="axes fraction",
           ha="left", #  ha="center"
           va="center",
