@@ -813,7 +813,7 @@ def temp_era5_frame5():
         "2.30°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
         xy=(
             pd.Timestamp("2026-11-28"),   # x   0....1 right
-            2.295,  # (y_504min + y_504max)
+            2.295,  # (y_601min + y_601max)
         ),
         xycoords="data",
         xytext=(
@@ -843,7 +843,7 @@ def temp_era5_frame5():
         "2.173°C     2026-11-25",
         xy=(
             pd.Timestamp("2026-11-25"),   # x   0....1 right
-            2.173,  # (y_504min + y_504max)
+            2.173,  # (y_601min + y_601max)
         ),
         xycoords="data",
         xytext=(
@@ -872,7 +872,7 @@ def temp_era5_frame5():
         "2026-12-01: 2.143 °C",
         xy=(
             pd.Timestamp("2026-12-01"),   # x   0....1 right
-            2.143,  # (y_504min + y_504max)
+            2.143,  # (y_601min + y_601max)
         ),
         xycoords="data",
         xytext=(
@@ -900,7 +900,7 @@ def temp_era5_frame5():
         "November 2026 is first month above 2.05°C",
         xy=(
             pd.Timestamp("2026-11-27"),   # x   0....1 right
-            2.05,  # (y_504min + y_504max)
+            2.05,  # (y_601min + y_601max)
         ),
         xycoords="data",
         xytext=(
@@ -1307,18 +1307,19 @@ def temp_500_days_frame6():
     ########
     # frame6.60 a pink band for first days in 2027
     ax.axvspan(
+        pd.Timestamp("2026-12-08"),
         pd.Timestamp("2027-01-01"),
-        pd.Timestamp("2027-01-10"),
         color="pink",
         alpha=0.25,
         zorder=0,
     )
 
     # frame6.65
+    #c601="#b22222" # color in frmame 6 for temperature_average_365_days
     ax.plot(
         plot_data["date"],
         plot_data["temperature_average_365_days"],
-        color="#b22222",
+        color=c601,
         linewidth=2,
         label="ERA5 trailing 365-day average",
     )
@@ -1371,24 +1372,59 @@ def temp_500_days_frame6():
            pad=20,   # gap between title baseline and top of axes (points)
           )
 
-    # frame6.90 latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
+    # frame6.87 latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
     latest_era5_temp = (
         data.loc[data["date"].eq(latest_era5_date), "ano_91-20"].iloc[-1]
         + frame5_offset
     )
-    # frame6.100
+    # frame6.88  365-day average temperature
     latest_365_day_average = plot_data.loc[
         plot_data["date"].eq(latest_era5_date),
         "temperature_average_365_days",
     ].iloc[-1]
 
     ##########################################
-    # frame6.110 red box for overview
+    # frame6.90  box1 for overview
+    c602="black"
     temp_diff = 1.6 - latest_365_day_average
-    red_box = (
-        f"{latest_era5_temp:.3f} °C     with    "
-        f"{latest_era5_date:%Y-%m-%d}        ERA5 data"
+    box1 = (
+        f"James Hansen forecast was correct:"
         f"\n"
+        f"“2026 will be the warmest year.” "
+        f"\n"     
+        f"\n"     
+        f"EEI and ocean heat are driving the temperature."
+        f"\n"
+        f"ECS is 4.8°C , the warming for doubling of CO2."
+        #f"\n"
+    )
+    # frame6.114 red box for overview
+    ax.text(
+        0.25,  # x   0....1 right
+        0.97,  # y   0....1 top
+        box1,
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=16,
+        color=c602,
+        bbox={
+            "facecolor": "white",
+            "alpha": 0.9,
+            "edgecolor": c602,
+            "boxstyle": "round,pad=0.4",
+        },
+    )
+
+
+
+    ##########################################
+    # frame6.110 red box for overview
+    # temp_diff = 1.6 - latest_365_day_average
+    red_box = (
+        #f"{latest_era5_temp:.3f} °C     with    "
+        #f"{latest_era5_date:%Y-%m-%d}        ERA5 data"
+        #f"\n"
         f"{latest_365_day_average:.3f} °C is the average temperature "
         f"over the last 365 days."
         f"\n"
@@ -1402,17 +1438,17 @@ def temp_500_days_frame6():
     )
     # frame6.114 red box for overview
     ax.text(
-        0.24,  # x   0....1 right
-        0.49, # y   0....1 top
+        0.25,  # x   0....1 right
+        0.45,  # y   0....1 top
         red_box,
         transform=ax.transAxes,
         ha="left",
         va="top",
-        color="red",
+        color=c601,
         bbox={
             "facecolor": "white",
             "alpha": 0.9,
-            "edgecolor": "red",
+            "edgecolor": c601,
             "boxstyle": "round,pad=0.4",
         },
     )
@@ -1487,7 +1523,7 @@ def temp_500_days_frame6():
         "will 1.6°C\nbe reached\nend of 2026\n         ?",
         xy=(
             pd.Timestamp("2027-01-01"),
-            1.6 ,  # (y_504min + y_504max) / 2,
+            1.6 ,  # (y_601min + y_601max) / 2,
         ),
         xycoords="data",
         xytext=(0.88, 0.70),
@@ -1513,7 +1549,7 @@ def temp_500_days_frame6():
           text142,   # "latest date\n2026-11-28",
           xy=(
               pd.Timestamp(date141),  # pd.Timestamp("2026-11-28"),
-              1.55 ,  # (y_504min + y_504max) / 2,
+              1.55 ,  # (y_601min + y_601max) / 2,
           ),
           xycoords="data",
           xytext=(0.88, 0.50),
@@ -1578,10 +1614,10 @@ def temp_500_days_frame6():
      # frame6.188   scale the x axis
     ax.set_xlim(plot_start_date, plot_end_date)
     # frame6.190   scale the y axis
-    ax.set_ylim(y_504min, y_504max)
+    ax.set_ylim(y_601min, y_601max)
 
     # frame6.195 temperature band 1.5 to 2.0 °C
-    ax.axhspan(1.5, 1.6, color="#2196D19A", alpha=0.06, zorder=0)
+    ax.axhspan(1.57, 1.6, color="#2196D19A", alpha=0.06, zorder=0)
 
     ##########################################
     # frame6.200 grid net

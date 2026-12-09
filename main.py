@@ -1,5 +1,5 @@
 # main.py
-v = "5P99" # frame 6
+v = "5R01" # frame 6
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
