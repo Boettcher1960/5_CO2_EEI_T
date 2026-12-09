@@ -1162,6 +1162,7 @@ def temp_500_days_frame6():
             "Error_510  ERA5 source is missing required columns: "
             f"{', '.join(sorted(missing_columns))}"
         )
+    plot_box= 10
     # frame6.15 copy into data field
     data = data.loc[:, ["date", "ano_91-20"]].copy()
     # frame6.16
@@ -1337,14 +1338,14 @@ def temp_500_days_frame6():
 
     ########
     # frame6.75 purple for quadratic_fit_curve
-    ax.plot(
+    if plot_box<3:
+       ax.plot(
         fit_curve_dates,
         quadratic_fit_curve,
         color="purple",
         linestyle="--",
         linewidth=2,
-        label=f"Quadratic fit (last {frame6_days_linear_fit} days)",
-    )
+        label=f"Quadratic fit (last {frame6_days_linear_fit} days)",     )
 
     ####################################################
     # frame6.80 headline   header = f"Figure {figure_number}: Global Surface Temperature, calculated as 365-day running average   {latest_era5_date:%Y-%m-%d}"
@@ -1430,20 +1431,19 @@ def temp_500_days_frame6():
         f"\n"
         f"1.600°C was the globaly hottest year 2024. "
         f"\n"
-        f"The red curve below is the 365-day moving average."
-        f"\n"
-        f"\n"
         f"{temp_diff:.3f} °C are needed to make 2026 warmer than 2024."
-        #f"\n"
+        f"\n"
+        f"The red curve below is the 365-day moving average."
     )
     # frame6.114 red box for overview
     ax.text(
-        0.25,  # x   0....1 right
-        0.45,  # y   0....1 top
+        0.14,  # x   0....1 right
+        0.67,  # y   0....1 top
         red_box,
         transform=ax.transAxes,
         ha="left",
         va="top",
+        fontsize=16,
         color=c601,
         bbox={
             "facecolor": "white",
