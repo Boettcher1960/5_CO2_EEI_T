@@ -1220,10 +1220,10 @@ def temp_500_days_frame6():
     # frame6.29 plot_start_date
     plot_start_date = latest_era5_date - pd.DateOffset(years=1) 
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
-    plot_start_date =plot_start_date - pd.Timedelta(days=90)  # subtract one day to include the last year
+    plot_start_date =plot_start_date - pd.Timedelta(days=60)  # subtract one day to include the last year
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
     # frame6.30 plot_end_date
-    plot_end_date = latest_era5_date + pd.Timedelta(days=90)  # add 90 days to include the last year
+    plot_end_date = latest_era5_date + pd.Timedelta(days=60)  # add 90 days to include the last year
     print(f"temp_era5_frame6: plot_end_date = {plot_end_date:%Y-%m-%d}")
     plot_data = data.loc[
         data["date"].between(plot_start_date, latest_era5_date)
@@ -1402,8 +1402,8 @@ def temp_500_days_frame6():
     )
     # frame6.114 red box for overview
     ax.text(
-        0.3,
-        0.95,
+        0.24,  # x   0....1 right
+        0.49, # y   0....1 top
         red_box,
         transform=ax.transAxes,
         ha="left",
@@ -1416,7 +1416,7 @@ def temp_500_days_frame6():
             "boxstyle": "round,pad=0.4",
         },
     )
-
+    plot_box= 10
     ##########################################
     # frame6.120 green box for linear_formula
     linear_formula = (
@@ -1431,7 +1431,8 @@ def temp_500_days_frame6():
         f" is the linear forecast {target_date:%Y-%m-%d} "
     )
     # frame6.124 green box for linear_formula
-    ax.text(
+    if plot_box < 5:
+       ax.text(
         0.2,
         0.5,
         linear_formula,
@@ -1463,7 +1464,8 @@ def temp_500_days_frame6():
         f" is the quadratic forecast {target_date:%Y-%m-%d} "
     )
     # frame6.134 purple box for quadratic_formula
-    ax.text(
+    if plot_box < 4:
+       ax.text(
         0.2,
         0.70,
         quadratic_formula,
@@ -1506,7 +1508,7 @@ def temp_500_days_frame6():
     # frame6.140 texbox pointing to now 2026-11-26
     #   f"{latest_era5_date:%Y-%m-%d} "
     date141 = f"{latest_era5_date:%Y-%m-%d}"
-    text142 = f"latest date\n {latest_era5_date:%Y-%m-%d}"
+    text142 = f"latest date\n{latest_era5_date:%Y-%m-%d}\n{latest_era5_temp:.3f} °C"
     ax.annotate(
           text142,   # "latest date\n2026-11-28",
           xy=(
@@ -1624,6 +1626,7 @@ def temp_500_days_frame6():
     # frame6.260 print the averages
 
     if print_debug > 8:
+       print(f"Last ERA5 data: {latest_era5_date:%Y-%m-%d}")
        print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
        print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
        print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
@@ -1650,7 +1653,7 @@ def temp_500_days_frame6():
            row = last_400_days.iloc[i]
            row2 = last_400_days.iloc[i+365]
            diff = row2['temperature'] - row['temperature']
-           print( f"{i}: {row['date']:%Y-%m-%d}: "
+           print( f"{row['date']:%Y-%m-%d}: "    # print( f"{i}: {row['date']:%Y-%m-%d}: "
                   f"{row['temperature']:.3f} °C  "
                   f" {row2['date']:%Y-%m-%d}: "
                   f"{row2['temperature']:.3f} °C"     
@@ -1659,7 +1662,7 @@ def temp_500_days_frame6():
        for i in range(35, 38):
            row = last_400_days.iloc[i]
            print(
-               f"{i}: {row['date']:%Y-%m-%d}: "
+               f"{row['date']:%Y-%m-%d}: "
                f"{row['temperature']:.3f} °C           {i}:  last year"  )
 
 

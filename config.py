@@ -29,10 +29,10 @@ frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 77  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
-#frame_headline = "2.3°C is the new daily Temperature Anomaly record, on November 28, 2026"
-frame_headline = "0"
+frame_headline = "The running 365 day era5 average proves Hansen physics is correct"  # 0=no headline 1=print headline 2=print headline with figure number
+#frame_headline = "0"
 figure_number  = 0 # 0,1,4 write figure 4 in the headline for substack
 
 
@@ -320,8 +320,8 @@ x_303min = 200   # 125  frame3 CO2 x axis
 x_303max = 600  # 1500 frame3 CO2 x axis 
 y_303min = 10  # 5 13 frame3 Temperature y axis left
 y_303max = 25 # 30 17 frame3 Temperature y axis left
-y_504min = 1.44 # manimum 0°C
-y_504max = 1.64 # maximum 4°C
+y_504min = 1.45 # manimum 0°C
+y_504max = 1.62 # maximum 4°C
 y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
 
