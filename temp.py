@@ -1715,7 +1715,7 @@ def temp_500_days_frame6():
                f"{row['temperature']:.3f} °C"    )
     # frame6.280 print year 2025 to 2026 difference
     if print_debug > 18:
-       for i in range(19, 35):
+       for i in range(9, 35):
            row = last_400_days.iloc[i]
            row2 = last_400_days.iloc[i+365]
            diff = row2['temperature'] - row['temperature']
@@ -1726,26 +1726,29 @@ def temp_500_days_frame6():
                   f"  Difference: {diff:.3f} °C")
     # frame6.282 print year 2025 to 2026 difference      
     if print_debug > 8:
-        for i in range(20, 35):
+        for i in range(1, 35):
             row2025 = last_400_days.iloc[i]
             row2026 = last_400_days.iloc[i+365]
             diff = row2026['temperature'] - row2025['temperature']
             print(
-                      f" {row2026['date']:%Y-%m-%d}: "
-                      f"{row2026['temperature']:.3f}°C"     
-                      f" -{diff:.3f}= "
-                      f"{row2025['date']:%Y-%m-%d}: "    # print( f"{i}: {row['date']:%Y-%m-%d}: "
-                      f"{row2025['temperature']:.3f}°C  365average={row2026['temperature']:.3f}°C"
+                      f"{row2025['date']:%Y-%m-%d}: "   
+                      f"{row2025['temperature']:.1f}°C "
+                      f"  {row2026['date']:%Y-%m-%d}: "
+                      f"{row2026['temperature']:.2f}°C" 
+                      # f"   Δ{diff:.3f}"
+                      f"    ={row2026['temperature_average_365_days']:.3f}°C running average 365 days "
+                      f"   +{diff:.2f}" # f"   Δ{diff:.2f}"
                     ) 
 
        
     if print_debug > 8:
        # frame6.290 print year 2025
-       for i in range(35, 38):
+       print()
+       for i in range(35, 58):
            row = last_400_days.iloc[i]
            print(
                f"{row['date']:%Y-%m-%d}: "
-               f"{row['temperature']:.3f} °C           {i}:  last year"  )
+               f"{row['temperature']:.1f} °C           {i}:  last year"  )
 
 
 
