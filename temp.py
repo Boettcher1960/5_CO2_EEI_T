@@ -1220,7 +1220,8 @@ def temp_500_days_frame6():
 
 
     # frame6.29 plot_start_date
-    plot_start_date = latest_era5_date - pd.DateOffset(years=1) 
+    # plot_start_date = latest_era5_date - pd.DateOffset(years=1) 
+    plot_start_date = latest_era5_date - pd.DateOffset(years=3) 
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
     plot_start_date =plot_start_date - pd.Timedelta(days=60)  # subtract one day to include the last year
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
@@ -1740,7 +1741,7 @@ def temp_500_days_frame6():
                       #f"    ={row2026['temperature_average_365_days']:.3f}°C running average 365 days "
                       #f"   +{diff:.2f}" # f"   Δ{diff:.2f}"
                       f"   +{d365:.4f}" 
-                      f" ={row2026['temperature_average_365_days']:.3f}°C running average 365 days "
+                      f" ={row2026['temperature_average_365_days']:.3f}°C average 365 days"
                     ) 
 
        
@@ -1752,9 +1753,11 @@ def temp_500_days_frame6():
            print(
                f"{row['date']:%Y-%m-%d}: "
                f"{row['temperature']:.1f} °C           {i}:  last year"  )
-
-
-
+       print(f"31000 temp {data['temperature_average_365_days'].iloc[31000]:.3f}")  # 31754 is 2026-12-09 
+       print(f" {data['temperature_average_365_days'].iloc[31000]:.3f}    ")  # 31754 -365 = 31389 is 2025-12-09   
+       print(f" {data['temperature_average_365_days'].iloc[31411]:.3f}  2025-12-31  ")  # 31754 is 2026-12-09; 31754 -365 +31 -9    = 31411 is 2025-12-31  
+       print(f" {data['temperature_average_365_days'].iloc[31046]:.3f}  2024-12-31  ")  #  = 31411 - 365 = 31046 is 2024-12-31 
+       print(f" {data['temperature_average_365_days'].iloc[30681]:.3f}  2023-12-31  ")  #  = 31411 - 365 = 30681 is 2023-12-31 
     # frame6.300 
     plt.show()
     # frame6.323 save on desktop

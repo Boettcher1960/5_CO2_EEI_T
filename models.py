@@ -1211,18 +1211,6 @@ def frame3_lin():
 #
 
 
-###############################################################
-# 504    frame6     0    1   #########
-###############################################################
-# frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
-# frame6_days_linear_fit = 350 # use 30 days for quadratic fit
-# figure_number = 6 # write figure 6 
-# frame_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
-#
-# main_save_file( fig , dir1 , filename )      /Desktop/save
-#            no main_save_csv
-# 
-
 
 
 ###############################################################
@@ -1240,6 +1228,27 @@ def frame3_lin():
 
 
 
+###############################################################
+# 504    frame6     0    1   #########
+###############################################################
+# frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
+# frame6_days_linear_fit = 350 # use 30 days for quadratic fit
+# figure_number = 6 # write figure 6 
+# frame_save = 5 # 0=no save 2=save png desktop 3 save csv desktop  20 save all
+#
+# main_save_file( fig , dir1 , filename )      /Desktop/save
+#            no main_save_csv
+# https://climate.copernicus.eu/global-climate-highlights-2024 gives values:
+# 15.10ºC  +0.72ºC   (+1.60ºC vs pre-industrial) 1.6-0.72 = 0.88 frame5_offset = 0.88 
+# 1.472  2025-12-31  
+# 1.598  2024-12-31  frame5_offset = 0.88
+# 1.484  2023-12-31  
+# in era5_daily_series_2t_global.csv  entries are:
+# 2026.909589,2026-11-28,14.378000,12.989000,1.389000,1.579929,1.478743,1.559354
+#             2026-11-28 1.389 + 0.88 = 2.269 °C
+#             2026-11-28 1.389 + 0.91 = 2.299 °C = 2.3 °C
+# with frame5_offset = 0.91 the record temperature is correct  2026-11-28 is 2.299 °C = 2.3 °C
+# with frame5_offset = 0.88 the year 2024 value is correct. 2024-12-31 value is +0.72ºC +0.88 = 1.60ºC
 
 """
 
@@ -1614,5 +1623,7 @@ make a for i=10 to i=20 loop out of this:
 for row in last_30_days.itertuples(index=False):
            print(f"{row.date:%Y-%m-%d}: {row.temperature:.3f} °C")
 
+which era4 temperature data  
 
+           
 """

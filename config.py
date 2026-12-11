@@ -21,7 +21,7 @@ frame3 = 0 # 3 , 4
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
-frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
+frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim apply its 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 
 frame6 = 6 #   5  1=create ERA5 trailing 365-day temperature figure
@@ -103,7 +103,7 @@ plot71_temperature = 0 # 2 3 5
 plot72_AESS_T = 0 # 2 , 3 
 plot73_ECS_T = 0 # 3
 global plot74_GIS_T 
-plot74_GIS_T = 0 # 2, 3,4,5,6,7 =right y axis
+plot74_GIS_T = 5 # 2, 3,4,5,6,7 =right y axis
 linear_41_75 = 4 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
@@ -326,7 +326,7 @@ y_303max = 25 # 30 17 frame3 Temperature y axis left
 y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
 y_601min = 1.45 # temperature minimum frame6
-y_601max = 1.62 # temperature maximum frame6
+y_601max = 1.69 # temperature maximum frame6
 
 
 box303_3Ma = 5 # in figure 304 line 5 print 400 ppm resulted in 3C warming in the Pliocene, 3-4 million years ago
