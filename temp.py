@@ -1438,7 +1438,8 @@ def temp_500_days_frame6():
         f"The red curve below is the 365-day moving average."
     )
     # frame6.114 red box for overview
-    ax.text(
+    if plot_box < 6:
+       ax.text(
         0.14,  # x   0....1 right
         0.67,  # y   0....1 top
         red_box,
