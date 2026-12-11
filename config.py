@@ -12,14 +12,14 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 1   #  0 means create no old figure 1= make old figure
+frame1 = 0   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
 frame3 = 0 # 3 , 4 
               # for frame3 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
-frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
+frame4 = 48 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
@@ -289,7 +289,7 @@ y_67max = 0.2862  # 0.286 albedo in %
 y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 0.6  # for era5 Temperature
+y_68min = 1  # for era5 Temperature
 y_68max = 2.4 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
@@ -315,7 +315,7 @@ y_77min = 0 #  Temperature
 y_77max = 2.5 #  Temperature 
 y_78min = 0.6 #  for Tom Harris Temperature 
 y_78max = 2.4 #  for Tom Harris Temperature
-y_79min = 0.6 #  for era5 365 days Temperature
+y_79min = 1 #  for era5 365 days Temperature
 y_79max = 2.4 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
@@ -323,6 +323,9 @@ x_303min = 200   # 125  frame3 CO2 x axis
 x_303max = 600  # 1500 frame3 CO2 x axis 
 y_303min = 10  # 5 13 frame3 Temperature y axis left
 y_303max = 25 # 30 17 frame3 Temperature y axis left
+
+y_404min = 0.2  #  also for frame4  EEI in W/m2 y axis left mode
+y_404max = 1.6  #   also for frame4  EEI in W/m2 y axis left mode
 
 y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
@@ -338,8 +341,8 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 2020   # 2005   2000
-x_end = 2027   # 2028   2065
+x_anf = 2005   # 2005   2000
+x_end = 2026   # 2028   2065
 
 # XLO, XHI = 125, 1500
 

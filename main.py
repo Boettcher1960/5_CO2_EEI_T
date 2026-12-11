@@ -1,5 +1,5 @@
 # main.py
-v = "5R08" # frame 6 https://thomas1960.substack.com/publish/post/228536189
+v = "5R09" # frame 4 https://substackcdn.com/image/fetch/$s_!G1e9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb4ea08df-b93a-40a6-961e-b7e4605fa75d_3876x2591.png
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

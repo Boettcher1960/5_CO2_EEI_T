@@ -715,7 +715,9 @@ def ceres_eei_frame4():
     # 404.48 Keep y tick labels at normal weight and apply configured y bounds.
     for label in ax.get_yticklabels():
         label.set_fontweight("normal")
-    ax.set_ylim(y_61min, y_61max)
+    ax.set_ylim(y_404min, y_404max)
+
+    
     # 404.49 Mark every fifth year as a major tick and label.
     ax.xaxis.set_major_locator(mdates.YearLocator(5))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
