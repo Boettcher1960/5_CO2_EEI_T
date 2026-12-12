@@ -1763,7 +1763,7 @@ def temp_500_days_frame6():
     if print_debug > 8:
        # frame6.290 print year 2024
        print()
-       for i in range(70, 80):      #    row = last_400_days.iloc[i]
+       for i in range(470, 480):      #    row = last_400_days.iloc[i]
            row = last_400_days.iloc[i]
            print(
                f"{row['date']:%Y-%m-%d}: "
