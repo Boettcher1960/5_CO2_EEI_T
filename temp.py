@@ -1850,7 +1850,7 @@ def temp_era5_frame7():
             year_data["temperature"],
             color=color,
             linewidth=1.8,
-            label=str(year),
+            label=str(year)+ " daily era5 data ",
         )
 
     comparison = (
