@@ -1199,7 +1199,8 @@ def temp_500_days_frame6():
 
     ######################################
     # frame6.22 copy last 400 days for statistic
-    last_400_days = data.tail(400).copy()
+    #last_400_days = data.tail(400).copy()
+    last_400_days = data.tail(1200).copy()
     last_400_days["temperature"] = (
         last_400_days["ano_91-20"] + frame5_offset
     )
@@ -1737,37 +1738,43 @@ def temp_500_days_frame6():
                   f"  Difference: {diff:.3f} °C")
     # frame6.282 print year 2025 to 2026 difference      
     if print_debug > 8:
-        for i in range(1, 35):
+         #last_400_days = data.tail(400).copy()
+        sum = 0.0 
+        for i in range(126, 470):
+            row2024 = last_400_days.iloc[i]
             row2025 = last_400_days.iloc[i]
-            row2026 = last_400_days.iloc[i+365]
-            diff = row2026['temperature'] - row2025['temperature']
+            row2026 = last_400_days.iloc[i+730]  # 365*2 = 730
+
+            diff = row2026['temperature'] - row2024['temperature']
+            sum = sum + diff
             d365 = diff/365
             print(
-                      f"{row2025['date']:%Y-%m-%d}: "   
-                      f"{row2025['temperature']:.1f}°C "
+                      f"{row2024['date']:%Y-%m-%d}: "   
+                      f"{row2024['temperature']:.1f}°C "
                       f"  {row2026['date']:%Y-%m-%d}: "
                       f"{row2026['temperature']:.2f}°C" 
-                      # f"   Δ{diff:.3f}"
-                      #f"    ={row2026['temperature_average_365_days']:.3f}°C running average 365 days "
-                      #f"   +{diff:.2f}" # f"   Δ{diff:.2f}"
-                      f"   +{d365:.4f}" 
-                      f" ={row2026['temperature_average_365_days']:.3f}°C average 365 days"
+                      f"   d{diff:.4f}"
+                      #f"   +{d365:.4f}" 
+                      f" ={row2026['temperature_average_365_days']:.3f}°C ave."
+                      f"   sum{sum:.4f}" 
                     ) 
 
        
     if print_debug > 8:
-       # frame6.290 print year 2025
+       # frame6.290 print year 2024
        print()
-       for i in range(35, 39):
+       for i in range(70, 80):      #    row = last_400_days.iloc[i]
            row = last_400_days.iloc[i]
            print(
                f"{row['date']:%Y-%m-%d}: "
-               f"{row['temperature']:.1f} °C           {i}:  last year"  )
+               f"{row['temperature']:.1f} °C           {i}:  year 2024"  )
+
+
        print(f"31000 temp {data['temperature_average_365_days'].iloc[31000]:.3f}")  # 31754 is 2026-12-09 
        print(f" {data['temperature_average_365_days'].iloc[31000]:.3f}    ")  # 31754 -365 = 31389 is 2025-12-09   
        print(f" {data['temperature_average_365_days'].iloc[31411]:.3f}  2025-12-31  ")  # 31754 is 2026-12-09; 31754 -365 +31 -9    = 31411 is 2025-12-31  
        print(f" {data['temperature_average_365_days'].iloc[31046]:.3f}  2024-12-31  ")  #  = 31411 - 365 = 31046 is 2024-12-31 
-       print(f" {data['temperature_average_365_days'].iloc[30681]:.3f}  2023-12-31  ")  #  = 31411 - 365 = 30681 is 2023-12-31 
+       #print(f" {data['temperature_average_365_days'].iloc[30681]:.3f}  2023-12-31  ")  #  = 31411 - 365 = 30681 is 2023-12-31 
     # frame6.300 
     plt.show()
     # frame6.323 save on desktop
