@@ -1758,8 +1758,8 @@ def temp_500_days_frame6():
                       f" ={row2026['temperature_average_365_days']:.3f}°C ave."
                       f"   sum{sum:.4f}" 
                     ) 
-
-       
+    sum2= sum/21
+    print(           f"   sum out of 344 days {sum:.4f} every day {sum2:.4f}  "     )
     if print_debug > 8:
        # frame6.290 print year 2024
        print()
@@ -1785,3 +1785,121 @@ def temp_500_days_frame6():
     # frame6.333.end
 
 
+###########################################################################
+# frame7: compare daily ERA5 temperatures by calendar day
+###########################################################################
+def temp_era5_frame7():
+    """Compare ERA5 daily temperature anomalies in 2024 and 2026."""
+    source_url = (
+        "https://sites.ecmwf.int/data/climatepulse/data/series/"
+        "era5_daily_series_2t_global.csv"
+    )
+    tls_context = ssl.create_default_context(cafile=certifi.where())
+    with urlopen(source_url, context=tls_context, timeout=30) as response:
+        data = pd.read_csv(response, comment="#")
+
+    required_columns = {"date", "ano_91-20"}
+    missing_columns = required_columns.difference(data.columns)
+    if missing_columns:
+        raise ValueError(
+            "ERA5 source is missing required columns: "
+            f"{', '.join(sorted(missing_columns))}"
+        )
+
+    data = data.loc[:, ["date", "ano_91-20"]].copy()
+    data["date"] = pd.to_datetime(data["date"], errors="raise")
+    data["ano_91-20"] = pd.to_numeric(data["ano_91-20"], errors="raise")
+    data = (
+        data.dropna(subset=["date", "ano_91-20"])
+        .sort_values("date")
+        .drop_duplicates(subset="date", keep="last")
+    )
+    data["temperature"] = data["ano_91-20"] + frame5_offset
+    data["year"] = data["date"].dt.year
+
+    fig, ax = plt.subplots(figsize=(13, 7))
+    reference_year = 2001
+    reference_dates = pd.date_range(
+        f"{reference_year}-01-01", f"{reference_year}-12-31", freq="D"
+    )
+
+    year_series = {}
+    for year, color in ((2024, "blue"), (2026, "red")):
+        year_data = data.loc[data["year"] == year].copy()
+        if year_data.empty:
+            plt.close(fig)
+            raise ValueError(f"ERA5 source contains no valid records for {year}")
+
+        # Map month/day onto the same non-leap calendar so both years align.
+        year_data = year_data.loc[
+            ~((year_data["date"].dt.month == 2) & (year_data["date"].dt.day == 29))
+        ].copy()
+        year_data["calendar_date"] = pd.to_datetime(
+            {
+                "year": reference_year,
+                "month": year_data["date"].dt.month,
+                "day": year_data["date"].dt.day,
+            },
+            errors="raise",
+        )
+        year_series[year] = year_data.loc[
+            :, ["calendar_date", "temperature"]
+        ].rename(columns={"temperature": f"temperature_{year}"})
+        ax.plot(
+            year_data["calendar_date"],
+            year_data["temperature"],
+            color=color,
+            linewidth=1.8,
+            label=str(year),
+        )
+
+    comparison = (
+        year_series[2024]
+        .merge(year_series[2026], on="calendar_date", how="inner")
+        .sort_values("calendar_date")
+    )
+    if comparison.empty:
+        plt.close(fig)
+        raise ValueError("ERA5 data has no matching calendar days for 2024 and 2026")
+
+    comparison["cumulative_difference"] = (
+        # comparison["temperature_2026"] - comparison["temperature_2024"]
+        comparison["temperature_2024"] - comparison["temperature_2026"]
+    ).cumsum()
+
+
+    ax_sum = ax.twinx()
+    ax_sum.plot(
+        comparison["calendar_date"],
+        comparison["cumulative_difference"],
+        color="green",
+        linewidth=1.8,
+        label="Cumulative 2026 - 2024 difference",
+    )
+    # frame7.100 scale the sum
+    ax_sum.set_ylim(0, 40)
+    ax_sum.set_ylabel("Cumulative temperature difference (2024-2026)", color="green")
+    ax_sum.tick_params(axis="y", labelcolor="green")
+
+    ax.set_xlim(reference_dates[0], reference_dates[-1])
+
+    ax.set_ylim(1.1, 2.3)
+
+    ax.set_xlabel("Calendar day")
+    ax.set_ylabel("Temperature anomaly (°C)")
+    ax.set_title("Daily ERA5 temperature anomaly: 2024 and 2026", loc="left")
+    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d-%b"))
+    ax.yaxis.set_major_locator(MultipleLocator(0.2))
+    ax.grid(True, which="major", alpha=0.3)
+    lines, labels = ax.get_legend_handles_labels()
+    sum_lines, sum_labels = ax_sum.get_legend_handles_labels()
+    ax.legend(lines + sum_lines, labels + sum_labels, loc="upper left")
+    fig.autofmt_xdate()
+    fig.tight_layout()
+
+    if frame_save > 1:
+        main_save_file(fig, "temp/", "frame7_era5_temp_2024_2026.png")
+
+    plt.show()
+    plt.close(fig)

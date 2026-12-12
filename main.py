@@ -1,5 +1,5 @@
 # main.py
-v = "5R15" # x_frame1_max
+v = "5R16" # frame7
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -90,6 +90,8 @@ def main():
         temp_era5_frame5()
     if frame6 > 0:   # one figure 504 ERA5 trailing 365-day temperature
         temp_500_days_frame6()
+    if frame7 > 0:   # compare ERA5 daily temperatures in 2024 and 2026
+        temp_era5_frame7()
 # end main():
 
 

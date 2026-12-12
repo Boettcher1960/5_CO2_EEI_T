@@ -1625,5 +1625,18 @@ for row in last_30_days.itertuples(index=False):
 
 which era4 temperature data  
 
+
+use the code of
+temp_500_days_frame6():
+and make a new frame7
+with 01-01 January to 31-12 December as x axis 365days
+and draw the year 2024 in blue
+and the year 2026 in red
+scale the y axis, the tmeperature anomaly from 0 to 2.2°C
+
+modify
+temp_era5_frame7
+and calculate the sum of the difference between 2026 and 2024 for each day and plot the sum of the difference in green as a new curve in the plot with 
+scale the sum from -5 to 35
            
 """
