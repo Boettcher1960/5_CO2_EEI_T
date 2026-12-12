@@ -1221,10 +1221,19 @@ def temp_500_days_frame6():
 
     # frame6.29 plot_start_date
     # plot_start_date = latest_era5_date - pd.DateOffset(years=1) 
-    plot_start_date = latest_era5_date - pd.DateOffset(years=3) 
+    if x_frame6_min < 2024:
+        # plot_start_date = pd.Timestamp(year=x_frame6_min, month=1, day=1)
+        plot_start_date = latest_era5_date - pd.DateOffset(years=3) 
+    elif x_frame6_min < 2025:
+        plot_start_date = latest_era5_date - pd.DateOffset(years=2) 
+    else:
+        plot_start_date = latest_era5_date - pd.DateOffset(years=1)
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
     plot_start_date =plot_start_date - pd.Timedelta(days=60)  # subtract one day to include the last year
     print(f"temp_era5_frame6: plot_start_date = {plot_start_date:%Y-%m-%d}")
+
+
+
     # frame6.30 plot_end_date
     plot_end_date = latest_era5_date + pd.Timedelta(days=60)  # add 90 days to include the last year
     print(f"temp_era5_frame6: plot_end_date = {plot_end_date:%Y-%m-%d}")

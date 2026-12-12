@@ -338,7 +338,8 @@ x_frame1_min = 2023   # 2005   2000
 x_frame1_max = 2027   # 2028   2065
 x_frame5_min = 2020   # 2005   2000
 x_frame5_max = 2026   # 2028   2065
-
+x_frame6_min = 2024   # 2023 2025
+x_frame6_max = 2026   # n a
 
 box303_3Ma = 5 # in figure 304 line 5 print 400 ppm resulted in 3C warming in the Pliocene, 3-4 million years ago
 cbox303Ma="#94dd2d"
