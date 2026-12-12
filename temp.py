@@ -1873,7 +1873,7 @@ def temp_era5_frame7():
         interpolate=True,
         color="lightblue",
         alpha=0.5,
-        label="2026 below 2024",
+        label="2026 below 2024 era5 temperature",
         zorder=0,
     )
     ax.fill_between(
@@ -1887,7 +1887,7 @@ def temp_era5_frame7():
         interpolate=True,
         color="lightcoral",
         alpha=0.5,
-        label="2026 above 2024",
+        label="2026 above 2024 era5 temperature",
         zorder=0,
     )
 
