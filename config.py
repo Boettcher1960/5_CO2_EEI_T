@@ -12,19 +12,19 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 0   #  0 means create no old figure 1= make old figure
+frame1 = 1   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
 frame3 = 0 # 3 , 4 
               # for frame3 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
-frame4 = 48 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
-frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
+frame5 = 365  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 frame5_offset = 0.91 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 
-frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
+frame6 = 6 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 30 # use 30 days for linear and quadratic fits
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
@@ -341,8 +341,8 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 2005   # 2005   2000
-x_end = 2026   # 2028   2065
+x_anf = 2015   # 2005   2000
+x_end = 2027   # 2028   2065
 
 # XLO, XHI = 125, 1500
 
