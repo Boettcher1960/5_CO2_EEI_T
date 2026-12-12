@@ -1862,6 +1862,35 @@ def temp_era5_frame7():
         plt.close(fig)
         raise ValueError("ERA5 data has no matching calendar days for 2024 and 2026")
 
+    ax.fill_between(
+        comparison["calendar_date"],
+        comparison["temperature_2024"],
+        comparison["temperature_2026"],
+        where=(
+            comparison["temperature_2026"]
+            < comparison["temperature_2024"]
+        ),
+        interpolate=True,
+        color="lightblue",
+        alpha=0.5,
+        label="2026 below 2024",
+        zorder=0,
+    )
+    ax.fill_between(
+        comparison["calendar_date"],
+        comparison["temperature_2024"],
+        comparison["temperature_2026"],
+        where=(
+            comparison["temperature_2026"]
+            > comparison["temperature_2024"]
+        ),
+        interpolate=True,
+        color="lightcoral",
+        alpha=0.5,
+        label="2026 above 2024",
+        zorder=0,
+    )
+
     comparison["cumulative_difference"] = (
         # comparison["temperature_2026"] - comparison["temperature_2024"]
         comparison["temperature_2024"] - comparison["temperature_2026"]
@@ -1873,8 +1902,9 @@ def temp_era5_frame7():
         comparison["calendar_date"],
         comparison["cumulative_difference"],
         color="green",
-        linewidth=1.8,
-        label="Cumulative 2026 - 2024 difference",
+        linestyle="--",
+        linewidth=0.8,
+        label="Cumulative 2024 - 2026 difference",
     )
     # frame7.100 scale the sum
     ax_sum.set_ylim(0, 40)
@@ -1900,6 +1930,9 @@ def temp_era5_frame7():
 
     if frame_save > 1:
         main_save_file(fig, "temp/", "frame7_era5_temp_2024_2026.png")
+
+    # frame7.323 save on desktop
+    save_png5(fig)
 
     plt.show()
     plt.close(fig)

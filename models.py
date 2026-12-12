@@ -1639,4 +1639,10 @@ temp_era5_frame7
 and calculate the sum of the difference between 2026 and 2024 for each day and plot the sum of the difference in green as a new curve in the plot with 
 scale the sum from -5 to 35
            
+
+modify
+temp_era5_frame7
+color light bue the area between 2024 and 2026 curves where 2026 is below 2024
+color light red the area between 2024 and 2026 curves where 2026 is
+
 """
