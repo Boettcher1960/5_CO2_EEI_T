@@ -1,5 +1,5 @@
 # main.py
-v = "5R11" # x_frame5_max
+v = "5R12" # x_frame1_max
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -197,7 +197,7 @@ def main_frame1_data():
     data = {}
     # Load CO2 data if needed
     if plot22_CO2_Mauna_Loa > 0:  # 22.3 load the mauna loa CO2 data
-        data['co2'] = load_co2_mauna_loa(x_anf, x_end)
+        data['co2'] = load_co2_mauna_loa(x_frame1_min, x_frame1_max)
         if print_debug > 19:
            print(f"main_168: plot22_CO2_Mauna_Loa 22.3 ={plot22_CO2_Mauna_Loa}")
            print(f"main_169: Last 3 CO2 rows: {data['co2'][-3:] if len(data['co2']) >= 3 else data['co2']}")     

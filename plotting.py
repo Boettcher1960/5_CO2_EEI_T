@@ -103,7 +103,7 @@ def add_year_band(ax1, year_start=2025, year_end=2027):
 # plot_1_axe ,  for: 22  plot22_CO2_Mauna_Loa = 2                             ,  line  105
 def plot_1_axe(ax1):
     """Configure the axes based on selected mode"""
-    plt.xlim(x_anf, x_end)
+    plt.xlim(x_frame1_min, x_frame1_max)
     ax1.grid(True)
 
     if plot22_CO2_Mauna_Loa == 2:  # 22.5 y axe left 
@@ -898,7 +898,7 @@ def plot_9_create_all_plots(ax1, data):
 
     # 2.3.2 years as x values 1960 to 3000
     if plot23_Glen_CO2 > 0: # 23.4 create the plot  ax22.set_ylim(y_min, y_max)
-       years23 = np.arange(x_anf, x_end +1 )
+       years23 = np.arange(x_frame1_min, x_frame1_max +1 )
        co23_values = co3_ppm(years23)
        # 2.3.3. Create DataFrame for convenience
        df23 = pd.DataFrame({
@@ -1277,22 +1277,22 @@ def plot_9_create_all_plots(ax1, data):
     # df52["CO2"].diff() Calculates the difference between consecutive CO₂ values
     # -----------------------------
     if plot52_delta_CO2_red_bars > 0: # 52.3    
-       # 2.2.1 years 1960–2025 x_years_52_list = [1960, 1961, 1962, ..., x_end - 1]
-       if x_end > 1961:
-          x_years_52_list = list(range(1960, x_end+1)) # list of years 1960...
+       # 2.2.1 years 1960–2025 x_years_52_list = [1960, 1961, 1962, ..., x_frame1_max - 1]
+       if x_frame1_max > 1961:
+          x_years_52_list = list(range(1960, x_frame1_max+1)) # list of years 1960...
        else:
           x_years_52_list = list(range(1960, 2026)) # list of years 1960...
        # 2.2.2 Select only 2018–2025
-       if x_anf < 1960:
+       if x_frame1_min < 1960:
           start_of_x_index = x_years_52_list.index(1960)
        else:
-          start_of_x_index = x_years_52_list.index(x_anf)    
-       if x_end > 2026:
+          start_of_x_index = x_years_52_list.index(x_frame1_min)    
+       if x_frame1_max > 2026:
           end_of_x_index = x_years_52_list.index(2026)
-       elif x_end < 1960:
+       elif x_frame1_max < 1960:
           end_of_x_index = 1
        else:
-          end_of_x_index = x_years_52_list.index(x_end)
+          end_of_x_index = x_years_52_list.index(x_frame1_max)
        x_years_52_list_subset = x_years_52_list[start_of_x_index:end_of_x_index]
        # -----------------------------
        # 2.2.3 Kurve1 CO₂ Daten https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt
@@ -1522,7 +1522,7 @@ def plot_9_create_all_plots(ax1, data):
 
     if plot71_temperature > 0 : # 71.41
         # 71.42 years scale x axis
-        years71 = np.arange(x_anf, x_end + 1 )
+        years71 = np.arange(x_frame1_min, x_frame1_max + 1 )
         # 71.43 see models.px line 500
         T_71values = T_71_rees(years71)
         # 71.46 Create DataFrame for convenience
@@ -1546,7 +1546,7 @@ def plot_9_create_all_plots(ax1, data):
 
     if plot72_AESS_T > 0 : # 72.4
         # 72.42 years scale x axis
-        years72 = np.arange(x_anf, x_end + 1 )
+        years72 = np.arange(x_frame1_min, x_frame1_max + 1 )
                   # old local define T_72values = T_model72(years72)
         # 72.44 call define T_72: from models.py line 540         
         T_72values = T_72(years72)
@@ -1573,7 +1573,7 @@ def plot_9_create_all_plots(ax1, data):
         # plot73_ECS_T Earth Climate sensitivity 
         # 7.3  dT=ECS*log2(C/C0) # T560ppm=ECS*log2(560/280) 
         # 73.41 years scale x axis
-        years73 = np.arange(x_anf, x_end + 1 )
+        years73 = np.arange(x_frame1_min, x_frame1_max + 1 )
         # 73.44 call define T_72: from models.py line 570     
         T_73values = T_73(years73)
         # 73.4 Create DataFrame for convenience
@@ -1626,7 +1626,7 @@ def plot_9_create_all_plots(ax1, data):
 
     if plot76_my_T > 0:
        # 76.2 years scale x axis
-       years76 = np.arange(x_anf, x_end + 1 )
+       years76 = np.arange(x_frame1_min, x_frame1_max + 1 )
        T_76values = T_76(years76)
        #print(T_76values)
        # 76.3. Create DataFrame for convenience
@@ -1646,7 +1646,7 @@ def plot_9_create_all_plots(ax1, data):
 
     if plot_T_77 > 0:
        # 77.2 years scale x axis
-       years77 = np.arange(x_anf, x_end + 1 )
+       years77 = np.arange(x_frame1_min, x_frame1_max + 1 )
        T_77values = T_77(years77)
        #print(T_77values)
        # 7.6.3. Create DataFrame for convenience
@@ -1665,7 +1665,7 @@ def plot_9_create_all_plots(ax1, data):
 
     if plot_T_78 > 0:
        # 78.2 years scale x axis
-       years78 = np.arange(x_anf, x_end + 1 )
+       years78 = np.arange(x_frame1_min, x_frame1_max + 1 )
        T_78values = T_78(years78)
        #print(T_78values)
        # 7.6.3. Create DataFrame for convenience

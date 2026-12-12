@@ -533,12 +533,12 @@ def ceres_eei_frame4():
         .reset_index(drop=True)
     )
     plot_data = plot_data.loc[
-        plot_data["date"].dt.year.between(x_anf, x_end)
+        plot_data["date"].dt.year.between(x_frame1_min, x_frame1_max)
     ].reset_index(drop=True)
     if len(plot_data) < 3:
         raise ValueError(
-            f"At least three valid EEI observations from {x_anf} through "
-            f"{x_end} are required for a quadratic fit."
+            f"At least three valid EEI observations from {x_frame1_min} through "
+            f"{x_frame1_max} are required for a quadratic fit."
         )
 
     # 404.23 Convert dates to decimal years and center the fit's x-values at the first plot year.
@@ -547,7 +547,7 @@ def ceres_eei_frame4():
         + (plot_data["date"].dt.dayofyear - 1)
         / np.where(plot_data["date"].dt.is_leap_year, 366, 365)
     )
-    x = plot_data["decimal_year"] - x_anf
+    x = plot_data["decimal_year"] - x_frame1_min
     coefficients = np.polyfit(x, plot_data["EEI"], 2)
     plot_data["quadratic_fit"] = np.polyval(coefficients, x)
     # 404.24 Calculate the linear fit used for both the plot and monthly CSV.
@@ -559,12 +559,12 @@ def ceres_eei_frame4():
     forecast_digital_dates = (
         forecast_months.year + (forecast_months.month - 0.5) / 12
     )
-    # 404.27 Evaluate both fits using their existing x_anf-centered year scale.
+    # 404.27 Evaluate both fits using their existing x_frame1_min-centered year scale.
     forecast_values = np.polyval(
-        coefficients, forecast_digital_dates - x_anf
+        coefficients, forecast_digital_dates - x_frame1_min
     )
     forecast_linear_values = np.polyval(
-        linear_coefficients, forecast_digital_dates - x_anf
+        linear_coefficients, forecast_digital_dates - x_frame1_min
     )
     # 404.28 Store the digital date, quadratic value, and linear fit as columns.
     forecast_data = pd.DataFrame(
@@ -651,8 +651,8 @@ def ceres_eei_frame4():
         0.02,
         0.84,
         (
-            f"EEI = {coefficients[0]:.6f}(year - {x_anf})^2 "
-            f"{coefficients[1]:+.6f}(year - {x_anf}) "
+            f"EEI = {coefficients[0]:.6f}(year - {x_frame1_min})^2 "
+            f"{coefficients[1]:+.6f}(year - {x_frame1_min}) "
             f"{coefficients[2]:+.6f} W/m²\n"
             f"Quadratic R² = {quadratic_r_squared:.4f} dashed purple"
         ),
@@ -664,7 +664,7 @@ def ceres_eei_frame4():
         0.02,
         0.71,
         (
-            f"EEI = {linear_coefficients[0]:.6f}(year - {x_anf}) "
+            f"EEI = {linear_coefficients[0]:.6f}(year - {x_frame1_min}) "
             f"{linear_coefficients[1]:+.6f} W/m²\n"
             f"Linear R² = {linear_r_squared:.4f} dotted"
         ),
@@ -680,13 +680,13 @@ def ceres_eei_frame4():
        # f"Figure {figure_number}: ({window_months}-month average)\n"
        headline = (
            f"Figure {figure_number}: CERES Earth Energy Imbalance ({window_months}-month average) "
-           f"   years {x_anf} to {x_end}"   )
+           f"   years {x_frame1_min} to {x_frame1_max}"   )
     elif frame_headline != "0":
        headline =  frame_headline
     else:
        headline = (
                    f"Frame4: CERES Earth Energy Imbalance ({window_months}-month average) "
-                   f"   years {x_anf} to {x_end}"   )
+                   f"   years {x_frame1_min} to {x_frame1_max}"   )
 
     # 404.41 Specify the desired distance from the figure's top edge in points.
     headline_margin_points = 30
@@ -717,7 +717,7 @@ def ceres_eei_frame4():
         label.set_fontweight("normal")
     ax.set_ylim(y_404min, y_404max)
 
-    
+
     # 404.49 Mark every fifth year as a major tick and label.
     ax.xaxis.set_major_locator(mdates.YearLocator(5))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
@@ -748,8 +748,8 @@ def ceres_eei_frame4():
     ax.legend(loc="best")
     # 404.59 Restrict the horizontal axis to the configured start and end years.
     ax.set_xlim(
-        pd.Timestamp(year=x_anf, month=1, day=1),
-        pd.Timestamp(year=x_end, month=12, day=31),
+        pd.Timestamp(year=x_frame1_min, month=1, day=1),
+        pd.Timestamp(year=x_frame1_max, month=12, day=31),
     )
 
     # 404.60 Rotate date labels as needed to prevent crowding.
@@ -814,15 +814,15 @@ def ceres_eei_frame4():
     # 404.72 Print the quadratic fit equation and R-squared value.
     print(
         "frame4 quadratic fit: "
-        f"EEI = {coefficients[0]:.9f}(year - {x_anf})^2 "
-        f"{coefficients[1]:+.9f}(year - {x_anf}) "
+        f"EEI = {coefficients[0]:.9f}(year - {x_frame1_min})^2 "
+        f"{coefficients[1]:+.9f}(year - {x_frame1_min}) "
         f"{coefficients[2]:+.9f} W/m²; "
         f"R² = {quadratic_r_squared:.6f}"
     )
     # 404.73 Print the linear fit equation and R-squared value.
     print(
         "frame4 linear fit: "
-        f"EEI = {linear_coefficients[0]:.9f}(year - {x_anf}) "
+        f"EEI = {linear_coefficients[0]:.9f}(year - {x_frame1_min}) "
         f"{linear_coefficients[1]:+.9f} W/m²; "
         f"R² = {linear_r_squared:.6f}"
     )

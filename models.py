@@ -877,7 +877,7 @@ def T_71_rees(t):
 #          temp72=AESS * log2_value
 #          return temp72
 #        
-#        years72 = np.arange(x_anf, x_end + 1 )
+#        years72 = np.arange(x_frame1_min, x_frame1_max + 1 )
 #
 #        T_72values = T_model72(years72)
 # # 72.44 call define T_72: from models.py line 540   
@@ -979,7 +979,7 @@ def T_73(t):
 # 76   plot76_my_T                              #########
 #########################################################
 #
-# years76 = np.arange(x_anf, x_end + 1 )
+# years76 = np.arange(x_frame1_min, x_frame1_max + 1 )
 #       T_76values = T_model76(years76)
 #       df76 = pd.DataFrame({
 #             "Year76":      years76,
@@ -1307,7 +1307,7 @@ https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_globa
 and perform averaging for frame5 = 1461 rows
 and perform linear and quadratic fit
 and write temp/era5.csv with columns digital_date, date,2t,clim_91-20,ano_91-20,linear_fit,quadratic_fit
-and plot the x range x_anf = 2000  to x_end = 2050  
+and plot the x range x_frame1_min = 2000  to x_frame1_max = 2050  
 and write the date of the last entry below the plot "last era5 date = 2026-11-23"
  
 

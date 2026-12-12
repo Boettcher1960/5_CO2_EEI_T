@@ -333,12 +333,12 @@ y_505max = 3 # maximum 4°C
 y_601min = 1.45 # temperature minimum frame6
 y_601max = 1.69 # temperature maximum frame6
 
+
+x_frame1_min = 2023   # 2005   2000
+x_frame1_max = 2027   # 2028   2065
 x_frame5_min = 2020   # 2005   2000
 x_frame5_max = 2026   # 2028   2065
 
-
-x_anf = 2015   # 2005   2000
-x_end = 2027   # 2028   2065
 
 box303_3Ma = 5 # in figure 304 line 5 print 400 ppm resulted in 3C warming in the Pliocene, 3-4 million years ago
 cbox303Ma="#94dd2d"
@@ -348,8 +348,6 @@ cbox304Ma="#ffcccc"
 cbox304Maedge="red"
 plot304_450ppm_blue_band = 0 # 0 , 1 = plot
 
-x_anf = 2015   # 2005   2000
-x_end = 2027   # 2028   2065
 
 # XLO, XHI = 125, 1500
 
@@ -491,8 +489,8 @@ if frame1 == 102:
    plot29_ETq = 0 #  EEI simulates T quadratic  add 0.00208°C for every 1 W/m²/month 
    plot28_E_T = 0 # linear EEI increase in line 5
 
-   x_anf = 1880   # 2005
-   x_end = 2065   # 2028   2065
+   x_frame1_min = 1880   # 2005
+   x_frame1_max = 2065   # 2028   2065
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
@@ -689,8 +687,8 @@ if frame1 == 110:
    y_60min = 0.5  #  Temperature in °C y axis left mode
    y_60max = 3  #  Temperature in °C y axis left mode
 
-   x_anf = 2005   # 2005
-   x_end = 2065   # 2028   2065
+   x_frame1_min = 2005   # 2005
+   x_frame1_max = 2065   # 2028   2065
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
@@ -813,8 +811,8 @@ if frame4 == 409:
    y_60min = 0.5  #  Temperature in °C y axis left mode
    y_60max = 3  #  Temperature in °C y axis left mode
 
-   x_anf = 2005   # 2005
-   x_end = 2028   # 2028   2065
+   x_frame1_min = 2005   # 2005
+   x_frame1_max = 2028   # 2028   2065
 
    if print_debug > 9:
       # print(f"config__433  {plot28_E_T}", text28)
@@ -844,8 +842,8 @@ def apply_frame1_settings(figure_id):
        "y_29max": 2.5,
        "y_60min": 0.5,
        "y_60max": 2.5,
-       "x_anf": 2005,
-       "x_end": 2050,
+       "x_frame1_min": 2005,
+       "x_frame1_max": 2050,
    }
    if figure_id == 102:
        shared_settings.update({
@@ -858,7 +856,7 @@ def apply_frame1_settings(figure_id):
            "play_60_T_E": 0,
            "plot28_E_T": 0,
            "plot29_ETq": 0,
-           "x_anf": 1880,
+           "x_frame1_min": 1880,
        })
    elif figure_id == 103:
        shared_settings.update({

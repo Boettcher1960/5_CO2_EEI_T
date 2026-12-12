@@ -3,7 +3,7 @@
 # row 1  ,    print line 1 below the plot ,     text_1_print_line() ,              line  21
 # row 0  ,    print line 0 above the plot ,     text_2_print_head_line() ,         line  40
 # text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y): line 15
-# text_2_print_head_line(ax1, x_anf, x_end, yl_mode): line 30
+# text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, yl_mode): line 30
 # text_3_add_legend_line(fig, x1, x2, y, color, linewidth=2, marker="o", markersize=5): line48
 # text_9_print_7_lines line 117
 # row 1  ,    print line 1 below the plot ,     text_1_print_line() ,              line  21
@@ -86,73 +86,73 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
 
 
 # row 0  ,    print line 0 above the plot ,     text_2_print_head_line() ,         line  40
-# text_2_print_head_line(ax1, x_anf, x_end, yl_mode): line 30
-def text_2_print_head_line(ax1, x_anf, x_end, yl_mode):
+# text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, yl_mode): line 30
+def text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, yl_mode):
     trs = 20
     if frame1 > 100:  
        ax1.text(-0.1, 1.05, text100, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
 
     # "CO2 concentration in ppm   CO2= 0.0132t² - 51t + 49,536   (CO2 emission linear)  23", 
     elif plot23_Glen_CO2 == 2: # cumulative CO2 emissions in Gt     Carbon Brief / Our World in Data  
-        header = f"CO2 concentration in ppm calculated   {x_anf} to {x_end}."
+        header = f"CO2 concentration in ppm calculated   {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                 transform=ax1.transAxes)
     elif plot25_long_CO2 == 2: # cumulative CO2 emissions in Gt     Carbon Brief / Our World in Data  
-        header = f"CO$_2$ concentration matches the absorbed long wave radiation    {x_anf} to {x_end}."
+        header = f"CO$_2$ concentration matches the absorbed long wave radiation    {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                         transform=ax1.transAxes)
     elif plot31_CO2_emission == 2: # cumulative CO2 emissions in Gt     Carbon Brief / Our World in Data  
-        header = f"cumulative CO2 emissions in GtCO2 from Carbon Brief {x_anf} to {x_end}."
+        header = f"cumulative CO2 emissions in GtCO2 from Carbon Brief {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                 transform=ax1.transAxes)
     elif plot32_CO2_emission == 2: # cumulative CO2 emissions in Gt     Carbon Brief / Our World in Data  
         header = f"! cumulative CO2 emissions in GtC. Carbon_Brief_2024=500GtC + 275GtC from AMOC = 780 GtC !!"
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot42_EEI_48month == 2:
-        header = f"Earth Energy Imbalance EEI warms the Earth     CERES Aug.2026     Plot {x_anf} to {x_end}."
+        header = f"Earth Energy Imbalance EEI warms the Earth     CERES Aug.2026     Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,  transform=ax1.transAxes)
     elif plot43_eei_12month == 2:
-        header = f"Earth Energy Imbalance EEI=ASR-OLR  CERES-TOA Aug. 2026 Plot {x_anf} to {x_end}."
+        header = f"Earth Energy Imbalance EEI=ASR-OLR  CERES-TOA Aug. 2026 Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
     elif plot45_OLR == 2:
-        header = f"Outgoing Longwave Radiation OLR in   W/m²  Plot {x_anf} to {x_end}."
+        header = f"Outgoing Longwave Radiation OLR in   W/m²  Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color=c45, fontname="Arial", fontsize=trs,
                 transform=ax1.transAxes)
     # ax1.set_ylabel("NASA CERES Earth Energy: ASR = OLR + EEI in W/m²  ", color=c46, fontsize=20)
     elif plot46_ASR == 2:
-        header = f"NASA CERES Earth Energy Imbalance: ASR and OLR in W/m² (Aug. 2026) Plot {x_anf} to {x_end}."
+        header = f"NASA CERES Earth Energy Imbalance: ASR and OLR in W/m² (Aug. 2026) Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,
                 transform=ax1.transAxes)
     elif line2_play == 60   :
-        header = f"Globale Warming  - - Temperature in °C  calculated from EEI - - years {x_anf} to {x_end}."
+        header = f"Globale Warming  - - Temperature in °C  calculated from EEI - - years {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,    transform=ax1.transAxes)
     elif line2_play == 61   :
-        header = f"EEI Earth Energy Imbalance   CERES data from Sep. 2026    Plot {x_anf} to {x_end}."
+        header = f"EEI Earth Energy Imbalance   CERES data from Sep. 2026    Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,     transform=ax1.transAxes)
     elif line2_play == 67   :
-            header = f"Earth’s albedo (reflectivity, in percent) CERES data from Aug. 2026    Plot {x_anf} to {x_end}."
+            header = f"Earth’s albedo (reflectivity, in percent) CERES data from Aug. 2026    Plot {x_frame1_min} to {x_frame1_max}."
             ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,    transform=ax1.transAxes)
     elif line2_play == 68   :
-        header = f"Temperature in °C measured era5 and calculated with EEI    Plot {x_anf} to {x_end}."
+        header = f"Temperature in °C measured era5 and calculated with EEI    Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot71_temperature == 2:
-        header = f"Temperature in °C     71 quadratic calculation      year {x_anf} to {x_end}"
+        header = f"Temperature in °C     71 quadratic calculation      year {x_frame1_min} to {x_frame1_max}"
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot72_AESS_T == 2:
-        header = f"Temperature in °C     72  plot72_AESS_T      year {x_anf} to {x_end}"
+        header = f"Temperature in °C     72  plot72_AESS_T      year {x_frame1_min} to {x_frame1_max}"
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot74_GIS_T == 2:
-        # header = f"Global Surface Temperature GISS (74 Hansen +0.3°C ) years {x_anf} to {x_end}."   
-        header = f"Frame1  Global Surface Temperature in °C       year {x_anf} to {x_end}."       
+        # header = f"Global Surface Temperature GISS (74 Hansen +0.3°C ) years {x_frame1_min} to {x_frame1_max}."   
+        header = f"Frame1  Global Surface Temperature in °C       year {x_frame1_min} to {x_frame1_max}."       
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
     elif line2_play == 79:
-        header = f"Frame1  era5 {era365_79}days  Global Surface Temperature in °C       year {x_anf} to {x_end}."       
+        header = f"Frame1  era5 {era365_79}days  Global Surface Temperature in °C       year {x_frame1_min} to {x_frame1_max}."       
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
     elif yl_mode == 4:
-        header = f"Earth Energy Imbalance CERES_EBAF-TOA_Ed4.2.1 Aug. 2026 data. Plot {x_anf} to {x_end}."
+        header = f"Earth Energy Imbalance CERES_EBAF-TOA_Ed4.2.1 Aug. 2026 data. Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,   transform=ax1.transAxes)
     else:
-        header = f"CO$_2$ measured at Mauna Loa {x_anf} to {x_end}"
+        header = f"CO$_2$ measured at Mauna Loa {x_frame1_min} to {x_frame1_max}"
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
 
 
@@ -212,7 +212,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     filename = os.path.basename(sys.argv[0])
     
     # Add header
-    text_2_print_head_line(ax1, x_anf, x_end, 8)
+    text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, 8)
     
     # Add bottom text
     text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y)

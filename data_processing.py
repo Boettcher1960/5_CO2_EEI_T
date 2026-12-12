@@ -545,7 +545,7 @@ def data_processing_create68_running_average(input_csv,  # 'work/_68_era5_daily_
     # 68.33 data_processing.py end line 507 (perform averaging for play68_ERA )
 
 
-def load_co2_mauna_loa(x_anf, x_end): # 22.2 define the mauna loa CO2 data
+def load_co2_mauna_loa(x_frame1_min, x_frame1_max): # 22.2 define the mauna loa CO2 data
     """Load Mauna Loa CO2 data"""
     co2_values = [
         316.91, 317.64, 318.45, 318.99, 319.62, 320.04, 321.38, 322.16, 323.04, 324.62,
@@ -559,7 +559,7 @@ def load_co2_mauna_loa(x_anf, x_end): # 22.2 define the mauna loa CO2 data
     
     years = list(range(1960, 2026))
     df = pd.DataFrame({"year": years, "co2_ppm": co2_values})
-    df = df[(df['year'] >= x_anf) & (df['year'] <= x_end)]
+    df = df[(df['year'] >= x_frame1_min) & (df['year'] <= x_frame1_max)]
     return df
 
 
