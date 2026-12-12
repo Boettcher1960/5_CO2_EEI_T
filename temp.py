@@ -99,8 +99,8 @@ def temp_era5_frame2():
         r_squared = linear_r_squared = float("nan")
 
     # frame2.13 Evaluate both fitted curves monthly through the requested final year.
-    # x_end = 2055 
-    forecast_dates = pd.date_range("2000-01-01", f"{x_end}-12-01", freq="MS")
+    # x_frame5_max = 2055 
+    forecast_dates = pd.date_range("2000-01-01", f"{x_frame5_max}-12-01", freq="MS")
     forecast_decimal_year = (
         forecast_dates.year
         + (forecast_dates.dayofyear - 1)
@@ -128,7 +128,7 @@ def temp_era5_frame2():
         color="#1f4e79",
         linestyle=":",
         linewidth=2.5,
-        label=f"Quadratic fit (through {x_end})",
+        label=f"Quadratic fit (through {x_frame5_max})",
     )
     ax.plot(
         forecast_dates,
@@ -136,7 +136,7 @@ def temp_era5_frame2():
         color="#228B22",
         linestyle="--",
         linewidth=2.5,
-        label=f"Linear fit (through {x_end})",
+        label=f"Linear fit (through {x_frame5_max})",
     )
     # frame2.16 Add the 1.5 °C benchmark and mark the latest observation.
     ax.axhline(
@@ -177,12 +177,12 @@ def temp_era5_frame2():
     if figure_number > 0:
        headline = (
             f"Figure {figure_number}: ERA5 quadratic and linear fit "
-            f"   years {x_anf} to {x_end}"  )
+            f"   years {x_frame5_min} to {x_frame5_max}"  )
     elif frame_headline != "0":
        headline =  frame_headline
     else:
        headline = (  f"Frame2: ERA5 quadratic and linear fit  "
-                   f"   years {x_anf} to {x_end}"   )
+                   f"   years {x_frame5_min} to {x_frame5_max}"   )
     # frame2.41 Specify the desired distance from the figure's top edge in points.
     headline_margin_points = 30
     # frame2.42 Convert figure height from inches to points for positioning.
@@ -205,7 +205,7 @@ def temp_era5_frame2():
     )
 
     # frame2.52 Set x-limits to start from the earliest observed date and end at December 31 of the specified final year.
-    ax.set_xlim(plot_data["date"].min(), pd.Timestamp(year=x_end, month=12, day=31))
+    ax.set_xlim(plot_data["date"].min(), pd.Timestamp(year=x_frame5_max, month=12, day=31))
     # frame2.53 Format the x-axis to show years and set major ticks every 5 years.
     ax.grid(True, alpha=0.3)
     # frame2.54 Format the x-axis to show years and set major ticks every 5 years.
@@ -309,8 +309,8 @@ def temp_era5_frame5():
     output_csv = "temp/era5.csv"
     output_plot = "temp/figure5_era5_temperature.png"
     # output_plot2 = "temp/figure6_era5.png"
-    # x_anf = 2000 from config.py
-    # x_end = 2050
+    # x_frame5_min = 2000 from config.py
+    # x_frame5_max = 2050
     # frame5.10 consider 1461 days consider 4 years
     rolling_rows = frame5
 
@@ -396,7 +396,7 @@ def temp_era5_frame5():
             f"linear fit2; got {len(linear_fit2_data)}"
         )
     # frame5.37
-    linear_fit2_x = linear_fit2_data["digital_date"] - x_anf
+    linear_fit2_x = linear_fit2_data["digital_date"] - x_frame5_min
     # frame5.38
     linear_fit2_coefficients = np.polyfit(
         linear_fit2_x, linear_fit2_data["temp_average"], 1
@@ -408,12 +408,12 @@ def temp_era5_frame5():
         [
             linear_fit2_coefficients[0],
             linear_fit2_coefficients[1]
-            - linear_fit2_coefficients[0] * x_anf,
+            - linear_fit2_coefficients[0] * x_frame5_min,
         ]
     )
     # frame5.43
     linear_fit2_crossing_year = (
-        x_anf
+        x_frame5_min
         + (2.0 - linear_fit2_coefficients[1]) / linear_fit2_coefficients[0]
         if linear_fit2_coefficients[0] > 0
         else float("nan")
@@ -446,8 +446,8 @@ def temp_era5_frame5():
     # frame5.54  Fit only valid smoothed observations within the requested fitting period.
     fit_data = data.loc[
         data["date"].between(
-            pd.Timestamp(year=x_anf, month=1, day=1),
-            pd.Timestamp(year=x_end, month=12, day=31),
+            pd.Timestamp(year=x_frame5_min, month=1, day=1),
+            pd.Timestamp(year=x_frame5_max, month=12, day=31),
         )
         & data["temp_average"].notna()
     ].copy()
@@ -455,10 +455,10 @@ def temp_era5_frame5():
     if len(fit_data) < 3:
         raise ValueError(
             f"error 507 At least three valid {rolling_rows}-row averages from "
-            f"{x_anf} through {x_end} are required for fitting"
+            f"{x_frame5_min} through {x_frame5_max} are required for fitting"
         )
     # frame5.60 length of data rows
-    fit_x = fit_data["digital_date"] - x_anf
+    fit_x = fit_data["digital_date"] - x_frame5_min
     # frame5.61 quadratic_coefficients
     quadratic_coefficients = np.polyfit(fit_x, fit_data["temp_average"], 2)
     # frame5.65 Find the first upward 2°C crossing after the latest observation.
@@ -470,7 +470,7 @@ def temp_era5_frame5():
         ]
     )
     # frame5.66
-    latest_fit_x = data["digital_date"].iloc[-1] - x_anf
+    latest_fit_x = data["digital_date"].iloc[-1] - x_frame5_min
     # frame5.67
     future_upward_roots = [
         root.real
@@ -482,7 +482,7 @@ def temp_era5_frame5():
     ]
     # frame5.68
     year_pass_2C_quadratic = (
-        float(min(future_upward_roots) + x_anf)
+        float(min(future_upward_roots) + x_frame5_min)
         if future_upward_roots
         else float("nan")
     )
@@ -505,7 +505,7 @@ def temp_era5_frame5():
     ]
     # frame5.74
     year_pass_1C7_quadratic = (
-        float(min(future_upward_roots_1C7) + x_anf)
+        float(min(future_upward_roots_1C7) + x_frame5_min)
         if future_upward_roots_1C7
         else float("nan")
     )
@@ -528,7 +528,7 @@ def temp_era5_frame5():
     ]
     # frame5.80
     year_pass_2C5_quadratic = (
-        float(min(future_upward_roots_2C5) + x_anf)
+        float(min(future_upward_roots_2C5) + x_frame5_min)
         if future_upward_roots_2C5
         else float("nan")
     )
@@ -538,7 +538,7 @@ def temp_era5_frame5():
     linear_year_coefficients = np.array(
         [
             linear_coefficients[0],
-            linear_coefficients[1] - linear_coefficients[0] * x_anf,
+            linear_coefficients[1] - linear_coefficients[0] * x_frame5_min,
         ]
     )
     # frame5.85
@@ -546,15 +546,15 @@ def temp_era5_frame5():
         [
             quadratic_coefficients[0],
             quadratic_coefficients[1]
-            - 2 * quadratic_coefficients[0] * x_anf,
-            quadratic_coefficients[0] * x_anf**2
-            - quadratic_coefficients[1] * x_anf
+            - 2 * quadratic_coefficients[0] * x_frame5_min,
+            quadratic_coefficients[0] * x_frame5_min**2
+            - quadratic_coefficients[1] * x_frame5_min
             + quadratic_coefficients[2],
         ]
     )
     # frame5.87
     linear_crossing_year = (
-        x_anf + (2.0 - linear_coefficients[1]) / linear_coefficients[0]
+        x_frame5_min + (2.0 - linear_coefficients[1]) / linear_coefficients[0]
         if linear_coefficients[0] > 0
         else float("nan")
     )
@@ -594,9 +594,9 @@ def temp_era5_frame5():
     # frame5.106
     output_data["quadratic_fit"] = np.nan
     # frame5.107
-    all_fit_x = data["digital_date"] - x_anf
+    all_fit_x = data["digital_date"] - x_frame5_min
     # frame5.108
-    fit_rows = data["date"] >= pd.Timestamp(year=x_anf, month=1, day=1)
+    fit_rows = data["date"] >= pd.Timestamp(year=x_frame5_min, month=1, day=1)
     # frame5.110
     output_data.loc[fit_rows, "linear_fit"] = np.polyval(
         linear_coefficients, all_fit_x.loc[fit_rows]
@@ -609,7 +609,7 @@ def temp_era5_frame5():
 
     # frame5.115 Extend both fitted curves monthly to the requested end year.
     forecast_dates = pd.date_range(
-        f"{x_anf}-01-01", f"{x_end}-12-01", freq="MS"
+        f"{x_frame5_min}-01-01", f"{x_frame5_max}-12-01", freq="MS"
     )
     # frame5.116 
     forecast_decimal_year = (
@@ -618,7 +618,7 @@ def temp_era5_frame5():
         / np.where(forecast_dates.is_leap_year, 366, 365)
     )
     # frame5.118
-    forecast_x = forecast_decimal_year - x_anf
+    forecast_x = forecast_decimal_year - x_frame5_min
     # frame5.119
     forecast_quadratic_fit = np.polyval(quadratic_coefficients, forecast_x)
     # frame5.120
@@ -632,8 +632,8 @@ def temp_era5_frame5():
     # frame5.123
     plot_data = data.loc[
         data["date"].between(
-            pd.Timestamp(year=x_anf, month=1, day=1),
-            pd.Timestamp(year=x_end, month=12, day=31),
+            pd.Timestamp(year=x_frame5_min, month=1, day=1),
+            pd.Timestamp(year=x_frame5_max, month=12, day=31),
         )
         & data["temp_average"].notna()
     ]
@@ -672,7 +672,7 @@ def temp_era5_frame5():
         color="purple",
         linestyle="--", # dashed
         linewidth=2.5,
-        label=f"Quadratic fit3 since {x_anf}",
+        label=f"Quadratic fit3 since {x_frame5_min}",
     )
     # frame5.133  upper legend  line3 and text for green linear_fit
     ax.plot(
@@ -681,7 +681,7 @@ def temp_era5_frame5():
         color="#228B22",
         linestyle="--",
         linewidth=2.5,
-        label=f"Linear fit1 since {x_anf}",
+        label=f"Linear fit1 since {x_frame5_min}",
     )
 
     # frame5.134  upper legend  line4 and text for orange linear_fit2
@@ -701,7 +701,7 @@ def temp_era5_frame5():
         #f"{quadratic_year_coefficients[1]:+.1f} * year "
         #f"{quadratic_year_coefficients[2]:+.1f} °C\n"
         # f"Quadratic fit   R² = {quadratic_r_squared:.4f}"
-        f"Quadratic fit3 uses all ERA5 data since {x_anf}."
+        f"Quadratic fit3 uses all ERA5 data since {x_frame5_min}."
         f"\n"
         f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
@@ -729,7 +729,7 @@ def temp_era5_frame5():
     linear_formula = (
         #f"T = {linear_year_coefficients[0]:.4f} * year "
         #f"{linear_year_coefficients[1]:+.1f} °C     R² = {linear_r_squared:.4f}\n"
-        f"Linear fit1 uses all ERA5 data since {x_anf}."
+        f"Linear fit1 uses all ERA5 data since {x_frame5_min}."
         f"\n"
         f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
@@ -957,8 +957,8 @@ def temp_era5_frame5():
     ax.set_ylabel("Temperature Anomaly (°C)")
     # frame5.170 
     ax.set_xlim(
-        pd.Timestamp(year=x_anf, month=1, day=1),
-        pd.Timestamp(year=x_end, month=12, day=31),
+        pd.Timestamp(year=x_frame5_min, month=1, day=1),
+        pd.Timestamp(year=x_frame5_max, month=12, day=31),
     )
     # frame5.174 scale the y axis, as declared in config.py
     ax.set_ylim(y_505min, y_505max)
@@ -970,8 +970,8 @@ def temp_era5_frame5():
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     # frame5.200
     year_gridlines = pd.date_range(
-        start=f"{x_anf}-01-01",
-        end=f"{x_end}-01-01",
+        start=f"{x_frame5_min}-01-01",
+        end=f"{x_frame5_max}-01-01",
         freq="5YS",
     )
     # frame5.210
