@@ -1703,7 +1703,7 @@ def temp_500_days_frame6():
     )
 
     # frame6.260 print the averages
-    if print_debug > 8:
+    if print_debug > 28:
        print(f"Last ERA5 data:               {latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C")
        print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
        print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
@@ -1737,7 +1737,7 @@ def temp_500_days_frame6():
                   f"{row2['temperature']:.3f} °C"     
                   f"  Difference: {diff:.3f} °C")
     # frame6.282 print year 2025 to 2026 difference      
-    if print_debug > 8:
+    if print_debug > 28:
          #last_400_days = data.tail(400).copy()
         sum = 0.0 
         for i in range(126, 470):
@@ -1758,8 +1758,8 @@ def temp_500_days_frame6():
                       f" ={row2026['temperature_average_365_days']:.3f}°C ave."
                       f"   sum{sum:.4f}" 
                     ) 
-    sum2= sum/21
-    print(           f"   sum out of 344 days {sum:.4f} every day {sum2:.4f}  "     )
+        sum2= sum/21
+        print(           f"   sum out of 344 days {sum:.4f} every day {sum2:.4f}  "     )
     if print_debug > 8:
        # frame6.290 print year 2024
        print()
@@ -1776,6 +1776,42 @@ def temp_500_days_frame6():
        print(f" {data['temperature_average_365_days'].iloc[31046]:.3f}  2024-12-31  ")  #  = 31411 - 365 = 31046 is 2024-12-31 
        #print(f" {data['temperature_average_365_days'].iloc[30681]:.3f}  2023-12-31  ")  #  = 31411 - 365 = 30681 is 2023-12-31 
     # frame6.300 
+
+    # frame6.310 print the averages
+    if print_debug > 8:
+           print(f"{latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C adding {frame5_offset:.2f}°C to ano_91-20 era5 column:")
+            # print(f"adding {frame5_offset:.2f}°C to ano_91-20 era5 {latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C")
+           print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
+           print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
+           print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
+           print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
+           print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
+
+    # frame6.320 print 
+    if print_debug > 8:
+         #last_400_days = data.tail(400).copy()
+        sum = 0.0 
+        for i in range(126, 470):
+            row2024 = last_400_days.iloc[i]
+            row2026 = last_400_days.iloc[i+730]  # 365*2 = 730
+
+            diff = row2024['temperature'] - row2026['temperature']
+            sum = sum + diff
+            d365 = diff/365
+            print(
+              f"{row2026['date']:%Y-%m-%d}: "
+              f"{row2026['temperature']:.2f}°C   " 
+              f" year24 {row2024['temperature']:.1f}°C "
+              #f"{row2024['date']:%Y-%m-%d} "   
+               f" delta {diff:.3f} = "
+                      #f"   +{d365:.4f}" 
+                      #f" ={row2026['temperature_average_365_days']:.3f}°C ave."
+              f" horse race{sum:.2f}" 
+                    ) 
+        sum2= sum/20
+        print(           f"   sum out of 345 days {sum:.4f} every day {sum2:.4f}  "     )
+
+
     plt.show()
     # frame6.323 save on desktop
     save_png5(fig)
