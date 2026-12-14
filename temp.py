@@ -1182,28 +1182,34 @@ def temp_500_days_frame6():
             "Error_511 ERA5 source must contain at least 365 valid daily records to "
             f"calculate the trailing average; got {len(data)}"
         )
+
+    day_numbers = data["date"].dt.dayofyear.to_numpy(dtype=float)
+    leap_years = data["date"].dt.is_leap_year.to_numpy()
+    after_leap_day = leap_years & (data["date"].dt.month.to_numpy() > 2)
+    leap_days = (
+        leap_years
+        & (data["date"].dt.month.to_numpy() == 2)
+        & (data["date"].dt.day.to_numpy() == 29)
+    )
+    day_numbers[after_leap_day] -= 1
+    day_numbers[leap_days] -= 0.5
+    data["daily_offset"] = daily_temperature_offset(day_numbers)
+    data["temperature"] = data["ano_91-20"] + data["daily_offset"]
     
     ######################################
-    # frame6.20 calculate rolling 365 average
+    # frame6.20 calculate rolling 365 average line 1190
     data["temperature_average_365_days"] = (
-        data["ano_91-20"].rolling(window=365, min_periods=365).mean()
-        + frame5_offset
+        data["temperature"].rolling(window=365, min_periods=365).mean()
     )
 
     ######################################
     # frame6.21 copy last 30 days for statistic
     last_30_days = data.tail(30).copy()
-    last_30_days["temperature"] = (
-        last_30_days["ano_91-20"] + frame5_offset
-    )
 
     ######################################
     # frame6.22 copy last 400 days for statistic
     #last_400_days = data.tail(400).copy()
     last_400_days = data.tail(1200).copy()
-    last_400_days["temperature"] = (
-        last_400_days["ano_91-20"] + frame5_offset
-    )
 
 
     # frame6.24 last date
@@ -1212,12 +1218,12 @@ def temp_500_days_frame6():
     temperature_365_days_ago = last_400_days.loc[
         last_400_days["date"] == date_365_days_ago
     ]
-    temp_last_1_day = data["ano_91-20"].tail(1).mean() + frame5_offset
-    temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
-    temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
-    temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
-    temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
-    temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
+    temp_last_1_day = data["temperature"].tail(1).mean()
+    temp_last_10_days = data["temperature"].tail(10).mean()
+    temp_last_30_days = data["temperature"].tail(30).mean()
+    temp_last_90_days = data["temperature"].tail(90).mean()
+    temp_last_180_days = data["temperature"].tail(180).mean()
+    temp_last_365_days = data["temperature"].tail(365).mean()
 
 
     # frame6.29 plot_start_date
@@ -1386,10 +1392,9 @@ def temp_500_days_frame6():
           )
 
     # frame6.87 latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
-    latest_era5_temp = (
-        data.loc[data["date"].eq(latest_era5_date), "ano_91-20"].iloc[-1]
-        + frame5_offset
-    )
+    latest_era5_temp = data.loc[
+        data["date"].eq(latest_era5_date), "temperature"
+    ].iloc[-1]
     # frame6.88  365-day average temperature
     latest_365_day_average = plot_data.loc[
         plot_data["date"].eq(latest_era5_date),
@@ -1779,8 +1784,7 @@ def temp_500_days_frame6():
 
     # frame6.310 print the averages
     if print_debug > 8:
-           print(f"{latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C adding {frame5_offset:.2f}°C to ano_91-20 era5 column:")
-            # print(f"adding {frame5_offset:.2f}°C to ano_91-20 era5 {latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C")
+           print(f"{latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C including the daily ERA5 offset:")
            print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
            print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
            print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
