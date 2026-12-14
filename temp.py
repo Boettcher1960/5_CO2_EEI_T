@@ -1412,20 +1412,20 @@ def temp_500_days_frame6():
     c602="black"
     temp_diff = 1.6 - latest_365_day_average
     box1 = (
-        f"James Hansen forecast was correct:"
-        f"\n"
-        f"“2026 will be the warmest year.” "
-        f"\n"     
+        #f"James Hansen forecast was correct:"
+        #f"\n"
+        f"2026 is GISS and era5 warmest year."
+        #f"\n"     
         f"\n"     
         f"EEI and ocean heat are driving the temperature."
         f"\n"
-        f"ECS is 4.8°C , the warming for doubling of CO2."
+        f"ECS is 4.5°C , the warming for doubling of CO2."
         #f"\n"
     )
     # frame6.114 red box for overview
     ax.text(
-        0.25,  # x   0....1 right
-        0.97,  # y   0....1 top
+        0.27,  # x   0....1 right
+        0.95,  # y   0....1 top
         box1,
         transform=ax.transAxes,
         ha="left",
@@ -1459,10 +1459,10 @@ def temp_500_days_frame6():
         f"The red curve below is the 365-day moving average."
     )
     # frame6.114 red box for overview
-    if plot_box < 6:
+    if plot_box < 16:
        ax.text(
-        0.14,  # x   0....1 right
-        0.67,  # y   0....1 top
+        0.18,  # x   0....1 right
+        0.76,  # y   0....1 top
         red_box,
         transform=ax.transAxes,
         ha="left",
@@ -1480,21 +1480,21 @@ def temp_500_days_frame6():
     ##########################################
     # frame6.120 green box for linear_formula
     linear_formula = (
-        f"Linear fit R² = {linear_r_squared:.4f} see green dotted curve"
-        f"\n"
-        f"T = {linear_coefficients[0]:+.6f} × d "
-        f"{linear_coefficients[1]:+.6f} °C"
-        f"\n"
-        f"d = days since {latest_era5_date:%Y-%m-%d}"
-        f"\n"
+        #f"Linear fit R² = {linear_r_squared:.4f} see green dotted curve"
+        #f"\n"
+        #f"T = {linear_coefficients[0]:+.6f} × d "
+        #f"{linear_coefficients[1]:+.6f} °C"
+        #f"\n"
+        #f"d = days since {latest_era5_date:%Y-%m-%d}"
+        #f"\n"
         f"{temp504_2027_linear:.3f} °C"
         f" is the linear forecast {target_date:%Y-%m-%d} "
     )
     # frame6.124 green box for linear_formula
-    if plot_box < 5:
+    if plot_box < 15:
        ax.text(
-        0.2,
-        0.5,
+        0.79,   # x   0....1 right
+        0.96,   # y
         linear_formula,
         transform=ax.transAxes,
         va="top",
@@ -1576,7 +1576,7 @@ def temp_500_days_frame6():
               y_601min ,  # (y_601min + y_601max) / 2,
           ),
           xycoords="data",
-          xytext=(0.92, 0.20),
+          xytext=(0.76, 0.20),
           textcoords="axes fraction",
           ha="left", #  ha="center"
           va="center",
@@ -1590,9 +1590,9 @@ def temp_500_days_frame6():
           zorder=15,
       )
 
-##########################################
+    ##########################################
     # frame6.142 texbox pointing to last year 2025-12-07
-    row = last_400_days.iloc[34]
+    row = last_400_days.iloc[834]
     #         f"{row['date']:%Y-%m-%d}: "
     #         f"{row['temperature']:.3f} °C           {i}:  last year"  )
     date143 = f"{row['date']:%Y-%m-%d}"
@@ -1605,7 +1605,7 @@ def temp_500_days_frame6():
               y_601min ,  # (y_601min + y_601max) / 2,
           ),
           xycoords="data",
-          xytext=(0.02, 0.20),
+          xytext=(0.04, 0.20),
           textcoords="axes fraction",
           ha="left", #  ha="center"
           va="center",
