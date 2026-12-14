@@ -1824,6 +1824,18 @@ def temp_500_days_frame6():
 
 
 ###########################################################################
+# frame7: daily_temperature_offset instead of adding constant 0.88°C 
+###########################################################################
+def daily_temperature_offset(n):
+    """Return the seasonal daily offset for non-leap calendar day numbers."""
+    day_number = np.asarray(n, dtype=float)
+    return (
+        0.88
+        + 0.05 * np.sin(2 * np.pi * (day_number - 0.5) / 365.0)
+        + 0.07 * np.cos(2 * np.pi * (day_number - 0.5) / 365.0)
+    )
+
+###########################################################################
 # frame7: compare daily ERA5 temperatures by calendar day
 ###########################################################################
 def temp_era5_frame7():
@@ -1852,7 +1864,6 @@ def temp_era5_frame7():
         .sort_values("date")
         .drop_duplicates(subset="date", keep="last")
     )
-    data["temperature"] = data["ano_91-20"] + frame5_offset
     data["year"] = data["date"].dt.year
 
     fig, ax = plt.subplots(figsize=(13, 7))
@@ -1880,6 +1891,10 @@ def temp_era5_frame7():
             },
             errors="raise",
         )
+        daily_offsets = daily_temperature_offset(
+            year_data["calendar_date"].dt.dayofyear
+        )
+        year_data["temperature"] = year_data["ano_91-20"] + daily_offsets
         year_series[year] = year_data.loc[
             :, ["calendar_date", "temperature"]
         ].rename(columns={"temperature": f"temperature_{year}"})

@@ -1711,8 +1711,17 @@ scale the sum from -5 to 35
            
 
 modify
-temp_era5_frame7
-color light bue the area between 2024 and 2026 curves where 2026 is below 2024
-color light red the area between 2024 and 2026 curves where 2026 is
+temp_era5_frame7()
+instead of a constant offset
+# frame7.100 add 0.88°C     
+data["temperature"] = data["ano_91-20"] + frame5_offset
+make a new function for the daily offset
+daily_offsets = (
+       0.88
+       + 0.05 * np.sin(2 * np.pi * (n - 0.5) / 365.0)
+      + 0.07 * np.cos(2 * np.pi * (n - 0.5) / 365.0)    )
+data["temperature"] = data["ano_91-20"] + daily_offsets
+
+
 
 """
