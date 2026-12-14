@@ -1834,18 +1834,6 @@ def temp_500_days_frame6():
 
 
 ###########################################################################
-# frame7: daily_temperature_offset instead of adding constant 0.88°C 
-###########################################################################
-def daily_temperature_offset(n):
-    """Return the seasonal daily offset for non-leap calendar day numbers."""
-    day_number = np.asarray(n, dtype=float)
-    return (
-        0.88
-        + 0.05 * np.sin(2 * np.pi * (day_number - 0.5) / 365.0)
-        + 0.07 * np.cos(2 * np.pi * (day_number - 0.5) / 365.0)
-    )
-
-###########################################################################
 # frame7: compare daily ERA5 temperatures by calendar day
 ###########################################################################
 def temp_era5_frame7():

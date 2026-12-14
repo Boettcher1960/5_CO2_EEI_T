@@ -5,6 +5,17 @@ import numpy as np
 print_debug_DP = 10 # global variable print_debug = 10
 from config import *
 
+
+def daily_temperature_offset(n):
+    """Return the seasonal daily offset for non-leap calendar day numbers."""
+    day_number = np.asarray(n, dtype=float)
+    return (
+        0.88
+        + 0.05 * np.sin(2 * np.pi * (day_number - 0.5) / 365.0)
+        + 0.07 * np.cos(2 * np.pi * (day_number - 0.5) / 365.0)
+    )
+
+
 # part 62.b  line 12 convert download.txt to CERES.csv (no averaging) convert_ceres_to_csv(input_file, output_file)
 # part 62.c  CERES.csv (perform averaging) create_running_average(input_csv, output_csv, 
 # part 62.e  line 82 CERES.csv (add averaging column to plotable-csv)
@@ -498,6 +509,14 @@ def data_processing_create68_running_average(input_csv,  # 'work/_68_era5_daily_
     if min_periods is None:
         min_periods = window_months
 
+    day_numbers = df["date"].dt.dayofyear.to_numpy(dtype=float)
+    leap_years = df["date"].dt.is_leap_year.to_numpy()
+    months = df["date"].dt.month.to_numpy()
+    days = df["date"].dt.day.to_numpy()
+    day_numbers[leap_years & (months > 2)] -= 1
+    day_numbers[leap_years & (months == 2) & (days == 29)] -= 0.5
+    daily_offsets = daily_temperature_offset(day_numbers)
+
     # part 68.20 months into days 
     # window_months = window_months * 30
     # if window_months == 12:
@@ -506,13 +525,12 @@ def data_processing_create68_running_average(input_csv,  # 'work/_68_era5_daily_
     #    window_months = 730 # 1 year running average
     # else:
     #   window_months = 1461 # 4 year running average
-
-     # part 68.21 mean value (read column )(store in df)
-    df[column_average] = df[column_read].rolling(
+    # part 68.21 average daily temperatures after applying the seasonal offset
+    df[column_average] = (df[column_read] + daily_offsets).rolling(
         window=window_months, 
         center=center,
         min_periods=min_periods
-    ).mean() + frame5_offset                #  ).mean() + 0.88
+    ).mean()
 
 
     # part 68.22 Convert the column to datetime objects not needed as 
@@ -561,6 +579,5 @@ def load_co2_mauna_loa(x_frame1_min, x_frame1_max): # 22.2 define the mauna loa 
     df = pd.DataFrame({"year": years, "co2_ppm": co2_values})
     df = df[(df['year'] >= x_frame1_min) & (df['year'] <= x_frame1_max)]
     return df
-
 
 

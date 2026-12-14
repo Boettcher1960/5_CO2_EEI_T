@@ -2104,8 +2104,21 @@ thomasboettcher@MacBookAir 5_CO2_EEI_T %
     )
 
 
+###########################################################################
+# frame7: daily_temperature_offset instead of adding constant 0.88°C 
+###########################################################################
+def daily_temperature_offset(n):
+    day_number = np.asarray(n, dtype=float)
+    return (
+        0.88
+        + 0.05 * np.sin(2 * np.pi * (day_number - 0.5) / 365.0)
+        + 0.07 * np.cos(2 * np.pi * (day_number - 0.5) / 365.0)
+    )
+
+    
+
 modify
-temp_era5_frame5()
+data_processing_create68_running_average()
 and use
 daily_temperature_offset(n)
 instead of frame5_offset
