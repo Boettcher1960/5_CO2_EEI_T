@@ -1791,7 +1791,7 @@ def temp_500_days_frame6():
     )
 
     # frame6.260 print the averages
-    if print_debug > 8:
+    if print_debug > 18:
        print(f"Last ERA5 data:               {latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C")
        print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
        print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
@@ -1866,7 +1866,7 @@ def temp_500_days_frame6():
     # frame6.300 
 
     # frame6.310 print the averages
-    if print_debug > 18:
+    if print_debug > 8:
            print(f"{latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C including the daily ERA5 offset:")
            print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
            print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
@@ -1875,30 +1875,31 @@ def temp_500_days_frame6():
            print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
 
     # frame6.320 print 
-    if print_debug > 18:
+    if print_debug > 8:
          #last_400_days = data.tail(400).copy()
         sum = 0.0 
-        for i in range(126, 470):
+        for i in range(440, 470): # range(126, 470)
             row2024 = last_400_days.iloc[i]
             row2026 = last_400_days.iloc[i+730]  # 365*2 = 730
 
-            diff = row2024['temperature'] - row2026['temperature']
+            diff = row2026['temperature'] - row2024['temperature']
             sum = sum + diff
             d365 = (sum*1000)/365
             print(
               f"{row2026['date']:%Y-%m-%d}: "
-              f"{row2026['temperature']:.2f}°C   " 
-              f" year24 {row2024['temperature']:.1f}°C "
-              #f"{row2024['date']:%Y-%m-%d} "   
-               f" delta {diff:.3f}, "
+              f"{row2026['temperature']:.2f}°C" 
+              # 
+              f"    {row2024['date']:%Y-%m-%d} "   
+              f"{row2024['temperature']:.1f}°C "
+               f" difference {diff:.2f}, "
                       #f"   +{d365:.4f}" 
                       #f" ={row2026['temperature_average_365_days']:.3f}°C ave."
               # f" year 2024 leads {sum:.2f} {d365:.4f} mK" 
-              f" summed={sum:.2f} " 
-              f" {d365:.4f} mK" 
+              #f" summed={sum:.2f} " 
+              #f" {d365:.4f} mK" 
                     ) 
-        sum2= sum/20
-        print(           f"   sum out of 345 days {sum:.4f} every day {sum2:.4f}  "     )
+        # sum2= sum/19
+        # print(           f"   sum out of 345 days {sum:.4f} every day {sum2:.4f}  "     )
 
 
     plt.show()
