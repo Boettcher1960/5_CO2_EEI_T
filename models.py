@@ -2105,7 +2105,7 @@ thomasboettcher@MacBookAir 5_CO2_EEI_T %
 
 
 modify
-temp_500_days_frame6()
+temp_era5_frame5()
 and use
 daily_temperature_offset(n)
 instead of frame5_offset

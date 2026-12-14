@@ -1,5 +1,5 @@
 # main.py
-v = "5R25" # frame6 with daily_temperature_offset(n)
+v = "5R26" # frame5 with daily_temperature_offset(n)
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

@@ -347,34 +347,40 @@ def temp_era5_frame5():
     # frame5.25 error 503
     if data.empty:
         raise ValueError("error 503 ERA5 source contains no valid daily temperature records")
+
+    day_numbers = data["date"].dt.dayofyear.to_numpy(dtype=float)
+    leap_years = data["date"].dt.is_leap_year.to_numpy()
+    months = data["date"].dt.month.to_numpy()
+    days = data["date"].dt.day.to_numpy()
+    day_numbers[leap_years & (months > 2)] -= 1
+    day_numbers[leap_years & (months == 2) & (days == 29)] -= 0.5
+    data["daily_offset"] = daily_temperature_offset(day_numbers)
+    data["temperature"] = data["ano_91-20"] + data["daily_offset"]
     
     # frame5.26 interface the lastest date
     latest_era5_date = data["date"].max()
     # temp_last_1_day = data["date"].max()
-    # frame5.27 interface the lastest temperature value frame5_offset = 0.91
-    latest_era5_temp = data["ano_91-20"].iloc[-1] + frame5_offset
+    # frame5.27 interface the latest temperature value
+    latest_era5_temp = data["temperature"].iloc[-1]
     last_14_days = data.tail(14).copy()
-    last_14_days["temperature"] = (
-        last_14_days["ano_91-20"] + frame5_offset
-    )
-    temp_last_10_days = data["ano_91-20"].tail(10).mean() + frame5_offset
-    temp_last_30_days = data["ano_91-20"].tail(30).mean() + frame5_offset
-    temp_last_90_days = data["ano_91-20"].tail(90).mean() + frame5_offset
-    temp_last_180_days = data["ano_91-20"].tail(180).mean() + frame5_offset
-    temp_last_365_days = data["ano_91-20"].tail(365).mean() + frame5_offset
+    temp_last_10_days = data["temperature"].tail(10).mean()
+    temp_last_30_days = data["temperature"].tail(30).mean()
+    temp_last_90_days = data["temperature"].tail(90).mean()
+    temp_last_180_days = data["temperature"].tail(180).mean()
+    temp_last_365_days = data["temperature"].tail(365).mean()
     # frame5.28 leap year has 366 days
     days_in_year = np.where(data["date"].dt.is_leap_year, 366, 365)
     # frame5.29 digital year
     data["digital_date"] = (
         data["date"].dt.year + data["date"].dt.dayofyear / days_in_year
     )
-    # frame5.30 Calculate the backward rolling average 
-    # frame5.31 source column is  "ano_91-20" the 1991 to 2020 value
+    # frame5.30 Calculate the backward rolling average
+    # frame5.31 use daily temperatures with the seasonal offset applied
     # frame5.32 result is stored in column T_average
-    data["T_average"] = data["ano_91-20"].rolling(  
+    data["T_average"] = data["temperature"].rolling(
         window=rolling_rows, # 4 years rolling average
         min_periods=rolling_rows,
-    ).mean() + frame5_offset # add 0.91°C to 1991 to 2020 value
+    ).mean()
     # frame5.33 copy column "T_average" to column "T_average" 
     data["temp_average"] = data["T_average"]
     if (
