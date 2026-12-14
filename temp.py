@@ -1797,16 +1797,18 @@ def temp_500_days_frame6():
 
             diff = row2024['temperature'] - row2026['temperature']
             sum = sum + diff
-            d365 = diff/365
+            d365 = (sum*1000)/365
             print(
               f"{row2026['date']:%Y-%m-%d}: "
               f"{row2026['temperature']:.2f}°C   " 
               f" year24 {row2024['temperature']:.1f}°C "
               #f"{row2024['date']:%Y-%m-%d} "   
-               f" delta {diff:.3f} = "
+               f" delta {diff:.3f}, "
                       #f"   +{d365:.4f}" 
                       #f" ={row2026['temperature_average_365_days']:.3f}°C ave."
-              f" horse race{sum:.2f}" 
+              # f" year 2024 leads {sum:.2f} {d365:.4f} mK" 
+              f" summed={sum:.2f} " 
+              f" {d365:.4f} mK" 
                     ) 
         sum2= sum/20
         print(           f"   sum out of 345 days {sum:.4f} every day {sum2:.4f}  "     )
@@ -1972,3 +1974,113 @@ def temp_era5_frame7():
 
     plt.show()
     plt.close(fig)
+
+
+def generate_copernicus_daily_offsets(output_csv="copernicus_era5_daily_offsets_1850_1900.csv"):
+    """
+    Erzeugt die täglichen ERA5-Offsets (1991-2020 -> 1850-1900) nach C3S-Fourier-Formel
+    für ein 365-Tage-Jahr sowie den 29. Februar und speichert sie als CSV.
+    """
+    # 1. Reguläres 365-Tage-Jahr (Referenzjahr 2023 ohne Schalttag)
+    dates_365 = pd.date_range("2023-01-01", "2023-12-31", freq="D")
+    n = np.arange(1, 366)
+    
+    # Offizielle C3S Fourier-Anpassung (1. Harmonische)
+    offsets = (
+        0.88
+        + 0.05 * np.sin(2 * np.pi * (n - 0.5) / 365.0)
+        + 0.07 * np.cos(2 * np.pi * (n - 0.5) / 365.0)
+    )
+    
+    df_365 = pd.DataFrame({
+        "day_of_year_365": n,
+        "month": dates_365.month,
+        "day": dates_365.day,
+        "month_day": dates_365.strftime("%m-%d"),
+        "offset_c": np.round(offsets, 4)
+    })
+    
+    # 2. 29. Februar als Mittelwert aus 28. Feb (n=59) und 1. März (n=60) ergänzen
+    feb28_val = df_365.loc[df_365["month_day"] == "02-28", "offset_c"].values[0]
+    mar01_val = df_365.loc[df_365["month_day"] == "03-01", "offset_c"].values[0]
+    
+    feb29_row = pd.DataFrame({
+        "day_of_year_365": [np.nan],
+        "month": [2],
+        "day": [29],
+        "month_day": ["02-29"],
+        "offset_c": [round((feb28_val + mar01_val) / 2.0, 4)]
+    })
+    
+    df_full = pd.concat([df_365, feb29_row], ignore_index=True)
+    df_full = df_full.sort_values(["month", "day"]).reset_index(drop=True)
+    
+    df_full.to_csv(output_csv, index=False)
+    print(f"CSV erfolgreich gespeichert: {output_csv} ({len(df_full)} Einträge)")
+    return df_full
+
+
+def generate_copernicus_daily_offsets(output_csv="copernicus_era5_daily_offsets_1850_1900.csv"):
+    """
+    Erzeugt die täglichen ERA5-Offsets (1991-2020 -> 1850-1900) nach C3S-Fourier-Formel
+    für ein 365-Tage-Jahr sowie den 29. Februar und speichert sie als CSV.
+    """
+    # 1. Reguläres 365-Tage-Jahr (Referenzjahr 2023 ohne Schalttag)
+    dates_365 = pd.date_range("2023-01-01", "2023-12-31", freq="D")
+    n = np.arange(1, 366)
+    
+    # Offizielle C3S Fourier-Anpassung (1. Harmonische)
+    offsets = (
+        0.88
+        + 0.05 * np.sin(2 * np.pi * (n - 0.5) / 365.0)
+        + 0.07 * np.cos(2 * np.pi * (n - 0.5) / 365.0)
+    )
+    df_365 = pd.DataFrame({
+        "day_of_year_365": n,
+        "month": dates_365.month,
+        "day": dates_365.day,
+        "month_day": dates_365.strftime("%m-%d"),
+        "offset_c": np.round(offsets, 4)
+    })
+    
+    # 2. 29. Februar als Mittelwert aus 28. Feb (n=59) und 1. März (n=60) ergänzen
+    feb28_val = df_365.loc[df_365["month_day"] == "02-28", "offset_c"].values[0]
+    mar01_val = df_365.loc[df_365["month_day"] == "03-01", "offset_c"].values[0]
+    
+    feb29_row = pd.DataFrame({
+        "day_of_year_365": [np.nan],
+        "month": [2],
+        "day": [29],
+        "month_day": ["02-29"],
+        "offset_c": [round((feb28_val + mar01_val) / 2.0, 4)]
+    })
+    
+    df_full = pd.concat([df_365, feb29_row], ignore_index=True)
+    df_full = df_full.sort_values(["month", "day"]).reset_index(drop=True)
+    df_full.to_csv(output_csv, index=False)
+    print(f"CSV erfolgreich gespeichert: {output_csv} ({len(df_full)} Einträge)")
+    return df_full
+
+
+def convert_era5_to_preindustrial(era5_csv, 
+                                  date_col="date", 
+                                  anomaly_col="anomaly_1991_2020", 
+                                  output_csv="era5_1850_1900.csv"):
+    """
+    Rechnet eine bestehende ERA5-CSV (Anomalien relativ zu 1991-2020)
+    tagesgenau auf die Referenzperiode 1850-1900 um.
+    """
+    offsets_df = generate_copernicus_daily_offsets()
+    offset_map = dict(zip(offsets_df["month_day"], offsets_df["offset_c"]))
+
+    df = pd.read_csv(era5_csv)
+    df[date_col] = pd.to_datetime(df[date_col])
+    df["month_day"] = df[date_col].dt.strftime("%m-%d")
+    
+    # Offset zuordnen und auf die 1991-2020-Anomalie addieren
+    df["offset_1850_1900"] = df["month_day"].map(offset_map)
+    df["anomaly_1850_1900"] = (df[anomaly_col] + df["offset_1850_1900"]).round(3)
+    
+    df.drop(columns=["month_day"]).to_csv(output_csv, index=False)
+    print(f"Umrechnung abgeschlossen: {output_csv}")
+    return df

@@ -771,6 +771,34 @@ def T_model76(t):
 #  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
 #        https://earthkit.ecmwf.int/
 #
+# https://medium.com/@schrapff.ant/global-warming-levels-explained-with-data-code-0322f9f8fdb3
+# # Load GMST data
+# df = pd.read_csv("gmst_annual.csv")
+# Ensure clean ordering
+# df = df.sort_values(["scenario", "year"]).reset_index(drop=True)
+# 1. Compute the 1850–1900 baseline average
+# baseline = df.loc[df["year"].between(1850, 1900), "gmst_C"].mean()
+# 2. Apply the 20-year centred rolling mean per scenario
+# df["gmst_20yr"] = (
+#    df.groupby("scenario")["gmst_C"]
+#      .transform(lambda x: x.rolling(window=20, center=True, min_periods=20).mean())
+#)
+# 3. Subtract the 1850–1900 baseline
+# df["gmst_20yr_anomaly"] = df["gmst_20yr"] - baseline
+#
+# • copernicus_monthly_offset_C: Der offizielle monatliche Offset von Copernicus (von 0,80 °C im Juli/August bis 0,96 °C im Januar/Februar).
+# • daily_interpolated_offset_C: Ein über die Monatsmitten hinweg geglätteter Tages-Offset 
+#       ohne harte Stufensprünge an den Monatswechseln 
+#       (inklusive Mittelwertbildung am 29. Februar gemäß Copernicus-Methodik).
+# • copernicus_annual_offset_C: Der konstante Jahres-Offset (0,88 °C) als Vergleichswert.
+#
+
+#
+# https://github.com/tsjuri/earthindicators/blob/main/data/era5_live_tail.txt
+# https://github.com/tsjuri/earthindicators/blob/main/scripts/build_era5.py
+# https://github.com/tsjuri/earthindicators/blob/main/data/era5_t2_global_daily.csv
+# https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+#
 # 2026.10.20 works with play68_ERA = 1095 # 1461, 1095, 720, 365, 24  
 # 2026.10.31 works with play68_ERA = 1461 and line5_play = 68
 # 2026.11.01 works with play68_ERA = 1461 and line5_play = 68
@@ -1251,6 +1279,48 @@ def frame3_lin():
 # with frame5_offset = 0.88 the year 2024 value is correct. 2024-12-31 value is +0.72ºC +0.88 = 1.60ºC
 
 """
+
+
+
+month,month_name,era5_applied_offset_c,three_dataset_mean_c
+1,January,0.92,0.91
+2,February,0.95,0.95
+3,March,0.96,0.98
+4,April,0.93,0.94
+5,May,0.88,0.88
+6,June,0.83,0.83
+7,July,0.80,0.80
+8,August,0.80,0.80
+9,September,0.83,0.82
+10,October,0.86,0.86
+11,November,0.89,0.90
+12,December,0.91,0.92
+
+
+• copernicus_monthly_offset_C: Der offizielle monatliche Offset von Copernicus (
+        von 0,80 °C im Juli/August bis 0,96 °C im Januar/Februar).
+• daily_interpolated_offset_C: Ein über die Monatsmitten hinweg geglätteter Tages-Offset ohne harte Stufensprünge an den Monatswechseln (inklusive Mittelwertbildung am 29. Februar gemäß Copernicus-Methodik).
+• copernicus_annual_offset_C: Der konstante Jahres-Offset (0,88 °C) als Vergleichswert.
+
+import pandas as pd
+
+era5 = pd.read_csv("era5_daily_1991_2020.csv", comment="#")
+offsets = pd.read_csv("copernicus_era5_seasonal_offsets_1850_1900.csv")
+
+era5["Date"] = pd.to_datetime(era5.iloc[:, 0])
+era5["month_day"] = era5["Date"].dt.strftime("%m-%d")
+
+merged = era5.merge(offsets, on="month_day", how="left")
+merged["Anomaly_1850_1900_seasonal"] = (merged["Anomaly"] + merged["daily_interpolated_offset_C"]).round(4)
+
+merged.to_csv("era5_daily_1850_1900_final.csv", index=False)
+
+
+
+
+
+
+
 
 The ocean stores 90% of Energy entering the earth system.
 The Ocean Heating Rate for the last 150 years is assessed.
