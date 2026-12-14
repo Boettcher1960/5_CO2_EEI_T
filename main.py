@@ -1,5 +1,5 @@
 # main.py
-v = "5R32" # data_processing_create68_running_average() with daily_temperature_offset(n)
+v = "5R33" # frame6_days_linear_fit = 33
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

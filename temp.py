@@ -1351,7 +1351,7 @@ def temp_500_days_frame6():
     ########
     # frame6.90 a pink band for first days in 2027
     ax.axvspan(
-        pd.Timestamp("2026-12-13"),
+        pd.Timestamp("2026-12-15"),
         pd.Timestamp("2027-01-01"),
         color="pink",
         alpha=0.25,
@@ -1364,7 +1364,7 @@ def temp_500_days_frame6():
         plot_data["date"],
         plot_data["temperature_average_365_days"],
         color=c601,
-        linewidth=2,
+        linewidth=3,
         label="ERA5 trailing 365-day average",
     )
 
@@ -1531,7 +1531,7 @@ def temp_500_days_frame6():
             linear_formula,
             xy=(
                 pd.Timestamp("2027-01-01"),
-                1.60 ,  # y
+                temp504_2027_linear ,  # y
             ),
             xycoords="data",
             xytext=(0.5, 0.87),
@@ -1626,7 +1626,7 @@ def temp_500_days_frame6():
         "will 1.6°C\nbe reached\nend of 2026\n         ?",
         xy=(
             pd.Timestamp("2027-01-01"),
-            1.6 ,  # (y_601min + y_601max) / 2,
+            temp504_2027_quadratic ,  # (y_601min + y_601max) / 2,
         ),
         xycoords="data",
         xytext=(0.88, 0.60),
