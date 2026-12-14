@@ -5,7 +5,11 @@ import numpy as np
 print_debug_DP = 10 # global variable print_debug = 10
 from config import *
 
-
+###########################################################################
+# daily_temperature_offset() instead of adding constant 0.88°C 
+###########################################################################
+# 
+#
 def daily_temperature_offset(n):
     """Return the seasonal daily offset for non-leap calendar day numbers."""
     day_number = np.asarray(n, dtype=float)

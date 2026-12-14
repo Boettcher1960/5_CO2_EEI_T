@@ -766,25 +766,10 @@ def T_model76(t):
 # 68.44 plotting.py line 1044 plot era_68 data
 #
 #  https://pulse.climate.copernicus.eu/
-#  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
-#  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
 #  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
 #        https://earthkit.ecmwf.int/
 #
 # https://medium.com/@schrapff.ant/global-warming-levels-explained-with-data-code-0322f9f8fdb3
-# # Load GMST data
-# df = pd.read_csv("gmst_annual.csv")
-# Ensure clean ordering
-# df = df.sort_values(["scenario", "year"]).reset_index(drop=True)
-# 1. Compute the 1850–1900 baseline average
-# baseline = df.loc[df["year"].between(1850, 1900), "gmst_C"].mean()
-# 2. Apply the 20-year centred rolling mean per scenario
-# df["gmst_20yr"] = (
-#    df.groupby("scenario")["gmst_C"]
-#      .transform(lambda x: x.rolling(window=20, center=True, min_periods=20).mean())
-#)
-# 3. Subtract the 1850–1900 baseline
-# df["gmst_20yr_anomaly"] = df["gmst_20yr"] - baseline
 #
 # • copernicus_monthly_offset_C: Der offizielle monatliche Offset von Copernicus (von 0,80 °C im Juli/August bis 0,96 °C im Januar/Februar).
 # • daily_interpolated_offset_C: Ein über die Monatsmitten hinweg geglätteter Tages-Offset 
@@ -792,12 +777,20 @@ def T_model76(t):
 #       (inklusive Mittelwertbildung am 29. Februar gemäß Copernicus-Methodik).
 # • copernicus_annual_offset_C: Der konstante Jahres-Offset (0,88 °C) als Vergleichswert.
 #
-
+###########################################################################
+# data_processing daily_temperature_offset instead of adding constant 0.88°C 
+###########################################################################
+# def daily_temperature_offset(n):
+#    day_number = np.asarray(n, dtype=float)
+#    return (
+#        0.88
+#        + 0.05 * np.sin(2 * np.pi * (day_number - 0.5) / 365.0)
+#        + 0.07 * np.cos(2 * np.pi * (day_number - 0.5) / 365.0)    )
 #
-# https://github.com/tsjuri/earthindicators/blob/main/data/era5_live_tail.txt
-# https://github.com/tsjuri/earthindicators/blob/main/scripts/build_era5.py
 # https://github.com/tsjuri/earthindicators/blob/main/data/era5_t2_global_daily.csv
 # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+#
+#
 #
 # 2026.10.20 works with play68_ERA = 1095 # 1461, 1095, 720, 365, 24  
 # 2026.10.31 works with play68_ERA = 1461 and line5_play = 68
