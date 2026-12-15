@@ -1,5 +1,5 @@
 # main.py
-v = "5R33" # frame6_days_linear_fit = 33
+v = "5R35" # frame6_days_linear_fit = 33
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26

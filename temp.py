@@ -1785,34 +1785,11 @@ def temp_500_days_frame6():
 
     # frame6.250 
     print(
-        f"ERA5 source date: {latest_era5_date:%Y-%m-%d}; "
+        f"latest ERA5 date: {latest_era5_date:%Y-%m-%d}; "
         f"Average temperature of the last 365 days: "
-        f"{latest_365_day_average:.3f} °C"
+        f"{latest_365_day_average:.3f} °C  frame6"
     )
-
-    # frame6.260 print the averages
-    if print_debug > 18:
-       print(f"Last ERA5 data:               {latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C")
-       print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
-       print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
-       print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
-       print(f"Average temperature of the last 180 days: {temp_last_180_days:.3f} °C")
-       print(f"Average temperature of the last 365 days: {temp_last_365_days:.3f} °C")
-    # frame6.270 print some dates
-    if print_debug > 18:
-       print("Temperatures for the last 30 days:")
-       for i in range(27, 30):
-           row = last_30_days.iloc[i]
-           print(f"{row['date']:%Y-%m-%d}: {row['temperature']:.3f} °C")
-       if temperature_365_days_ago.empty:
-           print(
-               f"Temperature 365 days ago ({date_365_days_ago:%Y-%m-%d}) "
-               "is unavailable."       )
-       else:
-           row = temperature_365_days_ago.iloc[0]
-           print(
-               f"Temperature 365 days ago ({row['date']:%Y-%m-%d}): "
-               f"{row['temperature']:.3f} °C"    )
+    
     # frame6.280 print year 2025 to 2026 difference
     if print_debug > 18:
        for i in range(9, 35):
@@ -1824,30 +1801,7 @@ def temp_500_days_frame6():
                   f" {row2['date']:%Y-%m-%d}: "
                   f"{row2['temperature']:.3f} °C"     
                   f"  Difference: {diff:.3f} °C")
-    # frame6.282 print year 2025 to 2026 difference      
-    if print_debug > 28:
-         #last_400_days = data.tail(400).copy()
-        sum = 0.0 
-        for i in range(126, 470):
-            row2024 = last_400_days.iloc[i]
-            row2025 = last_400_days.iloc[i]
-            row2026 = last_400_days.iloc[i+730]  # 365*2 = 730
-
-            diff = row2026['temperature'] - row2024['temperature']
-            sum = sum + diff
-            d365 = diff/365
-            print(
-                      f"{row2024['date']:%Y-%m-%d}: "   
-                      f"{row2024['temperature']:.1f}°C "
-                      f"  {row2026['date']:%Y-%m-%d}: "
-                      f"{row2026['temperature']:.2f}°C" 
-                      f"   d{diff:.4f}"
-                      #f"   +{d365:.4f}" 
-                      f" ={row2026['temperature_average_365_days']:.3f}°C ave."
-                      f"   sum{sum:.4f}" 
-                    ) 
-        sum2= sum/21
-        print(           f"   sum out of 344 days {sum:.4f} every day {sum2:.4f}  "     )
+    
     if print_debug > 18:
        # frame6.290 print year 2024
        print()
@@ -1867,7 +1821,8 @@ def temp_500_days_frame6():
 
     # frame6.310 print the averages
     if print_debug > 8:
-           print(f"{latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C including the daily ERA5 offset:")
+           print("                             frame6.310   ")
+           print(f"{latest_era5_date:%Y-%m-%d}: {temp_last_1_day:.3f} °C latest era5 daily value.")
            print(f"Average temperature of the last  10 days: {temp_last_10_days:.3f} °C")
            print(f"Average temperature of the last  30 days: {temp_last_30_days:.3f} °C")
            print(f"Average temperature of the last  90 days: {temp_last_90_days:.3f} °C")
@@ -1885,7 +1840,8 @@ def temp_500_days_frame6():
             diff = row2026['temperature'] - row2024['temperature']
             sum = sum + diff
             d365 = (sum*1000)/365
-            print(
+            if i > 462:
+              print(
               f"{row2026['date']:%Y-%m-%d}: "
               f"{row2026['temperature']:.2f}°C" 
               # 
@@ -1900,7 +1856,39 @@ def temp_500_days_frame6():
                     ) 
         # sum2= sum/19
         # print(           f"   sum out of 345 days {sum:.4f} every day {sum2:.4f}  "     )
+    # frame6.330 print 
+    if print_debug > 8:
+         #last_400_days = data.tail(400).copy()
+        print()
+        print("                             frame6.330   ")
+        sum = 0.0 
+        # 123 on 2026-12-13     122 on 2026-12-14   
+        for i in range(123, 470): # range(126, 470) on 2026-12-10  
+            row2024 = last_400_days.iloc[i]
+            row2026 = last_400_days.iloc[i+730]  # 365*2 = 730
 
+            diff = row2026['temperature'] - row2024['temperature']
+            sum = sum + diff
+            d365 = (sum*1000)/365
+            if i < 128 or i > 462:
+              print(
+              f"{row2026['date']:%Y-%m-%d}: "
+              f"{row2026['temperature']:.2f}°C" 
+              # 
+              f"    {row2024['date']:%Y-%m-%d} "   
+              f"{row2024['temperature']:.1f}°C "
+               f" difference {diff:.2f}, "
+                      #f"   +{d365:.4f}" 
+                      #f" ={row2026['temperature_average_365_days']:.3f}°C ave."
+              #f"  2024 {sum:.2f} {d365:.4f} mK" 
+              f" sum={sum:.2f} " 
+              #f" {d365:.4f} mK" 
+                    ) 
+        # sum2= sum/19
+        # print(           f"   sum out of 345 days {sum:.4f} every day {sum2:.4f}  "     )
+    # frame6.340 print 
+    if print_debug > 8:
+        print(f"                             frame6.340   sum={sum:.2f}  {row2026['date']:%Y-%m-%d}  " )
 
     plt.show()
     # frame6.323 save on desktop
@@ -1972,8 +1960,13 @@ def temp_era5_frame7():
         )
         year_data["temperature"] = year_data["ano_91-20"] + daily_offsets
         year_series[year] = year_data.loc[
-            :, ["calendar_date", "temperature"]
-        ].rename(columns={"temperature": f"temperature_{year}"})
+            :, ["calendar_date", "date", "temperature"]
+        ].rename(
+            columns={
+                "date": f"source_date_{year}",
+                "temperature": f"temperature_{year}",
+            }
+        )
         ax.plot(
             year_data["calendar_date"],
             year_data["temperature"],
@@ -2035,18 +2028,20 @@ def temp_era5_frame7():
         linewidth=0.8,
         label="Cumulative 2024 - 2026 difference",
     )
-    # frame7.100 scale the sum
+    # frame7.100 scale the sum 
     ax_sum.set_ylim(0, 40)
     ax_sum.set_ylabel("Cumulative temperature difference (2024-2026)", color="green")
     ax_sum.tick_params(axis="y", labelcolor="green")
 
     ax.set_xlim(reference_dates[0], reference_dates[-1])
 
-    ax.set_ylim(1.1, 2.3)
+    ax.set_ylim(1.1, 2.4)
 
     ax.set_xlabel("Calendar day")
+
     ax.set_ylabel("Temperature anomaly (°C)")
-    ax.set_title("Daily ERA5 temperature anomaly: 2024 and 2026", loc="left")
+
+    ax.set_title("frame7 Daily ERA5 temperature anomaly: 2024 and 2026", loc="left")
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d-%b"))
     ax.yaxis.set_major_locator(MultipleLocator(0.2))
@@ -2056,6 +2051,32 @@ def temp_era5_frame7():
     ax.legend(lines + sum_lines, labels + sum_labels, loc="upper left")
     fig.autofmt_xdate()
     fig.tight_layout()
+
+
+    # frame7.300 print
+    if print_debug > 8:
+        # print()
+        print("                             frame7.300   ")
+        print(
+            "2026 date   2026 temp  2024 temp  "
+            "cumulative difference"
+        )
+        for row in comparison.head(3).itertuples(index=False):
+            print(
+                f"{row.source_date_2026:%Y-%m-%d}  "
+                #f"{row.source_date_2024:%Y-%m-%d}  "
+                f"{row.temperature_2026:9.3f}  "
+                f"{row.temperature_2024:9.3f}  "
+                f"{row.cumulative_difference:22.3f}")
+
+        for row in comparison.tail(5).itertuples(index=False):
+            print(
+                f"{row.source_date_2026:%Y-%m-%d}  "
+                #f"{row.source_date_2024:%Y-%m-%d}  "
+                f"{row.temperature_2026:9.3f}  "
+                f"{row.temperature_2024:9.3f}  "
+                f"{row.cumulative_difference:22.3f}"
+            )
 
     if frame_save > 1:
         main_save_file(fig, "temp/", "frame7_era5_temp_2024_2026.png")

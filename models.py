@@ -2116,6 +2116,13 @@ and use
 daily_temperature_offset(n)
 instead of frame5_offset
 
+modify
+temp_era5_frame7
+and print the last 10 values 
+2026 temperature, 2024 temperature, cumulative difference , date
+after
+print("                             frame7.300   ")
+2026-12-03   2026-12-13
 
 
 """
