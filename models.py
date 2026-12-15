@@ -2125,4 +2125,10 @@ print("                             frame7.300   ")
 2026-12-03   2026-12-13
 
 
+modify
+temp_era5_frame7
+and plot the last  value
+2026 temperature,  cumulative difference , date
+inside the frame7 on the right side 20 points above the x axis
+
 """

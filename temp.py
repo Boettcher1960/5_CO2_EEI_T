@@ -2046,6 +2046,30 @@ def temp_era5_frame7():
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d-%b"))
     ax.yaxis.set_major_locator(MultipleLocator(0.2))
     ax.grid(True, which="major", alpha=0.3)
+    latest = comparison.iloc[-1]
+    latest_label = (
+        f"{latest['source_date_2026']:%Y-%m-%d}:"
+        f" {latest['temperature_2026']:.3f} °C"
+        f" difference: {latest['cumulative_difference']:.1f}"
+    )
+    ax.annotate(
+        latest_label,
+        xy=(1, 0),
+        xycoords="axes fraction",
+        xytext=(-14, 15),
+        textcoords="offset points",
+        ha="right",
+        va="bottom",
+        fontsize=9,
+        color="green",
+        bbox={
+            "facecolor": "white",
+            "alpha": 0.85,
+            "edgecolor": "0.5",
+            "boxstyle": "round,pad=0.3",
+        },
+        zorder=10,
+    )
     lines, labels = ax.get_legend_handles_labels()
     sum_lines, sum_labels = ax_sum.get_legend_handles_labels()
     ax.legend(lines + sum_lines, labels + sum_labels, loc="upper left")
