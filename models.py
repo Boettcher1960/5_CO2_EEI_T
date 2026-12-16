@@ -1838,5 +1838,9 @@ like in
 https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
 
 
+in the function
+hansen_era5_frame8()
+print also
+DJF seasonal mean temperature anomaly:
 
 """

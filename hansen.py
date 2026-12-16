@@ -122,6 +122,10 @@ def hansen_era5_frame8():
     djf_summary["season_date"] = pd.to_datetime(
         {"year": djf_summary["year"], "month": 1, "day": 15}
     )
+    print("DJF seasonal mean temperature anomaly:")
+    for season in djf_summary.itertuples(index=False):
+        if season.mean_temperature > 1:
+            print(f"{season.year}: {season.mean_temperature:.3f} °C")
 
     mam_data = data.loc[data["date"].dt.month.isin((3, 4, 5))].copy()
     mam_data["season_year"] = mam_data["date"].dt.year
@@ -649,9 +653,6 @@ def hansen_era5_frame8():
     ########################################
     # frame8.161  orange linear2_formula box3 text
     linear_fit2_formula = (
-        #f"T = {linear_fit2_year_coefficients[0]:.5f} * year "
-        #f"{linear_fit2_year_coefficients[1]:+.1f} °C   R² = {linear_fit2_r_squared:.4f}"
-        #f"\n"
         f"Linear fit2 uses last {len(linear_fit2_data)} days => {temp_linear2_decade:.2f}°C /decade"
         f"\n"
         f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
@@ -678,7 +679,7 @@ def hansen_era5_frame8():
     ########################################
     # frame8.171  blue box4 text ERA5 Temperature moving average
     blue_box = (
-         f"Super Duper El Ninio 2027 0.5°C jump to 2°C ? TBC"
+         f"Super Duper El Nino 2027 0.5°C jump to 2°C +0.2°C"
         # f"{latest_era5_temp:.3f} °C     on    {latest_era5_date:%Y-%m-%d}        ERA5 data"
         f"\n"
         f"{temp_last_30_days:.3f} °C is the average temperature the last 30 days."
@@ -931,7 +932,7 @@ def hansen_era5_frame8():
     # frame8.250  line 14 (f"-0.4 Source"
     text_below = (f"Source"
                   f" https://sites.ecmwf.int/data/climatepulse/data/series/"
-                  f" era5_daily_series_2t_global.csv"
+                  f"era5_daily_series_2t_global.csv"
                   f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
                 )
     # frame8.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
@@ -956,7 +957,7 @@ def hansen_era5_frame8():
                   f"   "
                   f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
                   f"                  frame8"
-                  f"  ")
+                  f" " )
 
     # frame8.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
     lry = -0.26

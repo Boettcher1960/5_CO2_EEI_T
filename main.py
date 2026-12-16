@@ -1,5 +1,5 @@
 # main.py
-v = "5R51" # frame8
+v = "5R52" # frame8
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -28,8 +28,6 @@ import sys
 
 # Import modules
 from temp import *
-#from temp import temp_500_days_frame6
-#from temp import temp_era5_frame5
 from config import *
 from data_processing import *
 from models import *
