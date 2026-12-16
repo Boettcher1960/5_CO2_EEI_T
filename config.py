@@ -28,6 +28,7 @@ frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 33 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame8 = 365  # 365-day ERA5 running mean with SON seasonal means
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 

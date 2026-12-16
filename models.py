@@ -1765,9 +1765,9 @@ hansen.py
 with the new function
 hansen_era5_frame8():
 use all
-temp_era5_frame5() functionality
+temp_era5_frame5() functionality.
 additionally add brown rectangles for
-SON September October November
+SON September October November seasonal mean
 data like in
 https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
 plot the seasonal mean SON

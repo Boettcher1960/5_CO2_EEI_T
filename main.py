@@ -1,5 +1,5 @@
 # main.py
-v = "5R38" # frame5
+v = "5R40" # frame8
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -90,6 +90,10 @@ def main():
         temp_500_days_frame6()
     if frame7 > 0:   # compare ERA5 daily temperatures in 2024 and 2026
         temp_era5_frame7()
+    if frame8 > 0:   # 365-day ERA5 mean with SON seasonal means
+        from hansen import hansen_era5_frame8
+
+        hansen_era5_frame8()
 # end main():
 
 

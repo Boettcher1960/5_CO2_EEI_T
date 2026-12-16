@@ -300,7 +300,13 @@ def temp_era5_frame2():
 ###########################################################################
 # frame5.2 temp_era5_frame5
 #  frame5 = 1461 # 1461, 1095, 720, 365, 24  1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
-def temp_era5_frame5():
+def temp_era5_frame5(
+    *,
+    rolling_window=None,
+    average_color=None,
+    son_seasonal_means=False,
+    frame_number=5,
+):
     """Fetch ERA5 data, calculate its rolling average and trends, then plot/export."""
     source_url = (
         "https://sites.ecmwf.int/data/climatepulse/data/series/"
@@ -312,7 +318,7 @@ def temp_era5_frame5():
     # x_frame5_min = 2000 from config.py
     # x_frame5_max = 2050
     # frame5.10 consider 1461 days consider 4 years
-    rolling_rows = frame5
+    rolling_rows = frame5 if rolling_window is None else rolling_window
 
     # frame5.11 error 501
     if not isinstance(rolling_rows, int) or rolling_rows < 1:
@@ -356,6 +362,24 @@ def temp_era5_frame5():
     day_numbers[leap_years & (months == 2) & (days == 29)] -= 0.5
     data["daily_offset"] = daily_temperature_offset(day_numbers)
     data["temperature"] = data["ano_91-20"] + data["daily_offset"]
+
+    son_summary = None
+    if son_seasonal_means:
+        son_data = data.loc[data["date"].dt.month.isin((9, 10, 11))].copy()
+        son_summary = (
+            son_data.groupby(son_data["date"].dt.year)
+            .agg(mean_temperature=("temperature", "mean"), day_count=("date", "size"))
+            .loc[lambda summary: summary["day_count"] == 91]
+            .reset_index(names="year")
+        )
+        if son_summary.empty:
+            raise ValueError("ERA5 data contains no complete September-November seasons")
+        son_summary["season_date"] = pd.to_datetime(
+            {"year": son_summary["year"], "month": 10, "day": 16}
+        )
+        print("SON seasonal mean temperature anomaly:")
+        for season in son_summary.itertuples(index=False):
+            print(f"{season.year}: {season.mean_temperature:.3f} °C")
     
     # frame5.26 interface the lastest date
     latest_era5_date = data["date"].max()
@@ -655,10 +679,23 @@ def temp_era5_frame5():
     ax.plot(
         average_plot_data["date"],
         average_plot_data["T_average"],
-        color=c501,
+        color=average_color or c501,
         linewidth=3, # for curve and legend
-        label=f"Temperature moving average {rolling_rows } ",
+        label=f"Temperature moving average {rolling_rows}",
     )
+    if son_summary is not None:
+        ax.plot(
+            son_summary["season_date"],
+            son_summary["mean_temperature"],
+            color="black",
+            linewidth=0.8,
+            marker="s",
+            markersize=7,
+            markerfacecolor="#c98949",
+            markeredgecolor="black",
+            label="SON seasonal mean",
+            zorder=6,
+        )
     #######################################################
     # frame5.130  plot the last 14 days 
     c502 = "#DD14C9CB"
@@ -793,7 +830,8 @@ def temp_era5_frame5():
         f"\n"
         f"{temp_last_365_days:.3f} °C is the average temperature the last 365 days."
         f"\n"
-        f"The red curve above is the {frame5} day moving average."
+        f"The {'blue' if average_color else 'red'} curve above is the "
+        f"{rolling_rows}-day moving average."
     )
     # frame5.172  red box4 plot
     ax.text(
@@ -949,7 +987,7 @@ def temp_era5_frame5():
               )
     else:
          ax.set_title(
-           f"frame5_era5_temperature quadratic and linear fits",
+           f"frame{frame_number} ERA5 temperature with quadratic and linear fits",
            loc="left",
            x=-0.05,
            fontsize=18,
@@ -1117,20 +1155,21 @@ def temp_era5_frame5():
 
     if frame_save > 2:
        dir1 = f"temp/" # dir1 = save_dir # = f"temp/"  
-       filename = "frame5_era5_temperature.png"
+       filename = f"frame{frame_number}_era5_temperature.png"
        main_save_file( fig, dir1 , filename )
 
     if frame_save > 4:
        dir1 = f"temp/" # dir1 = save_dir # = f"temp/"  
-       filename = "ERA5.csv"
+       filename = f"frame{frame_number}_ERA5.csv"
        main_save_csv( output_data , dir1 , filename )
 
 
     plt.show()
-    save_png5(fig)
+    if frame_number == 5:
+        save_png5(fig)
 
     if print_debug > 5:
-           print(f"temp_1239: end of frame5_era5_temperature.png ")
+           print(f"temp_1239: end of frame{frame_number}_era5_temperature.png")
 
     plt.close(fig)
     # end frame 5
