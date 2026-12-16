@@ -741,8 +741,8 @@ def temp_era5_frame5():
     )
     # frame5.154  green linear_formula box2 plot
     ax.text(
-        0.55, # x   0....1 right  
-        0.35 , # y   0....1 top 
+        0.12, # x   0....1 right  
+        0.1 , # y   0....1 top 
         linear_formula,
         transform=ax.transAxes,
         fontsize=12,
@@ -798,7 +798,7 @@ def temp_era5_frame5():
     # frame5.172  red box4 plot
     ax.text(
         0.02,  # x   0....1 right
-        0.15,  # y   0....1 top
+        0.65,  # y   0....1 top
         red_box,
         transform=ax.transAxes,
         fontsize=12,
@@ -874,7 +874,8 @@ def temp_era5_frame5():
 
     ##########################################
     # frame5.184 texbox pointing to 2026-12-01: 2.143 °C
-    ax.annotate(
+    if print_debug > 31:
+       ax.annotate(
         "2026-12-01: 2.143 °C",
         xy=(
             pd.Timestamp("2026-12-01"),   # x   0....1 right
@@ -910,8 +911,8 @@ def temp_era5_frame5():
         ),
         xycoords="data",
         xytext=(
-            0.24,  # x   0....1 right 34
-            0.66), # y   0....1 top 66
+            0.1,  # x   0....1 right 34
+            0.72), # y   0....1 top 66
         textcoords="axes fraction",
         ha="left", #  ha="center"
         va="center", # va="center"
