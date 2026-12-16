@@ -174,6 +174,7 @@ c77 = "#34753D84"
 c78 = "#9D2A9984"
 c79 = "#BF2F2F84"
 
+c502="pink"
 c601="#b22222" # color in frmame 6 for temperature_average_365_days
 
 # Text definitions (added missing print texts)

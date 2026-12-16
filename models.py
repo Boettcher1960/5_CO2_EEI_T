@@ -1813,4 +1813,25 @@ before
 print(f"hansen_963: end of frame8_era5_temperature.png")
 
 
+in the file
+hansen_era5_frame8()
+connect SON with DJF
+like in
+https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
+
+
+in the file
+hansen_era5_frame8()
+make MAM light green 
+add thin lines for every year 
+makethe lines for every 5 years thicker
+
+MAM march april may seasonal data
+like in
+https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
+
+
+
+
+
 """

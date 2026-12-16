@@ -15,7 +15,7 @@ from data_processing import daily_temperature_offset
 
 
 def hansen_era5_frame8():
-    """Fetch ERA5 data and plot its 365-day mean with SON seasonal means."""
+    """Fetch ERA5 data and plot its 365-day mean with seasonal means."""
     source_url = (
         "https://sites.ecmwf.int/data/climatepulse/data/series/"
         "era5_daily_series_2t_global.csv"
@@ -90,7 +90,8 @@ def hansen_era5_frame8():
     )
     print("SON seasonal mean temperature anomaly:")
     for season in son_summary.itertuples(index=False):
-        print(f"{season.year}: {season.mean_temperature:.3f} °C")
+        if season.mean_temperature > 1:
+           print(f"{season.year}: {season.mean_temperature:.3f} °C")
 
     djf_data = data.loc[data["date"].dt.month.isin((12, 1, 2))].copy()
     djf_data["season_year"] = (
@@ -121,6 +122,26 @@ def hansen_era5_frame8():
     djf_summary["season_date"] = pd.to_datetime(
         {"year": djf_summary["year"], "month": 1, "day": 15}
     )
+
+    mam_data = data.loc[data["date"].dt.month.isin((3, 4, 5))].copy()
+    mam_data["season_year"] = mam_data["date"].dt.year
+    mam_summary = (
+        mam_data.groupby("season_year")
+        .agg(
+            mean_temperature=("temperature", "mean"),
+            day_count=("date", "nunique"),
+        )
+        .loc[lambda summary: summary["day_count"] == 92]
+        .reset_index()
+        .rename(columns={"season_year": "year"})
+    )
+    mam_summary["season_date"] = pd.to_datetime(
+        {"year": mam_summary["year"], "month": 4, "day": 15}
+    )
+    print("MAM seasonal mean temperature anomaly:")
+    for season in mam_summary.itertuples(index=False):
+        if season.mean_temperature > 1:
+            print(f"{season.year}: {season.mean_temperature:.3f} °C")
 
     requested_seasons = (
         ("SON", 1997, son_summary),
@@ -446,6 +467,7 @@ def hansen_era5_frame8():
         [
             son_summary.assign(season="SON"),
             djf_summary.assign(season="DJF"),
+            mam_summary.assign(season="MAM"),
         ],
         ignore_index=True,
     ).sort_values("season_date")
@@ -458,6 +480,7 @@ def hansen_era5_frame8():
     )
     son_plot = seasonal_summary.loc[seasonal_summary["season"] == "SON"]
     djf_plot = seasonal_summary.loc[seasonal_summary["season"] == "DJF"]
+    mam_plot = seasonal_summary.loc[seasonal_summary["season"] == "MAM"]
     ax.scatter(
         son_plot["season_date"],
         son_plot["mean_temperature"],
@@ -476,6 +499,16 @@ def hansen_era5_frame8():
         s=49,
         edgecolors="black",
         label="DJF seasonal mean",
+        zorder=6,
+    )
+    ax.scatter(
+        mam_plot["season_date"],
+        mam_plot["mean_temperature"],
+        color="green",
+        marker="s",
+        s=49,
+        edgecolors="black",
+        label="MAM seasonal mean",
         zorder=6,
     )
     #######################################################
