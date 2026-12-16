@@ -143,6 +143,26 @@ def hansen_era5_frame8():
         if season.mean_temperature > 1:
             print(f"{season.year}: {season.mean_temperature:.3f} °C")
 
+    jja_data = data.loc[data["date"].dt.month.isin((6, 7, 8))].copy()
+    jja_data["season_year"] = jja_data["date"].dt.year
+    jja_summary = (
+        jja_data.groupby("season_year")
+        .agg(
+            mean_temperature=("temperature", "mean"),
+            day_count=("date", "nunique"),
+        )
+        .loc[lambda summary: summary["day_count"] == 92]
+        .reset_index()
+        .rename(columns={"season_year": "year"})
+    )
+    jja_summary["season_date"] = pd.to_datetime(
+        {"year": jja_summary["year"], "month": 7, "day": 16}
+    )
+    print("JJA seasonal mean temperature anomaly:")
+    for season in jja_summary.itertuples(index=False):
+        if season.mean_temperature > 1:
+            print(f"{season.year}: {season.mean_temperature:.3f} °C")
+
     requested_seasons = (
         ("SON", 1997, son_summary),
         ("DJF", 1998, djf_summary),
@@ -468,6 +488,7 @@ def hansen_era5_frame8():
             son_summary.assign(season="SON"),
             djf_summary.assign(season="DJF"),
             mam_summary.assign(season="MAM"),
+            jja_summary.assign(season="JJA"),
         ],
         ignore_index=True,
     ).sort_values("season_date")
@@ -481,6 +502,7 @@ def hansen_era5_frame8():
     son_plot = seasonal_summary.loc[seasonal_summary["season"] == "SON"]
     djf_plot = seasonal_summary.loc[seasonal_summary["season"] == "DJF"]
     mam_plot = seasonal_summary.loc[seasonal_summary["season"] == "MAM"]
+    jja_plot = seasonal_summary.loc[seasonal_summary["season"] == "JJA"]
     ax.scatter(
         son_plot["season_date"],
         son_plot["mean_temperature"],
@@ -504,11 +526,21 @@ def hansen_era5_frame8():
     ax.scatter(
         mam_plot["season_date"],
         mam_plot["mean_temperature"],
-        color="green",
+        color="lightgreen",
         marker="s",
         s=49,
         edgecolors="black",
         label="MAM seasonal mean",
+        zorder=6,
+    )
+    ax.scatter(
+        jja_plot["season_date"],
+        jja_plot["mean_temperature"],
+        color="red",
+        marker="s",
+        s=49,
+        edgecolors="black",
+        label="JJA seasonal mean",
         zorder=6,
     )
     #######################################################
@@ -839,16 +871,26 @@ def hansen_era5_frame8():
     year_gridlines = pd.date_range(
         start=f"{x_frame8_min}-01-01",
         end=f"{x_frame8_max}-01-01",
-        freq="5YS",
+        freq="YS",
     )
-    # frame8.210
+    five_year_gridlines = year_gridlines[year_gridlines.year % 5 == 0]
+    annual_gridlines = year_gridlines[year_gridlines.year % 5 != 0]
     ax.vlines(
-        year_gridlines,
+        annual_gridlines,
         0,
         1,
         transform=ax.get_xaxis_transform(),
-        color="0.85",
-        linewidth=0.5,
+        color="0.9",
+        linewidth=0.35,
+        zorder=0,
+    )
+    ax.vlines(
+        five_year_gridlines,
+        0,
+        1,
+        transform=ax.get_xaxis_transform(),
+        color="0.65",
+        linewidth=0.9,
         zorder=0,
     )
     # frame8.220
