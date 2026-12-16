@@ -22,13 +22,13 @@ frame3 = 0 # 3 , 4
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 
-frame5 = 0  #  365, 720, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 33 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 365  # 365-day ERA5 running mean with SON seasonal means
+frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 

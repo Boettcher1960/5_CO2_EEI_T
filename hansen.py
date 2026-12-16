@@ -178,10 +178,10 @@ def hansen_era5_frame8():
     linear_fit2_data = data.loc[data["temp_average"].notna()].tail(
         frame5_days_linear_fit
     )
-    # frame8.36 Error_506
+    # frame8.36 Error
     if len(linear_fit2_data) < 2:
         raise ValueError(
-            "Error_506: At least two valid rolling-average rows are required for "
+            "Error_806: At least two valid rolling-average rows are required for "
             f"linear fit2; got {len(linear_fit2_data)}"
         )
     # frame8.37
@@ -480,18 +480,19 @@ def hansen_era5_frame8():
     )
     #######################################################
     # frame8.130  plot the last 14 days
-    c502 = "#DD14C9CB"
+    c802 = "#DD14C9CB"
     ax.scatter(
         last_14_days["date"],
         last_14_days["temperature"],
-        color=c502,    # color="red"
+        color=c802,    # color="red"
         marker="o",
         zorder=5,
         label="Temperature the last 14 days",
     )
 
     # frame8.132  upper legend  line2 and text for purple quadratic_fit
-    ax.plot(
+    if print_debug > 22:
+       ax.plot(
         forecast_dates,
         forecast_quadratic_fit,
         color="purple",
@@ -500,7 +501,8 @@ def hansen_era5_frame8():
         label=f"Quadratic fit3 since {x_frame8_min}",
     )
     # frame8.133  upper legend  line3 and text for green linear_fit
-    ax.plot(
+    if print_debug > 22:
+       ax.plot(
         forecast_dates,
         forecast_linear_fit,
         color="#228B22",
@@ -510,6 +512,7 @@ def hansen_era5_frame8():
     )
 
     # frame8.134  upper legend  line4 and text for orange linear_fit2
+
     ax.plot(
         forecast_dates[forecast_fit2_mask],
         forecast_linear_fit2,
