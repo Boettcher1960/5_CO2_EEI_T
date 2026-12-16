@@ -572,7 +572,8 @@ def hansen_era5_frame8():
         f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
     )
     # frame8.164  orange linear2_formula box3 plot
-    ax.text(
+    if print_debug > 31:
+       ax.text(
         0.55,  # x   0....1 right  0.02
         0.22, # y   0....1 top    0.55
         linear_fit2_formula,
@@ -619,7 +620,8 @@ def hansen_era5_frame8():
 
     ##########################################
     # frame8.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
-    ax.annotate(
+    if print_debug > 31:
+       ax.annotate(
         "2.30°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
         xy=(
             pd.Timestamp("2026-11-28"),   # x   0....1 right
@@ -944,12 +946,20 @@ def hansen_era5_frame8():
                index=False,
                float_format="%.6f",
            )
-       if print_debug > 9:
-           print(f"main_351: save csv {output_csv}")
-    
+       
     plt.show()
 
     if print_debug > 5:
-           print(f"temp_1239: end of frame8_era5_temperature.png")
+        filename = "figure_5_EEI"
+        path2 = f"/Users/thomasboettcher/Desktop/{filename}"
+        if frame_save > 3: # save figure_5_EEI.png to desktop
+           fig.savefig(path2, dpi=300, bbox_inches="tight")
+           if print_debug > 9:
+              print(f"hansen_958: saved figure_5 to desktop {path2}")
+
+    if print_debug > 5:
+           print (requested_seasons)
+
+           print(f"hansen_955: end of frame8_era5_temperature.png")
 
     plt.close(fig)

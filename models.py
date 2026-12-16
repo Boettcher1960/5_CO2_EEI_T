@@ -1798,9 +1798,7 @@ hansen_era5_frame8():
 
 in the file
 hansen_era5_frame8()
-add
-the seasonal mean DJF
-DJF December January February seasonal mean
+connect SON
 like in
 https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
 plot the seasonal mean SON
