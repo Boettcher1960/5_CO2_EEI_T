@@ -1820,11 +1820,11 @@ like in
 https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
 
 
-in the file
+in the function
 hansen_era5_frame8()
 make MAM light green 
 add thin lines for every year 
-makethe lines for every 5 years thicker
+make the lines for every 5 years thicker
 
 MAM march april may seasonal data
 like in
