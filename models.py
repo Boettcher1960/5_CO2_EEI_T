@@ -1796,6 +1796,20 @@ hansen.py
 with the new function
 hansen_era5_frame8():
 
+in the file
+hansen_era5_frame8()
+add
+the seasonal mean DJF
+DJF December January February seasonal mean
+like in
+https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
+plot the seasonal mean SON
+print the seasonal mean SON_1997
+print the seasonal mean DJF_1998
+print the seasonal mean SON_2015
+print the seasonal mean DJF_2016
+print the seasonal mean SON_2026
+
 
 
 """

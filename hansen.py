@@ -1,6 +1,17 @@
 """Independent Hansen-style ERA5 frame8 implementation."""
 
-from main import *
+import ssl
+from urllib.request import urlopen
+
+import certifi
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.ticker import MultipleLocator
+
+from config import *
+from data_processing import daily_temperature_offset
 
 
 def hansen_era5_frame8():
@@ -60,13 +71,17 @@ def hansen_era5_frame8():
     data["daily_offset"] = daily_temperature_offset(day_numbers)
     data["temperature"] = data["ano_91-20"] + data["daily_offset"]
 
-    son_summary = None
     son_data = data.loc[data["date"].dt.month.isin((9, 10, 11))].copy()
+    son_data["season_year"] = son_data["date"].dt.year
     son_summary = (
-        son_data.groupby(son_data["date"].dt.year)
-        .agg(mean_temperature=("temperature", "mean"), day_count=("date", "size"))
+        son_data.groupby("season_year")
+        .agg(
+            mean_temperature=("temperature", "mean"),
+            day_count=("date", "nunique"),
+        )
         .loc[lambda summary: summary["day_count"] == 91]
-        .reset_index(names="year")
+        .reset_index()
+        .rename(columns={"season_year": "year"})
     )
     if son_summary.empty:
         raise ValueError("ERA5 data contains no complete September-November seasons")
@@ -76,6 +91,51 @@ def hansen_era5_frame8():
     print("SON seasonal mean temperature anomaly:")
     for season in son_summary.itertuples(index=False):
         print(f"{season.year}: {season.mean_temperature:.3f} °C")
+
+    djf_data = data.loc[data["date"].dt.month.isin((12, 1, 2))].copy()
+    djf_data["season_year"] = (
+        djf_data["date"].dt.year + djf_data["date"].dt.month.eq(12).astype(int)
+    )
+    djf_summary = (
+        djf_data.groupby("season_year")
+        .agg(
+            mean_temperature=("temperature", "mean"),
+            day_count=("date", "nunique"),
+        )
+        .reset_index()
+    )
+    expected_djf_days = {
+        year: (
+            pd.Timestamp(year=year, month=3, day=1)
+            - pd.Timestamp(year=year - 1, month=12, day=1)
+        ).days
+        for year in djf_summary["season_year"]
+    }
+    djf_summary = djf_summary.loc[
+        djf_summary.apply(
+            lambda season: season["day_count"]
+            == expected_djf_days[season["season_year"]],
+            axis=1,
+        )
+    ].rename(columns={"season_year": "year"})
+    djf_summary["season_date"] = pd.to_datetime(
+        {"year": djf_summary["year"], "month": 1, "day": 15}
+    )
+
+    requested_seasons = (
+        ("SON", 1997, son_summary),
+        ("DJF", 1998, djf_summary),
+        ("SON", 2015, son_summary),
+        ("DJF", 2016, djf_summary),
+        ("SON", 2026, son_summary),
+    )
+    for season_name, season_year, summary in requested_seasons:
+        season_value = summary.loc[summary["year"] == season_year, "mean_temperature"]
+        if season_value.empty:
+            raise ValueError(
+                f"ERA5 data does not contain a complete {season_name} {season_year} season"
+            )
+        print(f"{season_name}_{season_year}: {season_value.iloc[0]:.3f} °C")
 
     # frame8.26 interface the lastest date
     latest_era5_date = data["date"].max()
@@ -389,6 +449,18 @@ def hansen_era5_frame8():
         markerfacecolor="#c98949",
         markeredgecolor="black",
         label="SON seasonal mean",
+        zorder=6,
+    )
+    ax.plot(
+        djf_summary["season_date"],
+        djf_summary["mean_temperature"],
+        color="black",
+        linewidth=0.8,
+        marker="s",
+        markersize=7,
+        markerfacecolor="blue",
+        markeredgecolor="black",
+        label="DJF seasonal mean",
         zorder=6,
     )
     #######################################################
@@ -783,7 +855,7 @@ def hansen_era5_frame8():
     text_below = (f"    https://thomas1960.substack.com/ "
                   f"   "
                   f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
-                  f"                  version ={v}"
+                  f"                  frame8"
                   f"  ")
 
     # frame8.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
@@ -848,17 +920,32 @@ def hansen_era5_frame8():
 
 
     if frame_save > 2:
-       dir1 = f"temp/" # dir1 = save_dir # = f"temp/"
-       filename = "frame8_era5_temperature.png"
-       main_save_file( fig, dir1 , filename )
+       if frame_save > 3:
+           fig.savefig(
+               save_root + "temp/frame8_era5_temperature.png",
+               dpi=300,
+               bbox_inches="tight",
+           )
+       if frame_save > 13:
+           fig.savefig(
+               "temp/frame8_era5_temperature.png",
+               dpi=300,
+               bbox_inches="tight",
+           )
+       if print_debug > 19:
+           print(f"main_429: {frame_save} save frame8_era5_temperature.png")
 
     if frame_save > 4:
-       dir1 = f"temp/" # dir1 = save_dir # = f"temp/"
-       filename = "frame8_ERA5.csv"
-       main_save_csv( output_data , dir1 , filename )
-
-
-    save_png5(fig) # save the figure on desktop
+       output_csv = save_root + "temp/frame8_ERA5.csv"
+       output_data.to_csv(output_csv, index=False, float_format="%.6f")
+       if frame_save > 14:
+           output_data.to_csv(
+               "temp/frame8_ERA5.csv",
+               index=False,
+               float_format="%.6f",
+           )
+       if print_debug > 9:
+           print(f"main_351: save csv {output_csv}")
     
     plt.show()
 
