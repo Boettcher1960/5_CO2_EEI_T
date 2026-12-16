@@ -1798,16 +1798,19 @@ hansen_era5_frame8():
 
 in the file
 hansen_era5_frame8()
-connect SON
+connect SON with DJF
 like in
 https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
-plot the seasonal mean SON
+
+after
+print(f"hansen_962: end of frame8_era5_temperature.png")
 print the seasonal mean SON_1997
 print the seasonal mean DJF_1998
 print the seasonal mean SON_2015
 print the seasonal mean DJF_2016
 print the seasonal mean SON_2026
-
+before
+print(f"hansen_963: end of frame8_era5_temperature.png")
 
 
 """

@@ -129,13 +129,16 @@ def hansen_era5_frame8():
         ("DJF", 2016, djf_summary),
         ("SON", 2026, son_summary),
     )
+    requested_season_values = []
     for season_name, season_year, summary in requested_seasons:
         season_value = summary.loc[summary["year"] == season_year, "mean_temperature"]
         if season_value.empty:
             raise ValueError(
                 f"ERA5 data does not contain a complete {season_name} {season_year} season"
             )
-        print(f"{season_name}_{season_year}: {season_value.iloc[0]:.3f} °C")
+        requested_season_values.append(
+            (season_name, season_year, season_value.iloc[0])
+        )
 
     # frame8.26 interface the lastest date
     latest_era5_date = data["date"].max()
@@ -439,27 +442,39 @@ def hansen_era5_frame8():
         linewidth=3, # for curve and legend
         label=f"Temperature moving average {rolling_rows}",
     )
+    seasonal_summary = pd.concat(
+        [
+            son_summary.assign(season="SON"),
+            djf_summary.assign(season="DJF"),
+        ],
+        ignore_index=True,
+    ).sort_values("season_date")
     ax.plot(
-        son_summary["season_date"],
-        son_summary["mean_temperature"],
+        seasonal_summary["season_date"],
+        seasonal_summary["mean_temperature"],
         color="black",
         linewidth=0.8,
+        zorder=5,
+    )
+    son_plot = seasonal_summary.loc[seasonal_summary["season"] == "SON"]
+    djf_plot = seasonal_summary.loc[seasonal_summary["season"] == "DJF"]
+    ax.scatter(
+        son_plot["season_date"],
+        son_plot["mean_temperature"],
+        color="#c98949",
         marker="s",
-        markersize=7,
-        markerfacecolor="#c98949",
-        markeredgecolor="black",
+        s=49,
+        edgecolors="black",
         label="SON seasonal mean",
         zorder=6,
     )
-    ax.plot(
-        djf_summary["season_date"],
-        djf_summary["mean_temperature"],
-        color="black",
-        linewidth=0.8,
+    ax.scatter(
+        djf_plot["season_date"],
+        djf_plot["mean_temperature"],
+        color="blue",
         marker="s",
-        markersize=7,
-        markerfacecolor="blue",
-        markeredgecolor="black",
+        s=49,
+        edgecolors="black",
         label="DJF seasonal mean",
         zorder=6,
     )
@@ -958,8 +973,9 @@ def hansen_era5_frame8():
               print(f"hansen_958: saved figure_5 to desktop {path2}")
 
     if print_debug > 5:
-           print (requested_seasons)
-
-           print(f"hansen_955: end of frame8_era5_temperature.png")
+       print(f"hansen_962: end of frame8_era5_temperature.png")
+       for season_name, season_year, mean_temperature in requested_season_values:
+           print(f"{season_name}_{season_year}: {mean_temperature:.3f} °C")
+       print(f"hansen_963: end of frame8_era5_temperature.png")
 
     plt.close(fig)
