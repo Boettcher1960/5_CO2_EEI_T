@@ -1783,4 +1783,19 @@ https://substack.com/home/post/p-228881062
 
 
 
+splitt the two functions to enable individual annotations.
+leave 
+def temp_era5_frame5() in temp.py with no parameter
+in hansen.py
+copy all items into
+hansen_era5_frame8(): with no parameter
+
+
+in the file
+hansen.py
+with the new function
+hansen_era5_frame8():
+
+
+
 """
