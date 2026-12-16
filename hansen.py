@@ -14,6 +14,25 @@ from config import *
 from data_processing import daily_temperature_offset
 
 
+
+###########################################################################
+#   frame8    hansen_era5_frame8
+###########################################################################
+# frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+# frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+# frame_headline = "Temperature Anomaly (running 365 day average) proves Hansen physics is correct"  # 0=no headline 1=print headline 2=print headline with figure number
+# frame_headline = "0"
+# figure_number  = 0 # 0,1,4 write figure 4 in the headline for substack
+#
+# x_frame8_min = 2006   # 2005   2000
+# x_frame8_max = 2027   # 2028   2065
+# y_808min     = 0.5 # manimum 0.5°C for frame 8
+# y_808max     = 2.4 # maximum 2.4°C for frame 8
+# c800 = "blue"
+# c801="#111bcb" # color in frmame 8
+# c802="#c909c9ec" # color in frmame 8
+# figure_number = 9 # write figure 9 and use the 48 month averaging
+###########################################################################
 def hansen_era5_frame8():
     """Fetch ERA5 data and plot its 365-day mean with seasonal means."""
     source_url = (
@@ -28,7 +47,7 @@ def hansen_era5_frame8():
     # frame8.10 consider 1461 days consider 4 years
     rolling_rows = frame8
 
-    # frame8.11 error 501
+    # frame8.11 error 
     if not isinstance(rolling_rows, int) or rolling_rows < 1:
         raise ValueError(f"error 801 frame8 must be a positive integer; got {rolling_rows!r}")
 
@@ -42,10 +61,10 @@ def hansen_era5_frame8():
     required_columns = {"date", "2t", "clim_91-20", "ano_91-20"}
 
     missing_columns = required_columns.difference(data.columns)
-    # frame8.18 error 2 if one column is missing
+    # frame8.18 error  if one column is missing
     if missing_columns:
         raise ValueError(
-            f"error 502 ERA5 source is missing required columns: {', '.join(sorted(missing_columns))}"
+            f"error 802 ERA5 source is missing required columns: {', '.join(sorted(missing_columns))}"
         )
     # frame8.20 copy data to
     data = data.loc[:, ["date", "2t", "clim_91-20", "ano_91-20"]].copy()
@@ -53,15 +72,16 @@ def hansen_era5_frame8():
     # frame8.22 sort the data field
     for column in ("2t", "clim_91-20", "ano_91-20"):
         data[column] = pd.to_numeric(data[column], errors="raise")
+    # frame8.23
     data = (
         data.dropna(subset=["date", "2t", "clim_91-20", "ano_91-20"])
         .sort_values("date")
         .reset_index(drop=True)
     )
-    # frame8.25 error 503
+    # frame8.25 error
     if data.empty:
-        raise ValueError("error 503 ERA5 source contains no valid daily temperature records")
-
+        raise ValueError("error 803 ERA5 source contains no valid daily temperature records")
+    # frame8.26 
     day_numbers = data["date"].dt.dayofyear.to_numpy(dtype=float)
     leap_years = data["date"].dt.is_leap_year.to_numpy()
     months = data["date"].dt.month.to_numpy()
@@ -70,9 +90,11 @@ def hansen_era5_frame8():
     day_numbers[leap_years & (months == 2) & (days == 29)] -= 0.5
     data["daily_offset"] = daily_temperature_offset(day_numbers)
     data["temperature"] = data["ano_91-20"] + data["daily_offset"]
-
+    # frame8.40 son september october november data
     son_data = data.loc[data["date"].dt.month.isin((9, 10, 11))].copy()
+    # frame8.42 make new column in son_data
     son_data["season_year"] = son_data["date"].dt.year
+    # frame8.43
     son_summary = (
         son_data.groupby("season_year")
         .agg(
@@ -83,11 +105,14 @@ def hansen_era5_frame8():
         .reset_index()
         .rename(columns={"season_year": "year"})
     )
+    # frame8.47 error
     if son_summary.empty:
         raise ValueError("ERA5 data contains no complete September-November seasons")
+    # frame8.48 
     son_summary["season_date"] = pd.to_datetime(
         {"year": son_summary["year"], "month": 10, "day": 16}
     )
+    # frame8.50 print son september october november data
     print("SON seasonal mean temperature anomaly:")
     for season in son_summary.itertuples(index=False):
         if season.mean_temperature > 1:
@@ -478,7 +503,6 @@ def hansen_era5_frame8():
     # frame8.126  size of the figure 13 inch wide  7 inch high
     ########################################################
     fig, ax = plt.subplots(figsize=(13, 7))
-    # c800 = "blue"
     # frame8.127 upper legend  line1 and text for blue curve 1
     ax.plot(
         average_plot_data["date"],
@@ -507,6 +531,7 @@ def hansen_era5_frame8():
     djf_plot = seasonal_summary.loc[seasonal_summary["season"] == "DJF"]
     mam_plot = seasonal_summary.loc[seasonal_summary["season"] == "MAM"]
     jja_plot = seasonal_summary.loc[seasonal_summary["season"] == "JJA"]
+    # son september october november data
     ax.scatter(
         son_plot["season_date"],
         son_plot["mean_temperature"],
@@ -517,6 +542,7 @@ def hansen_era5_frame8():
         label="SON seasonal mean",
         zorder=6,
     )
+    # 
     ax.scatter(
         djf_plot["season_date"],
         djf_plot["mean_temperature"],
@@ -707,31 +733,37 @@ def hansen_era5_frame8():
     ##########################################
     # frame8.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
     if print_debug > 1:
-       ax.annotate(
-        "2.30°C is the new daily record 2026-11-28",
+      ax.annotate(
+         "2.30°C is the daily record 2026-11-28",
         xy=(
-            pd.Timestamp("2026-11-28"),   # x   0....1 right
-            2.295,  # (y_601min + y_601max)
+            pd.Timestamp("2026-11-28"),
+            2.299,
         ),
         xycoords="data",
         xytext=(
-            0.4,  # x   0....1 right
-            0.72), # y   0....1 top
+           0.4,   # x   0....1 right
+           0.74,
+        ),
         textcoords="axes fraction",
-        ha="left", #  ha="center"
-        va="center", # va="center"
+        ha="left",
+        va="center",
         fontsize=12,
-        color=c802, # color="pink"
+        color=c802,
         bbox={
-            "boxstyle": "round,pad=0.4",
-            "facecolor": "white",
-            "edgecolor": c802,
-            "alpha": 0.95,
+        "boxstyle": "round,pad=0.4",
+        "facecolor": "white",
+        "edgecolor": c802,
+        "alpha": 0.95,
+         },
+        arrowprops={
+        "arrowstyle": "->",
+        "color": c802,
+        "lw": 1.5,
+        "relpos": (1, 0.5),   # <-- right-middle edge of the bbox
         },
-        arrowprops={"arrowstyle": "->", "color": c802, "lw": 1.5},
-        zorder=15,
-    )
-
+       zorder=15,
+       )
+   
 
 
     ##########################################
@@ -763,64 +795,73 @@ def hansen_era5_frame8():
         zorder=15,
     )
 
-
-
     ##########################################
     # frame8.184 texbox pointing to 2026-12-01: 2.143 °C
     if print_debug > 31:
        ax.annotate(
         "2026-12-01: 2.143 °C",
         xy=(
-            pd.Timestamp("2026-12-01"),   # x   0....1 right
-            2.143,  # (y_601min + y_601max)
+            pd.Timestamp("2026-12-01"),
+            2.143,
         ),
         xycoords="data",
         xytext=(
-            0.34,  # x   0....1 right
-            0.82), # y   0....1 top 82
+            0.35,
+            0.64),
         textcoords="axes fraction",
-        ha="left", #  ha="center"
-        va="center", # va="center"
+        ha="left",
+        va="center",
         fontsize=12,
-        color=c502, # color="pink"
+        color=c502,
         bbox={
             "boxstyle": "round,pad=0.4",
             "facecolor": "white",
             "edgecolor": c502,
             "alpha": 0.95,
         },
-        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        arrowprops={
+            "arrowstyle": "->",
+            "color": "black",
+            "lw": 1.5,
+            "relpos": (1, 0.5),   # <-- arrow starts at right-middle of the box
+        },
         zorder=15,
     )
 
 
     ##########################################
-    # frame8.186 texbox pointing to 2026-11-27: 2.286 °C
-    if print_debug > 21:
+    # frame8.186 texbox pointing to 2026-11-27: 2.05 °C
+    if print_debug > 2:
        ax.annotate(
         "November 2026 is first month above 2.05°C",
         xy=(
-            pd.Timestamp("2026-11-27"),   # x   0....1 right
-            2.05,  # (y_601min + y_601max)
+            pd.Timestamp("2026-11-27"),
+            2.05,
         ),
         xycoords="data",
         xytext=(
-            0.24,  # x   0....1 right 34
-            0.66), # y   0....1 top 66
+            0.4,
+            0.67),
         textcoords="axes fraction",
-        ha="left", #  ha="center"
-        va="center", # va="center"
+        ha="left",
+        va="center",
         fontsize=12,
-        color=c502, # color="pink"
+        color=c802,
         bbox={
             "boxstyle": "round,pad=0.4",
             "facecolor": "white",
-            "edgecolor": c502,
+            "edgecolor": c802,
             "alpha": 0.95,
         },
-        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.5},
+        arrowprops={
+            "arrowstyle": "->",
+            "color": c802,
+            "lw": 1.5,
+            "relpos": (1, 0.5),   # <-- arrow starts at right-middle of the box
+        },
         zorder=15,
     )
+
 
     ###############################################################
     # frame8.190 print the headline
