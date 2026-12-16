@@ -176,6 +176,9 @@ c79 = "#BF2F2F84"
 
 c502="pink"
 c601="#b22222" # color in frmame 6 for temperature_average_365_days
+c800 = "blue"
+c801="#111bcb" # color in frmame 8
+c802="#c909c9ec" # color in frmame 8
 
 # Text definitions (added missing print texts)
 blue22_text      = "blue dots: CO$_2$ measured at Mauna Loa (2025 = 427.35 ppm)                            22"
