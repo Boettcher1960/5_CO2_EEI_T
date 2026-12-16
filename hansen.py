@@ -531,7 +531,8 @@ def hansen_era5_frame8():
         f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
     # frame8.144   purple quadratic_fit box1 plot
-    ax.text(
+    if print_debug > 31:
+       ax.text(
         0.55,  # x   0....1 right
         0.1,  # y   0....1 top    0.55
         quadratic_formula,
@@ -559,7 +560,8 @@ def hansen_era5_frame8():
         f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
     # frame8.154  green linear_formula box2 plot
-    ax.text(
+    if print_debug > 31:
+       ax.text(
         0.55, # x   0....1 right
         0.35 , # y   0....1 top
         linear_formula,
@@ -695,7 +697,8 @@ def hansen_era5_frame8():
 
     ##########################################
     # frame8.184 texbox pointing to 2026-12-01: 2.143 °C
-    ax.annotate(
+    if print_debug > 31:
+       ax.annotate(
         "2026-12-01: 2.143 °C",
         xy=(
             pd.Timestamp("2026-12-01"),   # x   0....1 right
@@ -723,7 +726,8 @@ def hansen_era5_frame8():
 
     ##########################################
     # frame8.186 texbox pointing to 2026-11-27: 2.286 °C
-    ax.annotate(
+    if print_debug > 21:
+       ax.annotate(
         "November 2026 is first month above 2.05°C",
         xy=(
             pd.Timestamp("2026-11-27"),   # x   0....1 right
