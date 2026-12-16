@@ -338,7 +338,7 @@ y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
-y_808min = 0.5 # manimum 0°C
+y_808min = 0 # manimum 0°C
 y_808max = 2.4 # maximum 4°C
 
 
@@ -349,7 +349,7 @@ x_frame5_max = 2027   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
-x_frame8_min = 2010   # 2005   2000
+x_frame8_min = 1990   # 2005   2000
 x_frame8_max = 2027   # 2028   2065
 
 
