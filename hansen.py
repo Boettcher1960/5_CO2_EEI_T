@@ -615,12 +615,12 @@ def hansen_era5_frame8():
         f"\n"
         f"{temp_last_365_days:.3f} °C is the average temperature the last 365 days."
         f"\n"
-        f"The blue curve above is the {rolling_rows}-day moving average."
+        f"The blue curve below is the {rolling_rows}-day moving average."
     )
     # frame8.172  blue box4 plot
     ax.text(
-        0.02,  # x   0....1 right
-        0.15,  # y   0....1 top
+        0.4,  # x   0....1 right
+        0.95,  # y   0....1 top
         red_box,
         transform=ax.transAxes,
         fontsize=12,
@@ -792,7 +792,7 @@ def hansen_era5_frame8():
         pd.Timestamp(year=x_frame8_max, month=12, day=31),
     )
     # frame8.174 scale the y axis, as declared in config.py
-    ax.set_ylim(y_505min, y_505max)
+    ax.set_ylim(y_808min, y_808max)
 
     # frame8.180 print legend inside the plot
     ax.yaxis.set_major_locator(MultipleLocator(0.5))
