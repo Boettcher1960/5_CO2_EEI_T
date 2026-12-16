@@ -1,5 +1,10 @@
 # main.py
-v = "5R36" # frame7
+v = "5R38" # frame5
+# main():  line 55
+# main_frame1():        # make frame1 only               line 98
+# main_frame1_data():                                    line 192 
+# main_save_csv( output_data , dir1 , filename ):        line 333
+# main_save_file( fig , dir1 , filename ):               line 356
 # https://github.com/Boettcher1960/5_CO2_EEI_T
 #
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
@@ -12,15 +17,8 @@ v = "5R36" # frame7
 # andrew dessler python for perciptation
 #    https://github.com/aedessler/precipitable-water
 #
-# main():  line 55
-# main_frame1():        # make frame1 only               line 98
-# main_frame1_data():                                    line 192 
-# main_save_csv( output_data , dir1 , filename ):        line 333
-# main_save_file( fig , dir1 , filename ):               line 356
-
-# 
+# copernicus tool
 #
-
 
 import matplotlib.pyplot as plt
 import pandas as pd

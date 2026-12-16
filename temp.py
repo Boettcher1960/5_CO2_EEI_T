@@ -2093,7 +2093,7 @@ def temp_era5_frame7():
                 f"{row.temperature_2024:9.3f}  "
                 f"{row.cumulative_difference:22.3f}")
 
-        for row in comparison.tail(5).itertuples(index=False):
+        for row in comparison.tail(255).itertuples(index=False):
             print(
                 f"{row.source_date_2026:%Y-%m-%d}  "
                 #f"{row.source_date_2024:%Y-%m-%d}  "
