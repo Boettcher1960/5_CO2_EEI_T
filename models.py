@@ -1876,7 +1876,11 @@ x_frame1_max = 2027   # 2028   2065
 y_68min = 0  # for era5 Temperature
 y_68max = 2.4 # for era5 Temperature 
 
-In the line
-
+After the line 
+# text_line450 plot squares for SON DJF MAM JJA before text8
+plot the SON square before the text SON
+plot the DJF square before the text DJF
+plot the MAM square before the text MAM
+plot the JJA square before the text JJA
 
 """

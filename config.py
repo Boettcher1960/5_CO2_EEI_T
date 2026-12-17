@@ -186,7 +186,7 @@ c801="#111bcb" # color in frmame 8
 c802="#c909c9ec" # color in frmame 8
 
 # Text definitions (added missing print texts)
-text8 = "Hansen Seasonal Temperature in °C  SON DJF MAM JJA                       8"
+text8 = "Hansen Seasonal Temperature in °C"
 blue22_text      = "blue dots: CO$_2$ measured at Mauna Loa (2025 = 427.35 ppm)                            22"
 text23 = "CO$_2$ calculated dashed blue line      CO2 = 0.0132251t² - 51.0337t + 49,536 ppm    23"
 text25 = "green: CO$_2$ in ppm    NOAA     800_000 year ice data                                                 25"
@@ -348,7 +348,7 @@ y_808min = 0.5 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 1990   # 2005   2000
+x_frame1_min = 2014   # 2005   2000
 x_frame1_max = 2027   # 2028   2065
 x_frame5_min = 1980   # 2005   2000
 x_frame5_max = 2050   # 2028   2065

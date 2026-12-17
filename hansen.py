@@ -14,6 +14,81 @@ from config import *
 from data_processing import daily_temperature_offset
 
 
+def plot_hansen_seasonal_means(ax, input_csv="temp/era5.csv"):
+    """Overlay complete offset-adjusted seasonal means on an existing axis."""
+    data = pd.read_csv(input_csv, usecols=["date", "ano_91-20"])
+    data["date"] = pd.to_datetime(data["date"], errors="raise")
+    data["ano_91-20"] = pd.to_numeric(data["ano_91-20"], errors="raise")
+    data = data.dropna(subset=["date", "ano_91-20"]).sort_values("date")
+
+    day_numbers = data["date"].dt.dayofyear.to_numpy(dtype=float)
+    leap_years = data["date"].dt.is_leap_year.to_numpy()
+    months = data["date"].dt.month.to_numpy()
+    days = data["date"].dt.day.to_numpy()
+    day_numbers[leap_years & (months > 2)] -= 1
+    day_numbers[leap_years & (months == 2) & (days == 29)] -= 0.5
+    data["temperature"] = data["ano_91-20"] + daily_temperature_offset(day_numbers)
+
+    season_specs = (
+        ("SON", (9, 10, 11), 9, 1, 12, 1, 10, 16, "#c98949"),
+        ("DJF", (12, 1, 2), 12, 1, 3, 1, 1, 15, "blue"),
+        ("MAM", (3, 4, 5), 3, 1, 6, 1, 4, 15, "lightgreen"),
+        ("JJA", (6, 7, 8), 6, 1, 9, 1, 7, 16, "red"),
+    )
+    summaries = {}
+    for name, season_months, start_month, start_day, end_month, end_day, mid_month, mid_day, color in season_specs:
+        season_data = data.loc[data["date"].dt.month.isin(season_months)].copy()
+        season_data["season_year"] = season_data["date"].dt.year
+        if name == "DJF":
+            season_data["season_year"] += season_data["date"].dt.month.eq(12).astype(int)
+
+        summary = (
+            season_data.groupby("season_year")
+            .agg(mean_temperature=("temperature", "mean"), day_count=("date", "nunique"))
+            .reset_index()
+        )
+        expected_days = {
+            year: (
+                pd.Timestamp(year=year, month=end_month, day=end_day)
+                - pd.Timestamp(
+                    year=year - (1 if name == "DJF" else 0),
+                    month=start_month,
+                    day=start_day,
+                )
+            ).days
+            for year in summary["season_year"]
+        }
+        summary = summary.loc[
+            summary.apply(
+                lambda row: row["day_count"] == expected_days[row["season_year"]],
+                axis=1,
+            )
+        ].copy()
+        summary["season_date"] = pd.to_datetime(
+            {
+                "year": summary["season_year"],
+                "month": mid_month,
+                "day": mid_day,
+            }
+        )
+        days_in_year = np.where(summary["season_date"].dt.is_leap_year, 366, 365)
+        summary["decimal_date"] = (
+            summary["season_date"].dt.year
+            + summary["season_date"].dt.dayofyear / days_in_year
+        )
+        summaries[name] = summary
+        ax.scatter(
+            summary["decimal_date"],
+            summary["mean_temperature"],
+            color=color,
+            marker="s",
+            s=49,
+            edgecolors="black",
+            zorder=8,
+        )
+    return summaries
+
+
 
 ###########################################################################
 #   frame8    hansen_era5_frame8

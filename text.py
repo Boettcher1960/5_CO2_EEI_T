@@ -446,11 +446,31 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     # print("text_342: plot34_CO2_emission = ", plot34_CO2_emission) # 34.8
 
     if plot8_hansen_seasons == 4: # print legend row 4
-        # text_3_add_legend_line(fig, lr2x1, lr2x2, lr4y, c22)
-        # text_line450 plot squares for SON DJF MAM JJA before text8
-
-        # 
-        text_4_add_text(ax1, tr2x, tr4y, text8, "black", trs)
+        text_4_add_text(
+            ax1, tr2x, tr4y, "Hansen Seasonal Temperature in °C", "black", trs
+        )
+        season_legend = (
+            (0.51, "SON", "#c98949"),
+            (0.62, "DJF", "blue"),
+            (0.73, "MAM", "lightgreen"),
+            (0.84, "JJA", "red"),
+        )
+        for marker_x, season_name, season_color in season_legend:
+            ax1.scatter(
+                marker_x,
+                tr4y + 0.008,
+                transform=ax1.transAxes,
+                color=season_color,
+                marker="s",
+                s=49,
+                edgecolors="black",
+                clip_on=False,
+                zorder=10,
+            )
+            text_4_add_text(
+                ax1, marker_x + 0.012, tr4y, season_name, "black", trs
+            )
+        text_4_add_text(ax1, 0.95, tr4y, "8", "black", trs)
     elif plot22_CO2_Mauna_Loa == 4: # 22.5.4 legend row 4
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr4y, c22)
         text_4_add_text(ax1, tr2x, tr4y, 

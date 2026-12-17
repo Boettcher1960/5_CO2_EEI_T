@@ -1,5 +1,5 @@
 # main.py
-v = "5R63" # frame1
+v = "5R64" # frame1
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -136,6 +136,11 @@ def main_frame1():  # make one figure only
     
     # Add vertical bands
     add_vertical_bands(ax1, C280)
+
+    if plot8_hansen_seasons == 4:
+        from hansen import plot_hansen_seasonal_means
+
+        plot_hansen_seasonal_means(ax1)
     
     # Add temperature band if temperature plots are active # 74.9
     if plot71_temperature > 0 or plot72_AESS_T > 0 or plot73_ECS_T > 0 or plot74_GIS_T > 0:
