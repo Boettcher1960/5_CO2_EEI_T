@@ -314,7 +314,50 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
 
     ########################## row 3 ################################
     # print line 3 below the plot
-    if plot22_CO2_Mauna_Loa == 3: # 22.5.3 legend row 3
+    if plot8_hansen_seasons == 3 and frame8_seasons in (1, 2, 4):
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, "black")
+        # print legend row 4
+        legend_title = (
+            "Hansen Annual Temperature in °C"
+            if frame8_seasons == 1
+            else "Hansen Seasonal Temperature in °C"
+        )
+        text_4_add_text(
+            ax1, tr2x, tr3y, legend_title, "black", trs
+        )
+        if frame8_seasons == 1:
+            season_legend = ((0.60, "Jan-Dec", "black"),)
+        elif frame8_seasons == 2:
+            season_legend = (
+                (0.60, "SON", "#c98949"),
+                (0.72, "DJF", "blue"),
+            )
+        else:
+            season_legend = (
+                (0.51, "SON", "#c98949"),
+                (0.62, "DJF", "blue"),
+                (0.73, "MAM", "lightgreen"),
+                (0.84, "JJA", "red"),
+            )
+        for marker_x, season_name, season_color in season_legend:
+            ax1.scatter(
+                marker_x,
+                tr3y + 0.008,
+                transform=ax1.transAxes,
+                color=season_color,
+                marker="s",
+                s=49,
+                edgecolors="black",
+                clip_on=False,
+                zorder=10,
+            )
+            text_4_add_text(
+                ax1, marker_x + 0.012, tr3y, season_name, "black", trs
+            )
+        text_4_add_text(ax1, 0.95, tr3y, "8", "black", trs)
+
+
+    elif plot22_CO2_Mauna_Loa == 3: # 22.5.3 legend row 3
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c22)
         text_4_add_text(ax1, tr2x, tr3y, 
                     blue22_text, 
@@ -447,6 +490,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
 
     if plot8_hansen_seasons == 4 and frame8_seasons in (1, 2, 4):
         # print legend row 4
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr4y, "black")
         legend_title = (
             "Hansen Annual Temperature in °C"
             if frame8_seasons == 1

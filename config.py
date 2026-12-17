@@ -47,7 +47,7 @@ yr_150    = 150  #  240 - 150 = 90 ( 60 * 4 = 240      plot8_right_y_axe_for_T_7
 yr_delete = 1 # 9 = delete all axes delete axe 4
 
 #
-plot8_hansen_seasons = 4 # 0 , 4 plot frame 8 in line 4
+plot8_hansen_seasons = 4 # 0 , 3 , 4 plot frame 8 in line 3 , 4
 
 # Plot configuration flags
 plot22_CO2_Mauna_Loa = 0 # 2 ,3    22.1 declare global integer variable (2= print in line 2)
@@ -115,7 +115,7 @@ linear_41_75 = 0 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
-era365_79 = 91 # era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
+era365_79 = 30 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
 line2_play = 68  # 60 61  62
