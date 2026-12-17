@@ -1,5 +1,5 @@
 # main.py
-v = "5R66" # frame1
+v = "5R67" # frame1
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -21,6 +21,7 @@ v = "5R66" # frame1
 #
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator, StrMethodFormatter
 import pandas as pd
 import numpy as np
 import os
@@ -157,6 +158,8 @@ def main_frame1():  # make one figure only
     
     # Add x-axis label
     ax1.set_xlabel("year", fontsize=20)
+    ax1.xaxis.set_major_locator(MaxNLocator(nbins=10, integer=True))
+    ax1.xaxis.set_major_formatter(StrMethodFormatter("{x:.0f}"))
     plt.xticks(fontsize=20)
     ax1.tick_params(axis="x", labelcolor="black", labelsize=20)
     

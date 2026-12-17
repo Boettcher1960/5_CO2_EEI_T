@@ -1898,4 +1898,12 @@ main_frame1()
 if frame8_seasons == 1 plot a black square which is the Janury to December average.
 connect the black boxes with a black line
 
+modify
+main_frame1()
+to print only the year on  x axis
+do not print 2027.0
+do not print 2026.4
+
+
+
 """

@@ -302,8 +302,8 @@ y_67max = 0.2862  # 0.286 albedo in %
 y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 0  # for era5 Temperature
-y_68max = 2.4 # for era5 Temperature 
+y_68min = 1  # for era5 Temperature
+y_68max = 2 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
 y_69max = -1.6  # albedo anomaly in W/m2
@@ -328,8 +328,8 @@ y_77min = 0 #  Temperature
 y_77max = 2.5 #  Temperature 
 y_78min = 0.6 #  for Tom Harris Temperature 
 y_78max = 2.4 #  for Tom Harris Temperature
-y_79min = 0 #  for era5 365 days Temperature
-y_79max = 2.4 #  for era5 365 days Temperature
+y_79min = 1 #  for era5 365 days Temperature
+y_79max = 2 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
 x_303min = 200   # 125  frame3 CO2 x axis 
@@ -348,8 +348,8 @@ y_808min = 0.5 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2023   # 2005   2000
-x_frame1_max = 2027   # 2028   2065
+x_frame1_min = 2014.9   # 2005   2000
+x_frame1_max = 2027.1   # 2028   2065
 x_frame5_min = 1980   # 2005   2000
 x_frame5_max = 2050   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
