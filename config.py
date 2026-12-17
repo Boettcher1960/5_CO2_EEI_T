@@ -29,7 +29,7 @@ frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 33 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
-frame8_seasons = 4 # 0 , 1 , 4 , 2
+frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
@@ -348,7 +348,7 @@ y_808min = 0.5 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2014   # 2005   2000
+x_frame1_min = 2023   # 2005   2000
 x_frame1_max = 2027   # 2028   2065
 x_frame5_min = 1980   # 2005   2000
 x_frame5_max = 2050   # 2028   2065

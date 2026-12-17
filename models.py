@@ -1887,5 +1887,15 @@ modify
 main_frame1()
 to connect the SON and DJF and MOA and JJA items with a black line
 
+modify
+main_frame1()
+if frame8_seasons == 2 plot only  SON and DJF
+if frame8_seasons == 1 do not plot SON DJF MAM, JJA items.
+if frame8_seasons == 1 plot a black square which is the Janury to December average.
+
+modify
+main_frame1()
+if frame8_seasons == 1 plot a black square which is the Janury to December average.
+connect the black boxes with a black line
 
 """

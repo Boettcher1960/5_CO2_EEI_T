@@ -14,8 +14,17 @@ from config import *
 from data_processing import daily_temperature_offset
 
 
-def plot_hansen_seasonal_means(ax, input_csv="temp/era5.csv"):
-    """Overlay complete offset-adjusted seasonal means on an existing axis."""
+def plot_hansen_seasonal_means(
+    ax, input_csv="temp/era5.csv", season_mode=None
+):
+    """Overlay the configured offset-adjusted seasonal means on an axis."""
+    if season_mode is None:
+        season_mode = frame8_seasons
+    if season_mode not in (0, 1, 2, 4):
+        raise ValueError(f"Unsupported frame8_seasons value: {season_mode!r}")
+    if season_mode == 0:
+        return {}
+
     data = pd.read_csv(input_csv, usecols=["date", "ano_91-20"])
     data["date"] = pd.to_datetime(data["date"], errors="raise")
     data["ano_91-20"] = pd.to_numeric(data["ano_91-20"], errors="raise")
@@ -77,10 +86,64 @@ def plot_hansen_seasonal_means(ax, input_csv="temp/era5.csv"):
             + summary["season_date"].dt.dayofyear / days_in_year
         )
         summaries[name] = summary
+
+    if season_mode == 1:
+        annual_summary = (
+            data.assign(season_year=data["date"].dt.year)
+            .groupby("season_year")
+            .agg(mean_temperature=("temperature", "mean"), day_count=("date", "nunique"))
+            .reset_index()
+        )
+        expected_annual_days = {
+            year: (
+                pd.Timestamp(year=year + 1, month=1, day=1)
+                - pd.Timestamp(year=year, month=1, day=1)
+            ).days
+            for year in annual_summary["season_year"]
+        }
+        annual_summary = annual_summary.loc[
+            annual_summary.apply(
+                lambda row: row["day_count"]
+                == expected_annual_days[row["season_year"]],
+                axis=1,
+            )
+        ].copy()
+        annual_summary["season_date"] = pd.to_datetime(
+            {"year": annual_summary["season_year"], "month": 7, "day": 1}
+        )
+        days_in_year = np.where(
+            annual_summary["season_date"].dt.is_leap_year, 366, 365
+        )
+        annual_summary["decimal_date"] = (
+            annual_summary["season_date"].dt.year
+            + annual_summary["season_date"].dt.dayofyear / days_in_year
+        )
+        ax.plot(
+            annual_summary["decimal_date"],
+            annual_summary["mean_temperature"],
+            color="black",
+            linewidth=0.8,
+            zorder=7,
+        )
+        ax.scatter(
+            annual_summary["decimal_date"],
+            annual_summary["mean_temperature"],
+            color="black",
+            marker="s",
+            s=49,
+            edgecolors="black",
+            zorder=8,
+        )
+        return {"ANN": annual_summary}
+
+    selected_names = ("SON", "DJF") if season_mode == 2 else ("SON", "DJF", "MAM", "JJA")
+    season_colors = {spec[0]: spec[-1] for spec in season_specs}
+    selected_summaries = {name: summaries[name] for name in selected_names}
+    for name, summary in selected_summaries.items():
         ax.scatter(
             summary["decimal_date"],
             summary["mean_temperature"],
-            color=color,
+            color=season_colors[name],
             marker="s",
             s=49,
             edgecolors="black",
@@ -90,7 +153,7 @@ def plot_hansen_seasonal_means(ax, input_csv="temp/era5.csv"):
     seasonal_line = pd.concat(
         [
             summary[["decimal_date", "mean_temperature"]]
-            for summary in summaries.values()
+            for summary in selected_summaries.values()
         ],
         ignore_index=True,
     ).sort_values("decimal_date")
@@ -101,7 +164,7 @@ def plot_hansen_seasonal_means(ax, input_csv="temp/era5.csv"):
         linewidth=0.8,
         zorder=7,
     )
-    return summaries
+    return selected_summaries
 
 
 

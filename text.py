@@ -445,16 +445,30 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     # print line 4 below the plot
     # print("text_342: plot34_CO2_emission = ", plot34_CO2_emission) # 34.8
 
-    if plot8_hansen_seasons == 4: # print legend row 4
+    if plot8_hansen_seasons == 4 and frame8_seasons in (1, 2, 4):
+        # print legend row 4
+        legend_title = (
+            "Hansen Annual Temperature in °C"
+            if frame8_seasons == 1
+            else "Hansen Seasonal Temperature in °C"
+        )
         text_4_add_text(
-            ax1, tr2x, tr4y, "Hansen Seasonal Temperature in °C", "black", trs
+            ax1, tr2x, tr4y, legend_title, "black", trs
         )
-        season_legend = (
-            (0.51, "SON", "#c98949"),
-            (0.62, "DJF", "blue"),
-            (0.73, "MAM", "lightgreen"),
-            (0.84, "JJA", "red"),
-        )
+        if frame8_seasons == 1:
+            season_legend = ((0.60, "Jan-Dec", "black"),)
+        elif frame8_seasons == 2:
+            season_legend = (
+                (0.60, "SON", "#c98949"),
+                (0.72, "DJF", "blue"),
+            )
+        else:
+            season_legend = (
+                (0.51, "SON", "#c98949"),
+                (0.62, "DJF", "blue"),
+                (0.73, "MAM", "lightgreen"),
+                (0.84, "JJA", "red"),
+            )
         for marker_x, season_name, season_color in season_legend:
             ax1.scatter(
                 marker_x,
