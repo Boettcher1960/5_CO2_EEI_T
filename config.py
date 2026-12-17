@@ -47,7 +47,7 @@ yr_150    = 150  #  240 - 150 = 90 ( 60 * 4 = 240      plot8_right_y_axe_for_T_7
 yr_delete = 1 # 9 = delete all axes delete axe 4
 
 #
-plot8_hansen_seasons = 4 # plot frame 8 in line 4
+plot8_hansen_seasons = 4 # 0 , 4 plot frame 8 in line 4
 
 # Plot configuration flags
 plot22_CO2_Mauna_Loa = 0 # 2 ,3    22.1 declare global integer variable (2= print in line 2)
@@ -186,6 +186,7 @@ c801="#111bcb" # color in frmame 8
 c802="#c909c9ec" # color in frmame 8
 
 # Text definitions (added missing print texts)
+text8 = "Hansen Seasonal Temperature in °C  SON DJF MAM JJA                       8"
 blue22_text      = "blue dots: CO$_2$ measured at Mauna Loa (2025 = 427.35 ppm)                            22"
 text23 = "CO$_2$ calculated dashed blue line      CO2 = 0.0132251t² - 51.0337t + 49,536 ppm    23"
 text25 = "green: CO$_2$ in ppm    NOAA     800_000 year ice data                                                 25"

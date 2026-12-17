@@ -1866,4 +1866,17 @@ example
 x_frame8_min = 2015-09-30   # 2005   2000
 x_frame8_max = 2016-05-01   # 2028   2065
 
+modify
+main_frame1()
+if plot8_hansen_seasons == 0 do nothing
+if plot8_hansen_seasons == 4 plot the SON and DJF and MOA and JJA items from    hansen_era5_frame8 into main_frame1().
+The scaling for main_frame1() is unchanged: 
+x_frame1_min = 1990   # 2005   2000
+x_frame1_max = 2027   # 2028   2065
+y_68min = 0  # for era5 Temperature
+y_68max = 2.4 # for era5 Temperature 
+
+In the line
+
+
 """
