@@ -51,6 +51,11 @@ def hansen_era5_frame8():
     # x_frame8_max = 2050
     # frame8.10 consider 1461 days consider 4 years
     rolling_rows = frame8
+    x_frame8_start = pd.Timestamp(x_frame8_min)
+    x_frame8_end = pd.Timestamp(x_frame8_max)
+    if x_frame8_start > x_frame8_end:
+        raise ValueError("x_frame8_min must be on or before x_frame8_max")
+    fit_origin_year = x_frame8_start.year
 
     # frame8.11 error 
     if not isinstance(rolling_rows, int) or rolling_rows < 1:
@@ -289,7 +294,7 @@ def hansen_era5_frame8():
             f"linear fit2; got {len(linear_fit2_data)}"
         )
     # frame8.37
-    linear_fit2_x = linear_fit2_data["digital_date"] - x_frame8_min
+    linear_fit2_x = linear_fit2_data["digital_date"] - fit_origin_year
     # frame8.38
     linear_fit2_coefficients = np.polyfit(
         linear_fit2_x, linear_fit2_data["temp_average"], 1
@@ -301,12 +306,12 @@ def hansen_era5_frame8():
         [
             linear_fit2_coefficients[0],
             linear_fit2_coefficients[1]
-            - linear_fit2_coefficients[0] * x_frame8_min,
+            - linear_fit2_coefficients[0] * fit_origin_year,
         ]
     )
     # frame8.43
     linear_fit2_crossing_year = (
-        x_frame8_min
+        fit_origin_year
         + (2.0 - linear_fit2_coefficients[1]) / linear_fit2_coefficients[0]
         if linear_fit2_coefficients[0] > 0
         else float("nan")
@@ -338,10 +343,7 @@ def hansen_era5_frame8():
 
     # frame8.54  Fit only valid smoothed observations within the requested fitting period.
     fit_data = data.loc[
-        data["date"].between(
-            pd.Timestamp(year=x_frame8_min, month=1, day=1),
-            pd.Timestamp(year=x_frame8_max, month=12, day=31),
-        )
+        data["date"].between(x_frame8_start, x_frame8_end)
         & data["temp_average"].notna()
     ].copy()
     # frame8.58 error 507
@@ -351,7 +353,7 @@ def hansen_era5_frame8():
             f"{x_frame8_min} through {x_frame8_max} are required for fitting"
         )
     # frame8.60 length of data rows
-    fit_x = fit_data["digital_date"] - x_frame8_min
+    fit_x = fit_data["digital_date"] - fit_origin_year
     # frame8.61 quadratic_coefficients
     quadratic_coefficients = np.polyfit(fit_x, fit_data["temp_average"], 2)
     # frame8.65 Find the first upward 2°C crossing after the latest observation.
@@ -363,7 +365,7 @@ def hansen_era5_frame8():
         ]
     )
     # frame8.66
-    latest_fit_x = data["digital_date"].iloc[-1] - x_frame8_min
+    latest_fit_x = data["digital_date"].iloc[-1] - fit_origin_year
     # frame8.67
     future_upward_roots = [
         root.real
@@ -375,7 +377,7 @@ def hansen_era5_frame8():
     ]
     # frame8.68
     year_pass_2C_quadratic = (
-        float(min(future_upward_roots) + x_frame8_min)
+        float(min(future_upward_roots) + fit_origin_year)
         if future_upward_roots
         else float("nan")
     )
@@ -398,7 +400,7 @@ def hansen_era5_frame8():
     ]
     # frame8.74
     year_pass_1C7_quadratic = (
-        float(min(future_upward_roots_1C7) + x_frame8_min)
+        float(min(future_upward_roots_1C7) + fit_origin_year)
         if future_upward_roots_1C7
         else float("nan")
     )
@@ -421,7 +423,7 @@ def hansen_era5_frame8():
     ]
     # frame8.80
     year_pass_2C5_quadratic = (
-        float(min(future_upward_roots_2C5) + x_frame8_min)
+        float(min(future_upward_roots_2C5) + fit_origin_year)
         if future_upward_roots_2C5
         else float("nan")
     )
@@ -431,7 +433,7 @@ def hansen_era5_frame8():
     linear_year_coefficients = np.array(
         [
             linear_coefficients[0],
-            linear_coefficients[1] - linear_coefficients[0] * x_frame8_min,
+            linear_coefficients[1] - linear_coefficients[0] * fit_origin_year,
         ]
     )
     # frame8.85
@@ -439,15 +441,15 @@ def hansen_era5_frame8():
         [
             quadratic_coefficients[0],
             quadratic_coefficients[1]
-            - 2 * quadratic_coefficients[0] * x_frame8_min,
-            quadratic_coefficients[0] * x_frame8_min**2
-            - quadratic_coefficients[1] * x_frame8_min
+            - 2 * quadratic_coefficients[0] * fit_origin_year,
+            quadratic_coefficients[0] * fit_origin_year**2
+            - quadratic_coefficients[1] * fit_origin_year
             + quadratic_coefficients[2],
         ]
     )
     # frame8.87
     linear_crossing_year = (
-        x_frame8_min + (2.0 - linear_coefficients[1]) / linear_coefficients[0]
+        fit_origin_year + (2.0 - linear_coefficients[1]) / linear_coefficients[0]
         if linear_coefficients[0] > 0
         else float("nan")
     )
@@ -487,9 +489,9 @@ def hansen_era5_frame8():
     # frame8.106
     output_data["quadratic_fit"] = np.nan
     # frame8.107
-    all_fit_x = data["digital_date"] - x_frame8_min
+    all_fit_x = data["digital_date"] - fit_origin_year
     # frame8.108
-    fit_rows = data["date"] >= pd.Timestamp(year=x_frame8_min, month=1, day=1)
+    fit_rows = data["date"] >= x_frame8_start
     # frame8.110
     output_data.loc[fit_rows, "linear_fit"] = np.polyval(
         linear_coefficients, all_fit_x.loc[fit_rows]
@@ -501,9 +503,7 @@ def hansen_era5_frame8():
 
 
     # frame8.115 Extend both fitted curves monthly to the requested end year.
-    forecast_dates = pd.date_range(
-        f"{x_frame8_min}-01-01", f"{x_frame8_max}-12-01", freq="MS"
-    )
+    forecast_dates = pd.date_range(x_frame8_start, x_frame8_end, freq="MS")
     # frame8.116
     forecast_decimal_year = (
         forecast_dates.year
@@ -511,7 +511,7 @@ def hansen_era5_frame8():
         / np.where(forecast_dates.is_leap_year, 366, 365)
     )
     # frame8.118
-    forecast_x = forecast_decimal_year - x_frame8_min
+    forecast_x = forecast_decimal_year - fit_origin_year
     # frame8.119
     forecast_quadratic_fit = np.polyval(quadratic_coefficients, forecast_x)
     # frame8.120
@@ -524,10 +524,7 @@ def hansen_era5_frame8():
     )
     # frame8.123
     plot_data = data.loc[
-        data["date"].between(
-            pd.Timestamp(year=x_frame8_min, month=1, day=1),
-            pd.Timestamp(year=x_frame8_max, month=12, day=31),
-        )
+        data["date"].between(x_frame8_start, x_frame8_end)
         & data["temp_average"].notna()
     ]
     # frame8.125
@@ -803,7 +800,7 @@ def hansen_era5_frame8():
        ax.annotate(
         "Super El Nino 0.3°C jump to 1.55°C 2025",
         xy=(
-            pd.Timestamp("2016-01-25"),   # x   0....1 right
+            pd.Timestamp("2016-01-15"),   # x   0....1 right
             1.55,  # (y_601min + y_601max)
         ),
         xycoords="data",
@@ -924,26 +921,24 @@ def hansen_era5_frame8():
 
 
     # frame8.200 x axis
-    ax.set_xlabel("Year")
+    ax.set_xlabel("Date")
     # frame8.160 y axis
     ax.set_ylabel("Temperature Anomaly (°C)")
     # frame8.170
-    ax.set_xlim(
-        pd.Timestamp(year=x_frame8_min, month=1, day=1),
-        pd.Timestamp(year=x_frame8_max, month=12, day=31),
-    )
+    ax.set_xlim(x_frame8_start, x_frame8_end)
     # frame8.174 scale the y axis, as declared in config.py
     ax.set_ylim(y_808min, y_808max)
 
     # frame8.180 print legend inside the plot
     ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.yaxis.set_minor_locator(MultipleLocator(0.1))
-    ax.xaxis.set_major_locator(mdates.YearLocator(5))
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    date_locator = mdates.AutoDateLocator(minticks=4, maxticks=8)
+    ax.xaxis.set_major_locator(date_locator)
+    ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(date_locator))
     # frame8.200
     year_gridlines = pd.date_range(
-        start=f"{x_frame8_min}-01-01",
-        end=f"{x_frame8_max}-01-01",
+        start=x_frame8_start,
+        end=x_frame8_end,
         freq="YS",
     )
     five_year_gridlines = year_gridlines[year_gridlines.year % 5 == 0]

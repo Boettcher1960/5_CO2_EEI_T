@@ -1861,8 +1861,9 @@ For frame8_seasons == 2 do not plot MAM, JJA items.
 
 
 modify
-hansen_era5_frame8()
-For frame8_seasons == 1 plot a black square which is the Janury to December average.
-and connect the black squares with a black line
+hansen_era5_frame8()to scale the x axis with dates 
+example
+x_frame8_min = 2015-09-30   # 2005   2000
+x_frame8_max = 2016-05-01   # 2028   2065
 
 """
