@@ -115,7 +115,7 @@ linear_41_75 = 0 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
-era365_79 = 30 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
+era365_79 = 1 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
 line2_play = 68  # 60 61  62
@@ -177,7 +177,7 @@ c76 = "#13DF2F84"
 c77 = "#34753D84"
 c78 = "#9D2A9984"
 c79 = "#EA0F0F84"
-c79 = "red"
+c79 = "black"
 
 c502="pink"
 c601="#b22222" # color in frmame 6 for temperature_average_365_days
@@ -303,7 +303,7 @@ y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
 y_68min = 1  # for era5 Temperature
-y_68max = 2 # for era5 Temperature 
+y_68max = 2.5 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
 y_69max = -1.6  # albedo anomaly in W/m2
@@ -329,7 +329,7 @@ y_77max = 2.5 #  Temperature
 y_78min = 0.6 #  for Tom Harris Temperature 
 y_78max = 2.4 #  for Tom Harris Temperature
 y_79min = 1 #  for era5 365 days Temperature
-y_79max = 2 #  for era5 365 days Temperature
+y_79max = 2.5 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
 x_303min = 200   # 125  frame3 CO2 x axis 
@@ -344,18 +344,18 @@ y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
-y_808min = 0.5 # manimum 0.5°C for frame 8
+y_808min = 0.3 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2014.9   # 2005   2000
+x_frame1_min = 2025.9   # 2005   2000
 x_frame1_max = 2027.1   # 2028   2065
 x_frame5_min = 1980   # 2005   2000
 x_frame5_max = 2050   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
-x_frame8_min = "1997-09-30"   # 2005   2000
+x_frame8_min = "1989-01-30"   # 2005   2000
 x_frame8_max = "2028-02-01"   # 2028   2065
 
 

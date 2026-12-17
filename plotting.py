@@ -1692,7 +1692,7 @@ def plot_9_create_all_plots(ax1, data):
            # The left axis is already configured in plot_1_axe
         else:
            ax79 = ax1.twinx()
-           if era365_79 < 15:  lw=0.1
+           if era365_79 < 15:  lw=0.5
            elif era365_79 < 50:  lw=0.4
            else:  lw=2
            ax79.plot(data['era_79']["decimal_year"], data['era_79']["T_average"], '-', 
