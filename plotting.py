@@ -239,7 +239,7 @@ def plot_1_axe(ax1):
     elif line2_play == 68:
          ax1.spines.left.set_position(("outward", 0))
          ax1.set_ylim(y_68min, y_68max)
-         ax1.set_ylabel("Temperature from ERA5    [°C] ", color=c68, fontsize=20)
+         ax1.set_ylabel("Temperature Anomaly from ERA5  in °C", color=c68, fontsize=20)
          ax1.tick_params(axis="y", labelcolor=c68, labelsize=20)
          y_mayor_ticks = 0.500 # 0.200 
          y_minor_ticks = 0.10 # 0.050

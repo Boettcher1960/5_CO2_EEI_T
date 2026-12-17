@@ -133,7 +133,7 @@ def text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, yl_mode):
             header = f"Earth’s albedo (reflectivity, in percent) CERES data from Aug. 2026    Plot {x_frame1_min} to {x_frame1_max}."
             ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,    transform=ax1.transAxes)
     elif line2_play == 68   :
-        header = f"Temperature in °C measured era5 and calculated with EEI    Plot {x_frame1_min} to {x_frame1_max}."
+        header = f"Global Temperature Anomaly in °C  era5   Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot71_temperature == 2:
         header = f"Temperature in °C     71 quadratic calculation      year {x_frame1_min} to {x_frame1_max}"
@@ -435,7 +435,10 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     elif plot_T_78 == 3: # 78.5.3 legend
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c78)
         text_4_add_text(ax1, tr2x, tr3y, text78, c78, trs)
-
+    elif era365_79 > 0 and line3_play == 79:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c79)
+        p79_text = f"Temperature in °C climate.copernicus.eu/datasets/-era5-single-levels   {era365_79} days    79"
+        text_4_add_text(ax1, tr2x, tr3y, p79_text, c79, trs)
 
     # row 4,      print line 4 below the plot ,     text_9_print_7_lines() ,           line 229
     ########################## row 4 ################################

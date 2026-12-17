@@ -12,7 +12,7 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 0   #  0 means create no old figure 1= make old figure
+frame1 = 1   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
@@ -28,7 +28,7 @@ frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 33 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 30  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1 , 4 , 2
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
@@ -45,6 +45,9 @@ figure_number  = 0 # 0,1,4 write figure 4 in the headline for substack
 yr_60  = 60  # 60 50 (0=no right yaxis) 60 * 4 = 240 pixel to the right
 yr_150    = 150  #  240 - 150 = 90 ( 60 * 4 = 240      plot8_right_y_axe_for_T_74
 yr_delete = 1 # 9 = delete all axes delete axe 4
+
+#
+plot8_hansen_seasons = 4 # plot frame 8 in line 4
 
 # Plot configuration flags
 plot22_CO2_Mauna_Loa = 0 # 2 ,3    22.1 declare global integer variable (2= print in line 2)
@@ -99,7 +102,7 @@ play_64_ASR_anomaly = 0 #  12 , 24 , 48 # absorbed solar radiation ASR anomaly =
 play_65_ASR         = 0 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
 play_66_OLR         = 0 # 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
 play_67_albedo      = 0   # line2 1..12..48..99 create 1..12..48..99 CERES
-play68_ERA          = 30 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+play68_ERA          = 365 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 play69_AA           = 0 # 48 , 3,  7 , 11, 12, 13,48    albedo anomaly  # 69.12
 play69_AA_in = "work/69a_AA_Albedo_anomaly_2026_08.txt"  # 69.13  config.py   play69_AA_in = "69a_AA_Albedo_anomaly_2026_08.txt" input filename
 
@@ -112,11 +115,11 @@ linear_41_75 = 0 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
-era365_79 = 365 # era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
+era365_79 = 30 # era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
-line2_play = 79  # 60 61  62
-line3_play = 68  # 60 play_62_EEA #   68 play68_ERA = 720
+line2_play = 68  # 60 61  62
+line3_play = 79  # 60 play_62_EEA #   68 play68_ERA = 720
 line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
 line5_play = 0  # 62 61 68 79
 line6_play = 0
@@ -158,11 +161,11 @@ c63 = "#1652D490"
 c64 = "#D91919A6"
 c65 = "#1E37B9E0"
 c66 = "#1E37B9E0"
-c67 = "#0F9BE190"
+c67 = "#0996C9DF"
 c67 = "red"
 c68 = "#0F9735D3"
-c68 = "#173DC8D2"
-c69 = "#1853D190"
+c68 = "#157593D2"
+c69 = "#0ABBECFF"
 
 c71 = "red"
 c71 =  "#AB263590"
@@ -340,7 +343,7 @@ y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
-y_808min = 1.3 # manimum 0.5°C for frame 8
+y_808min = 0.5 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
@@ -351,8 +354,8 @@ x_frame5_max = 2050   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
-x_frame8_min = "2025-09-30"   # 2005   2000
-x_frame8_max = "2027-02-01"   # 2028   2065
+x_frame8_min = "1997-09-30"   # 2005   2000
+x_frame8_max = "2028-02-01"   # 2028   2065
 
 
 box303_3Ma = 5 # in figure 304 line 5 print 400 ppm resulted in 3C warming in the Pliocene, 3-4 million years ago
