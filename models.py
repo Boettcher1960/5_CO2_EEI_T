@@ -1883,4 +1883,9 @@ plot the DJF square before the text DJF
 plot the MAM square before the text MAM
 plot the JJA square before the text JJA
 
+modify
+main_frame1()
+to connect the SON and DJF and MOA and JJA items with a black line
+
+
 """

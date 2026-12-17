@@ -86,6 +86,21 @@ def plot_hansen_seasonal_means(ax, input_csv="temp/era5.csv"):
             edgecolors="black",
             zorder=8,
         )
+
+    seasonal_line = pd.concat(
+        [
+            summary[["decimal_date", "mean_temperature"]]
+            for summary in summaries.values()
+        ],
+        ignore_index=True,
+    ).sort_values("decimal_date")
+    ax.plot(
+        seasonal_line["decimal_date"],
+        seasonal_line["mean_temperature"],
+        color="black",
+        linewidth=0.8,
+        zorder=7,
+    )
     return summaries
 
 
