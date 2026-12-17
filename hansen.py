@@ -39,6 +39,11 @@ def hansen_era5_frame8():
         "https://sites.ecmwf.int/data/climatepulse/data/series/"
         "era5_daily_series_2t_global.csv"
     )
+    if frame8_seasons not in (0, 1, 2, 4, 7):
+        raise ValueError(
+            "frame8_seasons must be 0, 1, 2, or 4; "
+            f"got {frame8_seasons!r}"
+        )
     output_csv = "temp/frame8_ERA5.csv"
     output_plot = "temp/frame8_era5_temperature.png"
     # output_plot2 = "temp/figure6_era5.png"
@@ -191,6 +196,35 @@ def hansen_era5_frame8():
     for season in jja_summary.itertuples(index=False):
         if season.mean_temperature > 1:
             print(f"{season.year}: {season.mean_temperature:.3f} °C")
+
+    annual_summary = pd.DataFrame()
+    if frame8_seasons == 1:
+        annual_summary = (
+            data.assign(season_year=data["date"].dt.year)
+            .groupby("season_year")
+            .agg(
+                mean_temperature=("temperature", "mean"),
+                day_count=("date", "nunique"),
+            )
+            .reset_index()
+        )
+        expected_annual_days = {
+            year: (
+                pd.Timestamp(year=year + 1, month=1, day=1)
+                - pd.Timestamp(year=year, month=1, day=1)
+            ).days
+            for year in annual_summary["season_year"]
+        }
+        annual_summary = annual_summary.loc[
+            annual_summary.apply(
+                lambda year: year["day_count"]
+                == expected_annual_days[year["season_year"]],
+                axis=1,
+            )
+        ].rename(columns={"season_year": "year"})
+        annual_summary["season_date"] = pd.to_datetime(
+            {"year": annual_summary["year"], "month": 7, "day": 1}
+        )
 
     requested_seasons = (
         ("SON", 1997, son_summary),
@@ -511,68 +545,64 @@ def hansen_era5_frame8():
         linewidth=3, # for curve and legend
         label=f"Temperature moving average {rolling_rows}",
     )
-    seasonal_summary = pd.concat(
-        [
-            son_summary.assign(season="SON"),
-            djf_summary.assign(season="DJF"),
-            mam_summary.assign(season="MAM"),
-            jja_summary.assign(season="JJA"),
-        ],
-        ignore_index=True,
-    ).sort_values("season_date")
-    ax.plot(
-        seasonal_summary["season_date"],
-        seasonal_summary["mean_temperature"],
-        color="black",
-        linewidth=0.8,
-        zorder=5,
-    )
-    son_plot = seasonal_summary.loc[seasonal_summary["season"] == "SON"]
-    djf_plot = seasonal_summary.loc[seasonal_summary["season"] == "DJF"]
-    mam_plot = seasonal_summary.loc[seasonal_summary["season"] == "MAM"]
-    jja_plot = seasonal_summary.loc[seasonal_summary["season"] == "JJA"]
-    # son september october november data
-    ax.scatter(
-        son_plot["season_date"],
-        son_plot["mean_temperature"],
-        color="#c98949",
-        marker="s",
-        s=49,
-        edgecolors="black",
-        label="SON seasonal mean",
-        zorder=6,
-    )
-    # 
-    ax.scatter(
-        djf_plot["season_date"],
-        djf_plot["mean_temperature"],
-        color="blue",
-        marker="s",
-        s=49,
-        edgecolors="black",
-        label="DJF seasonal mean",
-        zorder=6,
-    )
-    ax.scatter(
-        mam_plot["season_date"],
-        mam_plot["mean_temperature"],
-        color="lightgreen",
-        marker="s",
-        s=49,
-        edgecolors="black",
-        label="MAM seasonal mean",
-        zorder=6,
-    )
-    ax.scatter(
-        jja_plot["season_date"],
-        jja_plot["mean_temperature"],
-        color="red",
-        marker="s",
-        s=49,
-        edgecolors="black",
-        label="JJA seasonal mean",
-        zorder=6,
-    )
+    if frame8_seasons == 1:
+        ax.plot(
+            annual_summary["season_date"],
+            annual_summary["mean_temperature"],
+            color="black",
+            linewidth=0.8,
+            zorder=5,
+        )
+        ax.scatter(
+            annual_summary["season_date"],
+            annual_summary["mean_temperature"],
+            color="black",
+            marker="s",
+            s=49,
+            edgecolors="black",
+            label="January-December annual mean",
+            zorder=6,
+        )
+    elif frame8_seasons in (2, 4):
+        season_series = [
+            (son_summary, "SON", "#c98949"),
+            (djf_summary, "DJF", "blue"),
+        ]
+        if frame8_seasons == 4:
+            season_series.extend(
+                [
+                    (mam_summary, "MAM", "lightgreen"),
+                    (jja_summary, "JJA", "red"),
+                ]
+            )
+        seasonal_summary = pd.concat(
+            [
+                summary.assign(season=name)
+                for summary, name, _ in season_series
+            ],
+            ignore_index=True,
+        ).sort_values("season_date")
+        ax.plot(
+            seasonal_summary["season_date"],
+            seasonal_summary["mean_temperature"],
+            color="black",
+            linewidth=0.8,
+            zorder=5,
+        )
+        for _, name, color in season_series:
+            season_plot = seasonal_summary.loc[
+                seasonal_summary["season"] == name
+            ]
+            ax.scatter(
+                season_plot["season_date"],
+                season_plot["mean_temperature"],
+                color=color,
+                marker="s",
+                s=49,
+                edgecolors="black",
+                label=f"{name} seasonal mean",
+                zorder=6,
+            )
     #######################################################
     # frame8.130  plot the last 14 days
     c802 = "#DD14C9CB"

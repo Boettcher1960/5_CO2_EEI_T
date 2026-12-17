@@ -1843,4 +1843,26 @@ hansen_era5_frame8()
 print also
 DJF seasonal mean temperature anomaly:
 
+modify
+hansen_era5_frame8()
+with new parameter
+frame8_seasons = 1 # 0 , 1 , 4 , 2
+
+For frame8_seasons == 1 do not plot SON DJF MAM, JJA items.
+For frame8_seasons == 1 plot a black square which is the Janury to December average.
+
+For frame8_seasons == 4 plot SON DJF MAM, JJA items.
+For frame8_seasons == 4 do not plot a black square which is the Janury to December average.
+
+For frame8_seasons == 2 plot SON DJF items.
+For frame8_seasons == 2 do not plot a black square which is the Janury to December average.
+For frame8_seasons == 2 do not plot MAM, JJA items.
+
+
+
+modify
+hansen_era5_frame8()
+For frame8_seasons == 1 plot a black square which is the Janury to December average.
+and connect the black squares with a black line
+
 """
