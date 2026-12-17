@@ -28,7 +28,7 @@ frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 33 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+frame8 = 30  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1 , 4 , 2
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
@@ -340,7 +340,7 @@ y_505min = 0 # manimum 0°C
 y_505max = 3 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
-y_808min = 0.5 # manimum 0.5°C for frame 8
+y_808min = 1.3 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
@@ -351,8 +351,8 @@ x_frame5_max = 2050   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
-x_frame8_min = "2015-09-30"   # 2005   2000
-x_frame8_max = "2016-02-01"   # 2028   2065
+x_frame8_min = "2025-09-30"   # 2005   2000
+x_frame8_max = "2027-02-01"   # 2028   2065
 
 
 box303_3Ma = 5 # in figure 304 line 5 print 400 ppm resulted in 3C warming in the Pliocene, 3-4 million years ago
