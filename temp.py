@@ -2082,25 +2082,28 @@ def temp_era5_frame7():
     if print_debug > 8:
         # print()
         print("                             frame7.300   ")
+        # print(             "2026 date   2026 temp  2024 temp  "
+        #    "cumulative difference"         )
+        print(    "2026 date    temp    temp   cumulative"     )
         print(
-            "2026 date   2026 temp  2024 temp  "
-            "cumulative difference"
-        )
+                    "     date    2026    2024"
+                    "   difference"
+                )
         for row in comparison.head(3).itertuples(index=False):
             print(
                 f"{row.source_date_2026:%Y-%m-%d}  "
                 #f"{row.source_date_2024:%Y-%m-%d}  "
-                f"{row.temperature_2026:9.3f}  "
-                f"{row.temperature_2024:9.3f}  "
-                f"{row.cumulative_difference:22.3f}")
+                f"{row.temperature_2026:6.3f}  "
+                f"{row.temperature_2024:6.3f}  "
+                f"{row.cumulative_difference:7.3f}")
 
         for row in comparison.tail(255).itertuples(index=False):
             print(
                 f"{row.source_date_2026:%Y-%m-%d}  "
                 #f"{row.source_date_2024:%Y-%m-%d}  "
-                f"{row.temperature_2026:9.3f}  "
-                f"{row.temperature_2024:9.3f}  "
-                f"{row.cumulative_difference:22.3f}"
+                f"{row.temperature_2026:6.3f}  "
+                f"{row.temperature_2024:6.3f}  "
+                f"{row.cumulative_difference:7.3f}"
             )
 
     if frame_save > 1:
