@@ -348,7 +348,7 @@ y_808min = 0.3 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2025.9   # 2005   2000
+x_frame1_min = 2025.7   # 2005   2000
 x_frame1_max = 2027.01   # 2028   2065
 x_frame5_min = 1980   # 2005   2000
 x_frame5_max = 2050   # 2028   2065

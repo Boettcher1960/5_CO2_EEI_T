@@ -1,5 +1,5 @@
 # main.py
-v = "5R74" # frame1 curves  68 79 8
+v = "5R75" # frame1 curves  68 79 8
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

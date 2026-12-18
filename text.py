@@ -12,6 +12,7 @@
 
 import os
 import sys
+import pandas as pd
 from matplotlib.lines import Line2D
 
 # Import modules
@@ -73,16 +74,49 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
     #              f"https://github.com/Boettcher1960/5_CO2_EEI_T      "
     #              f" {filename} version {v} ")
     #               https://thomas1960.substack.com/
-    text_below = (f"             https://thomas1960.substack.com/ "
-                  f"        figure={frame1} "
-                  f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
-                  f"       version={v}"
+    latest_era5_date_label = ""
+    latest_era5_temperature_label = ""
+    era5_csv = "temp/era5.csv"
+    if os.path.exists(era5_csv):
+        era5_data = pd.read_csv(
+            era5_csv, usecols=["date", "ano_91-20"]
+        )
+        era5_data["date"] = pd.to_datetime(era5_data["date"], errors="coerce")
+        era5_data["ano_91-20"] = pd.to_numeric(
+            era5_data["ano_91-20"], errors="coerce"
+        )
+        era5_data = era5_data.dropna(subset=["date", "ano_91-20"])
+        if not era5_data.empty:
+            latest_era5_row = era5_data.sort_values("date").iloc[-1]
+            latest_era5_date = latest_era5_row["date"]
+            day_number = float(latest_era5_date.dayofyear)
+            if latest_era5_date.is_leap_year:
+                if latest_era5_date.month > 2:
+                    day_number -= 1
+                elif latest_era5_date.month == 2 and latest_era5_date.day == 29:
+                    day_number -= 0.5
+            latest_era5_temperature = (
+                latest_era5_row["ano_91-20"]
+                + daily_temperature_offset(day_number)
+            )
+            latest_era5_date_label = f"{latest_era5_date:%Y-%m-%d}"
+            latest_era5_temperature_label = (
+                f" temperature: {latest_era5_temperature:.3f}°C"
+            )
+
+    text1_frame1 = (f"{latest_era5_date_label}  "
+                  f"{latest_era5_temperature_label} "
+                  f"    https://thomas1960.substack.com/ "
+                  # f"        figure={frame1} "
+                  f"    https://github.com/Boettcher1960/5_CO2_EEI_T"
+                  f"  version={v}"
+                  #f"{latest_era5_date_label}"
                   f"  ")
     
-    ax1.text(-0.1, tr1y, text_below, color="black", fontname="Arial", fontsize=14,
+    ax1.text(-0.1, tr1y, text1_frame1, color="black", fontname="Arial", fontsize=14,
             transform=ax1.transAxes)
 
-
+    print(f"{latest_era5_date_label}  {latest_era5_temperature_label}")
 
 
 # row 0  ,    print line 0 above the plot ,     text_2_print_head_line() ,         line  40
@@ -133,7 +167,7 @@ def text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, yl_mode):
             header = f"Earth’s albedo (reflectivity, in percent) CERES data from Aug. 2026    Plot {x_frame1_min} to {x_frame1_max}."
             ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,    transform=ax1.transAxes)
     elif line2_play == 68   :
-        header = f"Global Temperature Anomaly in °C  era5   Plot {x_frame1_min} to {x_frame1_max}."
+        header = f"Global Temperature Anomaly in °C  era5   Plot {x_frame1_min} to {x_frame1_max}"
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs, transform=ax1.transAxes)
     elif plot71_temperature == 2:
         header = f"Temperature in °C     71 quadratic calculation      year {x_frame1_min} to {x_frame1_max}"

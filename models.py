@@ -1949,5 +1949,14 @@ and print the remaining days of 2026
 and print 
 latest['cumulative_difference'] / remaining days of 2026
 
+modify
+text1_frame1
+to
+to print the latest temperature
+after
+era5 date 2026-12-16
+
+
+
 
 """
