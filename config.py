@@ -12,7 +12,7 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 0   #  0 means create no old figure 1= make old figure
+frame1 = 1   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
@@ -27,7 +27,7 @@ frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/d
 frame5_days_linear_fit = 250 # 10 years 3652, 1461, 1095, 720, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 33 # use 30 days for linear and quadratic fits
-frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 
@@ -164,9 +164,9 @@ c66 = "#1E37B9E0"
 c67 = "#0996C9DF"
 c67 = "red"
 c68 = "#0F9735D3"
-c68 = "#157593D2"
-c69 = "#0ABBECFF"
+c68 = "#0AB0F1FF"
 
+c69 = "#0ABBECFF"
 c71 = "red"
 c71 =  "#AB263590"
 c72 =  "#31BD9590"
@@ -176,8 +176,8 @@ c75 = "#6EC91FB3"
 c76 = "#13DF2F84"
 c77 = "#34753D84"
 c78 = "#9D2A9984"
-c79 = "#EA0F0F84"
-c79 = "black"
+c79 = "#09BD09E7"
+# c79 = "black"
 
 c502="pink"
 c601="#b22222" # color in frmame 6 for temperature_average_365_days
@@ -302,8 +302,8 @@ y_67max = 0.2862  # 0.286 albedo in %
 y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 1  # for era5 Temperature
-y_68max = 2.5 # for era5 Temperature 
+y_68min = 1.1  # for era5 Temperature
+y_68max = 2.3 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
 y_69max = -1.6  # albedo anomaly in W/m2
@@ -328,8 +328,8 @@ y_77min = 0 #  Temperature
 y_77max = 2.5 #  Temperature 
 y_78min = 0.6 #  for Tom Harris Temperature 
 y_78max = 2.4 #  for Tom Harris Temperature
-y_79min = 1 #  for era5 365 days Temperature
-y_79max = 2.5 #  for era5 365 days Temperature
+y_79min = 1.1 #  for era5 365 days Temperature
+y_79max = 2.3 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
 x_303min = 200   # 125  frame3 CO2 x axis 
@@ -349,7 +349,7 @@ y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
 x_frame1_min = 2025.9   # 2005   2000
-x_frame1_max = 2027.1   # 2028   2065
+x_frame1_max = 2027.01   # 2028   2065
 x_frame5_min = 1980   # 2005   2000
 x_frame5_max = 2050   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
