@@ -1928,6 +1928,22 @@ hansen_era5_frame8()
     )
 
 
+modify
+temp_era5_frame7()    
+format in fontsize=12,
+ax.set_xlabel("Calendar day")
+
+modify
+temp_era5_frame7()    
+format in fontsize=12,
+ax.set_ylabel("Temperature anomaly (°C)")
+
+modify
+temp_era5_frame7()    
+move the text more down and more left, satarting at y axis
+# frame7.200 plot text right below
+
+
 
 
 """

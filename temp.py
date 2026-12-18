@@ -2055,9 +2055,9 @@ def temp_era5_frame7():
 
     ax.set_ylim(1.1, 2.4)
 
-    ax.set_xlabel("Calendar day")
+    ax.set_xlabel("Calendar Day", fontsize=14)
 
-    ax.set_ylabel("Temperature anomaly (°C)")
+    ax.set_ylabel("Temperature Anomaly in °C", fontsize=14)
 
     ax.set_title(
         "frame7 Daily ERA5 temperature anomaly: 2024 and 2026",
@@ -2079,16 +2079,16 @@ def temp_era5_frame7():
     )
 
     ###########################################################
-    # frame7.200 plot text right below
+    # frame7.200 plot text right inside
     ax.annotate(
         latest_label,
-        xy=(1, 0),
+        xy=(0, 0),
         xycoords="axes fraction",
-        xytext=(-40, 15),
-        textcoords="offset points",
-        ha="right",
-        va="bottom",
-        fontsize=11,
+        xytext=(0.65, 0.1),
+        textcoords="axes fraction",
+        ha="left",
+        va="top",
+        fontsize=12,
         color="green",
         bbox={
             "facecolor": "white",
@@ -2103,9 +2103,11 @@ def temp_era5_frame7():
     ax.legend(lines + sum_lines, labels + sum_labels, loc="upper left")
     fig.autofmt_xdate()
     fig.tight_layout()
+
+    # frame7.220 plot text right below
     fig.text(
-        0.08,
-        0.01,
+        0.01, # x
+        -0.01,  # y
         f"{latest_era5_date:%Y-%m-%d} "
         f"Temperature={latest_era5_temp:.3f}°C  "
         f"Last 10days={temp_last_10_days:.3f}°C  "
@@ -2116,6 +2118,7 @@ def temp_era5_frame7():
         ha="left",
         fontsize=12,
     )
+    
 
 
     # frame7.300 print
