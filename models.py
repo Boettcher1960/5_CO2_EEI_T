@@ -1904,6 +1904,30 @@ to print only the year on  x axis
 do not print 2027.0
 do not print 2026.4
 
+modify
+temp_era5_frame7()
+print headline
+same like in 
+hansen_era5_frame8()
+# frame8.190 print the headline
+
+modify
+temp_era5_frame7()
+print one line below
+same like in 
+hansen_era5_frame8()
+# frame8.240   print in line 12 below the plot
+    fig.text(
+        0.08, # x value 0.5 is middle  0.4 center
+        0.01,
+        f"{latest_era5_date:%Y-%m-%d} "
+        # f"  Temperature={latest_era5_temp}°C  10d={temp_last_10_days:.3f}°C   30d={temp_last_30_days:.3f}°C  90d={temp_last_90_days:.3f}°C  from ERA5 + {frame5_offset} ",
+        f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
+        ha="left",   # ha="center",
+        fontsize=12,
+    )
+
+
 
 
 """

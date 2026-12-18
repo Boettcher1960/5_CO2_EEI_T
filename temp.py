@@ -1897,7 +1897,9 @@ def temp_500_days_frame6():
 
     # frame6.327
     plt.close(fig)
-    # frame6.333.end
+    # frame6.333.end of function
+
+
 
 
 ###########################################################################
@@ -1929,6 +1931,20 @@ def temp_era5_frame7():
         .sort_values("date")
         .drop_duplicates(subset="date", keep="last")
     )
+    day_numbers = data["date"].dt.dayofyear.to_numpy(dtype=float)
+    leap_years = data["date"].dt.is_leap_year.to_numpy()
+    months = data["date"].dt.month.to_numpy()
+    days = data["date"].dt.day.to_numpy()
+    day_numbers[leap_years & (months > 2)] -= 1
+    day_numbers[leap_years & (months == 2) & (days == 29)] -= 0.5
+    data["temperature"] = data["ano_91-20"] + daily_temperature_offset(day_numbers)
+    latest_era5_date = data["date"].iloc[-1]
+    latest_era5_temp = data["temperature"].iloc[-1]
+    temp_last_10_days = data["temperature"].tail(10).mean()
+    temp_last_30_days = data["temperature"].tail(30).mean()
+    temp_last_90_days = data["temperature"].tail(90).mean()
+    temp_last_180_days = data["temperature"].tail(180).mean()
+    temp_last_365_days = data["temperature"].tail(365).mean()
     data["year"] = data["date"].dt.year
 
     fig, ax = plt.subplots(figsize=(13, 7))
@@ -1942,7 +1958,7 @@ def temp_era5_frame7():
         year_data = data.loc[data["year"] == year].copy()
         if year_data.empty:
             plt.close(fig)
-            raise ValueError(f"ERA5 source contains no valid records for {year}")
+            raise ValueError(f"error702 ERA5 source contains no valid records for {year}")
 
         # Map month/day onto the same non-leap calendar so both years align.
         year_data = year_data.loc[
@@ -1983,7 +1999,7 @@ def temp_era5_frame7():
     )
     if comparison.empty:
         plt.close(fig)
-        raise ValueError("ERA5 data has no matching calendar days for 2024 and 2026")
+        raise ValueError("error704 ERA5 data has no matching calendar days for 2024 and 2026")
 
     ax.fill_between(
         comparison["calendar_date"],
@@ -2021,6 +2037,7 @@ def temp_era5_frame7():
 
 
     ax_sum = ax.twinx()
+    
     ax_sum.plot(
         comparison["calendar_date"],
         comparison["cumulative_difference"],
@@ -2042,26 +2059,36 @@ def temp_era5_frame7():
 
     ax.set_ylabel("Temperature anomaly (°C)")
 
-    ax.set_title("frame7 Daily ERA5 temperature anomaly: 2024 and 2026", loc="left")
+    ax.set_title(
+        "frame7 Daily ERA5 temperature anomaly: 2024 and 2026",
+        loc="left",
+        x=-0.05,
+        fontsize=18,
+        pad=20,
+    )
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d-%b"))
     ax.yaxis.set_major_locator(MultipleLocator(0.2))
     ax.grid(True, which="major", alpha=0.3)
     latest = comparison.iloc[-1]
+
     latest_label = (
         f"{latest['source_date_2026']:%Y-%m-%d}:"
         f" {latest['temperature_2026']:.3f} °C"
         f" difference: {latest['cumulative_difference']:.1f}"
     )
+
+    ###########################################################
+    # frame7.200 plot text right below
     ax.annotate(
         latest_label,
         xy=(1, 0),
         xycoords="axes fraction",
-        xytext=(-14, 15),
+        xytext=(-40, 15),
         textcoords="offset points",
         ha="right",
         va="bottom",
-        fontsize=9,
+        fontsize=11,
         color="green",
         bbox={
             "facecolor": "white",
@@ -2076,6 +2103,19 @@ def temp_era5_frame7():
     ax.legend(lines + sum_lines, labels + sum_labels, loc="upper left")
     fig.autofmt_xdate()
     fig.tight_layout()
+    fig.text(
+        0.08,
+        0.01,
+        f"{latest_era5_date:%Y-%m-%d} "
+        f"Temperature={latest_era5_temp:.3f}°C  "
+        f"Last 10days={temp_last_10_days:.3f}°C  "
+        f"30d={temp_last_30_days:.3f}°C  "
+        f"90d={temp_last_90_days:.3f}°C  "
+        f"180d={temp_last_180_days:.3f}°C  "
+        f"last year={temp_last_365_days:.3f}°C",
+        ha="left",
+        fontsize=12,
+    )
 
 
     # frame7.300 print
@@ -2114,6 +2154,11 @@ def temp_era5_frame7():
 
     plt.show()
     plt.close(fig)
+    # frame7.end of function
+
+
+
+
 
 
 def generate_copernicus_daily_offsets(output_csv="copernicus_era5_daily_offsets_1850_1900.csv"):
