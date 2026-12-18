@@ -1943,7 +1943,11 @@ temp_era5_frame7()
 move the text more down and more left, satarting at y axis
 # frame7.200 plot text right below
 
-
+modify
+temp_era5_frame7()  
+and print the remaining days of 2026
+and print 
+latest['cumulative_difference'] / remaining days of 2026
 
 
 """

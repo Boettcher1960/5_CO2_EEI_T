@@ -2104,20 +2104,7 @@ def temp_era5_frame7():
     fig.autofmt_xdate()
     fig.tight_layout()
 
-    # frame7.220 plot text right below
-    fig.text(
-        0.01, # x
-        -0.01,  # y
-        f"{latest_era5_date:%Y-%m-%d} "
-        f"Temperature={latest_era5_temp:.3f}°C  "
-        f"Last 10days={temp_last_10_days:.3f}°C  "
-        f"30d={temp_last_30_days:.3f}°C  "
-        f"90d={temp_last_90_days:.3f}°C  "
-        f"180d={temp_last_180_days:.3f}°C  "
-        f"last year={temp_last_365_days:.3f}°C",
-        ha="left",
-        fontsize=12,
-    )
+    
     
 
 
@@ -2152,10 +2139,55 @@ def temp_era5_frame7():
     if frame_save > 1:
         main_save_file(fig, "temp/", "frame7_era5_temp_2024_2026.png")
 
+
+
+    # frame7.360 plot text_plot_line2
+    fig.text(
+        0.01, # x
+        -0.02,  # y
+        f"The last era5 data {latest_era5_date:%Y-%m-%d} "
+        f"has a temperature={latest_era5_temp:.3f}°C.  "
+        f"The year 2024 is warmer than 2026 by {latest['cumulative_difference']:.1f}°C.  ",
+        ha="left",
+        fontsize=11,
+    )
+
+
+    # frame7.370 plot text_plot_line3
+    fig.text(
+        0.01, # x
+        -0.1,  # y
+        f"{latest_era5_date:%Y-%m-%d} "
+        f"Temperature={latest_era5_temp:.3f}°C  "
+        f"Last 10days={temp_last_10_days:.3f}°C  "
+        f"30d={temp_last_30_days:.3f}°C  "
+        f"90d={temp_last_90_days:.3f}°C  "
+        f"180d={temp_last_180_days:.3f}°C  "
+        f"last year={temp_last_365_days:.3f}°C",
+        ha="left",
+        fontsize=12,
+    )
+
+
+    # frame7.380  text_plot_line4
+    text_line4 = (f"       https://thomas1960.substack.com/ "
+                  f"   "
+                  f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
+                  f"                  frame8"
+                  f" " )
+
+    # frame7.390  text_print_line 4  lry = -0.34     tr2y = -.26  tr4y = -.40
+    lry = -0.36
+    ax.text(-0.08, lry , text_line4, color="black", fontname="Arial", fontsize=12,
+            transform=ax.transAxes)
+
+
+    
+
+    plt.show()
     # frame7.323 save on desktop
     save_png5(fig)
 
-    plt.show()
     plt.close(fig)
     # frame7.end of function
 
