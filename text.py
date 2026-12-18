@@ -105,16 +105,14 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
             )
 
     text1_frame1 = (f"{latest_era5_date_label}  "
-                  f"{latest_era5_temperature_label} "
+                  f" {latest_era5_temperature:.3f}°C" 
                   f"    https://thomas1960.substack.com/ "
                   # f"        figure={frame1} "
-                  f"    https://github.com/Boettcher1960/5_CO2_EEI_T"
+                  f"    https://github.com/Boettcher1960/5_CO2_EEI_T/ "
                   f"  version={v}"
-                  #f"{latest_era5_date_label}"
                   f"  ")
     
-    ax1.text(-0.1, tr1y, text1_frame1, color="black", fontname="Arial", fontsize=14,
-            transform=ax1.transAxes)
+    ax1.text(-0.1, tr1y, text1_frame1, color="black", fontname="Arial", fontsize=14, transform=ax1.transAxes)
 
     print(f"{latest_era5_date_label}  {latest_era5_temperature_label}")
 
@@ -248,9 +246,11 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     # Add header
     text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, 8)
     
-    # Add bottom text
-    text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y)
-    # def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
+    # Add bottom text 
+    if line4_play == 0:
+       text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y-0.3)
+    else:
+       text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y) 
  
 
     # text_4_add_text(ax1, tr2x, tr5y, "--row5---main338--- tr5y", c43, trs)
@@ -322,7 +322,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_4_add_text(ax1, tr2x, tr2y, p67_text, c67, trs) 
     elif play68_ERA > 0 and line2_play == 68:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c68)
-        p68_text = f"Temperature in °C climate.copernicus.eu/datasets/-era5-single-levels   {play68_ERA} days    68"
+        p68_text = f"Temperature Anomaly in °C     era5-single-level      moving {play68_ERA} days average            68"
         text_4_add_text(ax1, tr2x, tr2y, p68_text, c68, trs)
     elif plot71_temperature == 2: # 71.5 legend
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c71)
@@ -482,7 +482,8 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_4_add_text(ax1, tr2x, tr3y, p67_text, c67, trs) 
     elif play68_ERA > 0 and line3_play == 68:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c68)
-        p68_text = f"Temperature in °C climate.copernicus.eu/datasets/-era5-single-levels   {play68_ERA} days    68"
+        # p68_text = f"Temperature in °C climate.copernicus.eu/datasets/-era5-single-levels   {play68_ERA} days    68"
+        p68_text = f"Temperature Anomaly in °C     era5-single-level      moving {play68_ERA} days average            68"
         text_4_add_text(ax1, tr2x, tr3y, p68_text, c68, trs)
     elif play69_AA > 0 and line3_play == 69:  # 69.85 write text in line 3 text.py line 347
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c69)
@@ -514,7 +515,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_4_add_text(ax1, tr2x, tr3y, text78, c78, trs)
     elif era365_79 > 0 and line3_play == 79:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c79)
-        p79_text = f"Temperature in °C climate.copernicus.eu/datasets/-era5-single-levels   {era365_79} days    79"
+        p79_text = f"Temperature Anomaly in °C     era5-single-level      moving {era365_79} days average            70"
         text_4_add_text(ax1, tr2x, tr3y, p79_text, c79, trs)
 
     # row 4,      print line 4 below the plot ,     text_9_print_7_lines() ,           line 229

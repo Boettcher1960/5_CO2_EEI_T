@@ -1,5 +1,5 @@
 # main.py
-v = "5R80" # frame8 
+v = "5R82" # frame1 
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -18,7 +18,7 @@ v = "5R80" # frame8
 #    https://github.com/aedessler/precipitable-water
 #
 # copernicus tool
-#
+#  https://github.com/Boettcher1960/5_CO2_EEI_T/
 
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator, StrMethodFormatter

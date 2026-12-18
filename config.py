@@ -12,7 +12,7 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 0   #  0 means create no old figure 1= make old figure
+frame1 = 1   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
@@ -28,8 +28,8 @@ frame5_days_linear_fit = 450 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
-frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
+frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+frame8_seasons = 2 # 0 , 1-anual temp , 4 seasons, 2 seasons
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
@@ -115,12 +115,12 @@ linear_41_75 = 0 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
-era365_79 = 1 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
+era365_79 = 90 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
 line2_play = 68  # 60 61  62
 line3_play = 79  # 60 play_62_EEA #   68 play68_ERA = 720
-line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
+line4_play = 8 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
 line5_play = 0  # 62 61 68 79
 line6_play = 0
 line7_play = 99 # 99 no line 7 
@@ -156,6 +156,7 @@ c55 = "#34D48FC7"
 c60 = "#E14C239F"
 c60a ="black"
 c61 = "#34D48FC7"
+c61 = "red"
 c62 = "#BEBE21DD"
 c63 = "#1652D490"
 c64 = "#D91919A6"
@@ -302,7 +303,7 @@ y_67max = 0.2862  # 0.286 albedo in %
 y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 0  # for era5 Temperature
+y_68min = 0.6  # for era5 Temperature
 y_68max = 2.3 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
@@ -328,7 +329,7 @@ y_77min = 0 #  Temperature
 y_77max = 2.5 #  Temperature 
 y_78min = 0.6 #  for Tom Harris Temperature 
 y_78max = 2.4 #  for Tom Harris Temperature
-y_79min = 0 #  for era5 365 days Temperature
+y_79min = 0.6 #  for era5 365 days Temperature
 y_79max = 2.3 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
@@ -348,10 +349,10 @@ y_808min = 0.8 # manimum 0.5°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 1990   # 2005   2000
-x_frame1_max = 2027   # 2028   2065
-x_frame5_min = 1980   # 2005   2000
-x_frame5_max = 2050   # 2028   2065
+x_frame1_min = 2014   # 2005   2000
+x_frame1_max = 2028   # 2028   2065
+x_frame5_min = 1980   # 1980  2000
+x_frame5_max = 2035   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
