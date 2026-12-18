@@ -2071,6 +2071,16 @@ def temp_era5_frame7():
     ax.yaxis.set_major_locator(MultipleLocator(0.2))
     ax.grid(True, which="major", alpha=0.3)
     latest = comparison.iloc[-1]
+    year_end_2026 = pd.Timestamp("2026-12-31")
+    remaining_days_2026 = max(
+        (year_end_2026 - latest["source_date_2026"]).days,
+        0,
+    )
+    cumulative_difference_per_remaining_day_2026 = (
+        latest["cumulative_difference"] / remaining_days_2026
+        if remaining_days_2026 > 0
+        else float("nan")
+    )
 
     latest_label = (
         f"{latest['source_date_2026']:%Y-%m-%d}:"
@@ -2112,6 +2122,12 @@ def temp_era5_frame7():
     if print_debug > 8:
         # print()
         print("                             frame7.300   ")
+        print(f"Remaining days in 2026: {remaining_days_2026}")
+        print(
+            "Latest cumulative difference / remaining days in 2026: "
+            f"{latest['cumulative_difference']:.3f} / {remaining_days_2026} = "
+            f"{cumulative_difference_per_remaining_day_2026:.3f} °C/day"
+        )
         # print(             "2026 date   2026 temp  2024 temp  "
         #    "cumulative difference"         )
         print(    "2026 date    temp    temp   cumulative"     )
@@ -2141,16 +2157,29 @@ def temp_era5_frame7():
 
 
 
-    # frame7.360 plot text_plot_line2
+    # frame7.350 plot text_plot_line1
     fig.text(
         0.01, # x
-        -0.02,  # y
+        -0.01,  # y
         f"The last era5 data {latest_era5_date:%Y-%m-%d} "
-        f"has a temperature={latest_era5_temp:.3f}°C.  "
-        f"The year 2024 is warmer than 2026 by {latest['cumulative_difference']:.1f}°C.  ",
+        f"has a temperature of {latest_era5_temp:.3f}°C.  "
+        f"The era5_year_2024 is warmer than the era5_year_2026.  ",
         ha="left",
         fontsize=11,
     )
+    # frame7.360 plot text_plot_line2
+    fig.text(
+        0.01, # x
+        -0.055,  # y
+        f"{remaining_days_2026} days left this year. "
+        f"Latest cumulative difference / remaining days in 2026: "
+        f"{latest['cumulative_difference']:.3f} / {remaining_days_2026} = "
+        f"{cumulative_difference_per_remaining_day_2026:.3f} °C/day to make 2026 warmest era5 year."
+        ,
+        ha="left",
+        fontsize=11,
+    )
+
 
 
     # frame7.370 plot text_plot_line3
@@ -2165,7 +2194,7 @@ def temp_era5_frame7():
         f"180d={temp_last_180_days:.3f}°C  "
         f"last year={temp_last_365_days:.3f}°C",
         ha="left",
-        fontsize=12,
+        fontsize=11,
     )
 
 

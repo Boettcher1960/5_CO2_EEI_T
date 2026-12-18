@@ -1,5 +1,5 @@
 # main.py
-v = "5R72" # frame7 table
+v = "5R73" # frame7 table
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
