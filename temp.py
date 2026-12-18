@@ -1084,29 +1084,29 @@ def temp_era5_frame5():
     if print_debug > 9:
        print()
        print(
-           "Figure 505 quadratic fit: "
+           "Frame5 quadratic fit: "
            f"T = {quadratic_year_coefficients[0]:.9f} year^2 "
            f"{quadratic_year_coefficients[1]:+.9f} year "
            f"{quadratic_year_coefficients[2]:+.9f}; R² = {quadratic_r_squared:.6f}"
             )
     if print_debug > 10:
        print()
-       print(f"Figure 505 quadratic formula: {quadratic_formula.replace(chr(10), '; ')}")
+       print(f"Frame5 quadratic formula: {quadratic_formula.replace(chr(10), '; ')}")
        print(f"year_pass_1C7_quadratic: {year_pass_1C7_quadratic:.3f}")
        print(f"year_pass_2C_quadratic: {year_pass_2C_quadratic:.3f}")
        print(f"year_pass_2C5_quadratic: {year_pass_2C5_quadratic:.3f}")
        print()           
     if print_debug > 9:
-       print(f"Figure 505 linear formula: {linear_formula.replace(chr(10), '; ')}")
+       print(f"Frame5 linear formula: {linear_formula.replace(chr(10), '; ')}")
        print(
-          "Figure 505 linear fit: "
+          "Frame5 linear fit: "
            f"T = {linear_year_coefficients[0]:.9f} year "
            f"{linear_year_coefficients[1]:+.9f}; R² = {linear_r_squared:.6f}"
            )
        print(f"year_pass_2C_linear: {year_pass_2C_linear:.3f}")
     if print_debug > 9:
        print(
-           f"Figure 505 linear fit2 ({len(linear_fit2_data)} rows): "
+           f"Frame5 linear fit2 ({len(linear_fit2_data)} rows): "
            f"T = {linear_fit2_year_coefficients[0]:.9f} year "
            f"{linear_fit2_year_coefficients[1]:+.9f}; "
            f"R² = {linear_fit2_r_squared:.6f}"

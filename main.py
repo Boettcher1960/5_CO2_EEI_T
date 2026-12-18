@@ -1,5 +1,5 @@
 # main.py
-v = "5R77" # frame6 frame6_days_linear_fit = 40
+v = "5R78" # frame5 
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
