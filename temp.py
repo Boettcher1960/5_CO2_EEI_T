@@ -793,7 +793,7 @@ def temp_era5_frame5():
         f"\n"
         f"{temp_last_365_days:.3f} °C is the average temperature the last 365 days."
         f"\n"
-        f"The red curve above is the {rolling_rows} day moving average."
+        f"The red curve below is the {rolling_rows} day moving average."
     )
     # frame5.172  red box4 plot
     ax.text(
@@ -950,7 +950,7 @@ def temp_era5_frame5():
               )
     else:
          ax.set_title(
-           f"frame5_era5_temperature quadratic and linear fits",
+           f"Temperature Anomaly  quadratic and linear fits with era5 data ",
            loc="left",
            x=-0.05,
            fontsize=18,
@@ -960,8 +960,8 @@ def temp_era5_frame5():
 
     # frame5.200 x axis
     ax.set_xlabel("Year")
-    # frame5.160 y axis
-    ax.set_ylabel("Temperature Anomaly (°C)")
+    # frame5.160 y axis, fontsize=20
+    ax.set_ylabel("Temperature Anomaly (°C)", fontsize=16)
     # frame5.170 
     ax.set_xlim(
         pd.Timestamp(year=x_frame5_min, month=1, day=1),
@@ -1003,71 +1003,65 @@ def temp_era5_frame5():
     ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
 
 
-    # frame5.240   print in line 12 below the plot
-    fig.text(
-        0.08, # x value 0.5 is middle  0.4 center
-        0.01,
-        f"{latest_era5_date:%Y-%m-%d} "
-        # f"  Temperature={latest_era5_temp}°C  10d={temp_last_10_days:.3f}°C   30d={temp_last_30_days:.3f}°C  90d={temp_last_90_days:.3f}°C  from ERA5 + {frame5_offset} ",
-        f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
-        f"  30d={temp_last_30_days:.3f}°C"
-        f"  90d={temp_last_90_days:.3f}°C"
-        f"  180d={temp_last_180_days:.3f}°C"
-        f"  last year={temp_last_365_days:.3f}°C ",
-        ha="left",   # ha="center",
-        fontsize=12,
-    )
+    ##################################
+    # frame5.240  text_plot_line1
+    lrx = -0.06
+    text1 = (  f"    Linear    fit1 : "
+                    f"T = {linear_year_coefficients[0]:.4f} * year "
+                    f"{linear_year_coefficients[1]:+.1f}        R² = {linear_r_squared:.4f}"
+                    f"                   The linear fit1_1980-2026_  breaches 2°C in the year {year_pass_2C_linear:.1f}"
+                    f" " )
+    lry = -0.13
+    ax.text(-0.08, lry , text1, color="green", fontname="Arial", fontsize=12,  transform=ax.transAxes)
 
 
-    # frame5.240   print in line 14 below the plot
-    # text_4_add_text(ax, tr2x, tr2y, text68, c68, trs) # from text.py 
+    ##################################
+    # frame5.250 text_plot_line2
+    text_line2 = (  f"    Quadratic fit: "
+                    f"T = {quadratic_year_coefficients[0]:.5f} year^2 "
+                    f"{quadratic_year_coefficients[1]:+.1f} year "
+                    f"{quadratic_year_coefficients[2]:+.1f}; R² = {quadratic_r_squared:.3f}"  
+                    f"    The quadratic fit3_1980-2026_ breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
+                    f" " )
+    lry = -0.19
+    ax.text(-0.08, lry , text_line2, color="purple", fontname="Arial", fontsize=12,  transform=ax.transAxes)
 
- 
-    # text_4_add_text(ax, tr2x, tr2y, text68, c68, trs) # from text.py 
+    
+    ##################################
+    # frame5.260  text_plot_line3
+    text3 = ( f"    {latest_era5_date:%Y-%m-%d} "
+               f"  Temperature={latest_era5_temp:.3f}°C  Last 10days={temp_last_10_days:.3f}°C"
+               f"  30d={temp_last_30_days:.3f}°C"
+               f"  90d={temp_last_90_days:.3f}°C"
+               f"  180d={temp_last_180_days:.3f}°C"
+               f"  last year={temp_last_365_days:.3f}°C "
+                    f" " )
+    lry = -0.26
+    ax.text(-0.08, lry , text3, color="black", fontname="Arial", fontsize=12,  transform=ax.transAxes)
 
-    # frame5.250  line 14 (f"-0.4 Source"
-    text_below = (f"Source"
+    ##################################
+    # frame5.270 print_line4
+    text_below4 = (f"Source"
                   f" https://sites.ecmwf.int/data/climatepulse/data/series/"
                   f" era5_daily_series_2t_global.csv"
                   f"           last ERA5 entry: {latest_era5_date:%Y-%m-%d}"
                 )
-    # frame5.260  line 14    lry = -0.4     tr2y = -.26  tr4y = -.40
-    lry = -0.21
-    lrx = -0.06
-    ax.text(lrx, lry , text_below, color="black", fontname="Arial", fontsize=12,
-            transform=ax.transAxes)
+    lry = -0.32
+    ax.text(lrx, lry , text_below4, color="black", fontname="Arial", fontsize=12, transform=ax.transAxes)
 
 
-    # frame5.250  text_1_print_line(ax)
-    # frame5.260  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
-    lry = -0.45
-    lrx = -0.06
-    # ax.text(lrx, lry , text_below, color="black", fontname="Arial", fontsize=12,
-    #        transform=ax.transAxes)
-
-
-
-
-    # frame5.350  text_1_print_line(ax)
-    text_below = (f"    https://thomas1960.substack.com/ "
+    #############################
+    # frame5.280  print_line5
+    text_below5 = (f"    https://thomas1960.substack.com/ "
                   f"   "
                   f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
-                  f"                  version ={v}"
+                  f"        frame5    version ={v}"
                   f"  ")
-    
-    # frame5.360  text_1_print_line   lry = -0.34     tr2y = -.26  tr4y = -.40
-    lry = -0.26
-    ax.text(-0.08, lry , text_below, color="black", fontname="Arial", fontsize=12,
-            transform=ax.transAxes)
+    lry = -0.39
+    ax.text(-0.08, lry , text_below5, color="black", fontname="Arial", fontsize=12,transform=ax.transAxes)
 
-    # frame5.270
-    # left = 0	Left edge of subplot area at x = 0 (very left of figure)
-    # bottom = 0.05	Subplots can't go below 5% from the bottom
-    # right = 1	Right edge at x = 1 (very right of figure)
-    # top = 0.95	Subplots can't go above 95% from the bottom (5% margin at top)
-    # fig.tight_layout(rect=(0, 0.08, 1, 0.94))
-    # fig.savefig(output_plot, dpi=300, bbox_inches="tight")
-    # print("temp_1054 why no print? ")
+
+
     if print_debug > 10:
        print(f"Last ERA5 source date: {latest_era5_date:%Y-%m-%d}")
        print(f"Average temperature of the last   1 day : {latest_era5_temp:.3f} °C")
