@@ -696,6 +696,9 @@ def hansen_era5_frame8():
         linewidth=3, # for curve and legend
         label=f"Temperature moving average {rolling_rows}",
     )
+    #######################################################
+    #   like Hansen fig1g  https://www.columbia.edu/~jeh1/Data/Temperature/#fig1g
+    # frame8.130 print black box for yearly average
     if frame8_seasons == 1:
         ax.plot(
             annual_summary["season_date"],
@@ -714,6 +717,8 @@ def hansen_era5_frame8():
             label="January-December annual mean",
             zorder=6,
         )
+    # frame8.135 print box for seasonal averages
+    # "SON" september october november
     elif frame8_seasons in (2, 4):
         season_series = [
             (son_summary, "SON", "#c98949"),
@@ -754,8 +759,89 @@ def hansen_era5_frame8():
                 label=f"{name} seasonal mean",
                 zorder=6,
             )
+
+
+    ########################################
+    # frame8.150  blue box text ERA5 Temperature moving average
+    blue_box = (
+         f"Super Duper El Nino 2027 0.5°C jump to 2°C +0.2°C"
+        # f"{latest_era5_temp:.3f} °C     on    {latest_era5_date:%Y-%m-%d}        ERA5 data"
+        f"\n"
+        f"{temp_last_30_days:.3f} °C is the average temperature the last 30 days."
+        f"\n"
+        f"The blue curve below is the {rolling_rows}-day moving average."
+    )
+    # frame8.152  blue box4 plot
+    ax.text(
+        0.35,  # x   0....1 right
+        0.95,  # y   0....1 top
+        blue_box,
+        transform=ax.transAxes,
+        fontsize=12,
+        va="top",
+        color=c800,
+        bbox={
+            "facecolor": "white",
+            "alpha": 0.9,
+            "edgecolor": c800,
+            "boxstyle": "round,pad=0.4",
+            "linewidth": 2.3,        # optional: thicker border
+        },
+    )
+
     #######################################################
-    # frame8.130  plot the last 14 days
+    # frame8.154  make a pink arrow from     # SON_2015: 1.217 °C to
+    #  DJF_2016: 1.540 °C    
+    # 
+    c154 = "red"   
+    if frame8_dots > 5:
+        son_2015 = son_summary.loc[son_summary["year"] == 2015].iloc[0]
+        djf_2016 = djf_summary.loc[djf_summary["year"] == 2016].iloc[0]
+        ax.annotate(
+            "",
+            xy=(   djf_2016["season_date"], 
+                   djf_2016["mean_temperature"]),
+            xytext=(son_2015["season_date"], 
+                    son_2015["mean_temperature"]),
+            arrowprops={"arrowstyle": "->", 
+            "color":c154, 
+            "lw": 5,
+            "mutation_scale": 30},  # <-- bigger arrowhead (default is ~10)
+            zorder=2,
+        )
+
+    ##########################################
+    # frame8.156 texbox pointing to 
+    # SON_2015 = 1.217 °C jump to 1.55 
+    if frame8_dots > 4:
+       ax.annotate(
+        "Super El Nino 0.3°C jump to 1.55°C 2025",
+        xy=(
+            pd.Timestamp("2016-01-15"),   # x   0....1 right
+            1.51,  # djf_2016
+        ),
+        xycoords="data",
+        xytext=(
+            0.2,  # x   0....1 right
+            0.65), # y   0....1 top
+        textcoords="axes fraction",
+        ha="left", #  ha="center"
+        va="center", # va="center"
+        fontsize=12,
+        color=c154, # color="pink"
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "facecolor": "white",
+            "edgecolor": c154,
+            "alpha": 0.95,
+        },
+        arrowprops={"arrowstyle": "->", "color": c154, "lw": 2},
+        zorder=15,
+    )
+
+
+    #######################################################
+    # frame8.160  plot the last 14 days
     # frame8_dots = 12 # 11 last 14 days dots. 8 warmest day , 9 november
     c802 = "#DD14C9CB"
     if frame8_dots > 10:
@@ -768,7 +854,7 @@ def hansen_era5_frame8():
         label="Temperature the last 14 days",
     )
 
-    # frame8.132  upper legend  line2 and text for purple quadratic_fit
+    # frame8.162  upper legend  line2 and text for purple quadratic_fit
     if frame8_dots > 15:
        ax.plot(
         forecast_dates,
@@ -778,7 +864,7 @@ def hansen_era5_frame8():
         linewidth=2.5,
         label=f"Quadratic fit3 since {x_frame8_min}",
     )
-    # frame8.133  upper legend  line3 and text for green linear_fit
+    # frame8.163  upper legend  line3 and text for green linear_fit
     if frame8_dots > 16:
        ax.plot(
         forecast_dates,
@@ -789,7 +875,7 @@ def hansen_era5_frame8():
         label=f"Linear fit1 since {x_frame8_min}",
     )
 
-    # frame8.134  upper legend  line4 and text for orange linear_fit2
+    # frame8.164  upper legend  line4 and text for orange linear_fit2
     if frame8_dots > 17:
       ax.plot(
         forecast_dates[forecast_fit2_mask],
@@ -801,7 +887,7 @@ def hansen_era5_frame8():
        )
 
     ########################################
-    # frame8.141  purple quadratic_fit box1 text 0.1
+    # frame8.170  purple quadratic_fit box1 text 0.1
     quadratic_formula = (
         #f"T = {quadratic_year_coefficients[0]:.5f} * year² "
         #f"{quadratic_year_coefficients[1]:+.1f} * year "
@@ -811,7 +897,7 @@ def hansen_era5_frame8():
         f"\n"
         f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
-    # frame8.144   purple quadratic_fit box1 plot
+    # frame8.172   purple quadratic_fit box1 plot
     if frame8_dots > 18:
        ax.text(
         0.55,  # x   0....1 right
@@ -832,7 +918,7 @@ def hansen_era5_frame8():
     )
 
     ########################################
-    # frame8.151  green linear_formula box2 text
+    # frame8.174  green linear_formula box2 text
     linear_formula = (
         #f"T = {linear_year_coefficients[0]:.4f} * year "
         #f"{linear_year_coefficients[1]:+.1f} °C     R² = {linear_r_squared:.4f}\n"
@@ -840,7 +926,7 @@ def hansen_era5_frame8():
         f"\n"
         f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
-    # frame8.154  green linear_formula box2 plot
+    # frame8.175  green linear_formula box2 plot
     if frame8_dots > 19:
        ax.text(
         0.55, # x   0....1 right
@@ -885,33 +971,7 @@ def hansen_era5_frame8():
             "linewidth": 2.7,        # optional: thicker border
         },
     )
-    ########################################
-    # frame8.171  blue box4 text ERA5 Temperature moving average
-    blue_box = (
-         f"Super Duper El Nino 2027 0.5°C jump to 2°C +0.2°C"
-        # f"{latest_era5_temp:.3f} °C     on    {latest_era5_date:%Y-%m-%d}        ERA5 data"
-        f"\n"
-        f"{temp_last_30_days:.3f} °C is the average temperature the last 30 days."
-        f"\n"
-        f"The blue curve below is the {rolling_rows}-day moving average."
-    )
-    # frame8.172  blue box4 plot
-    ax.text(
-        0.35,  # x   0....1 right
-        0.95,  # y   0....1 top
-        blue_box,
-        transform=ax.transAxes,
-        fontsize=12,
-        va="top",
-        color=c800,
-        bbox={
-            "facecolor": "white",
-            "alpha": 0.9,
-            "edgecolor": c800,
-            "boxstyle": "round,pad=0.4",
-            "linewidth": 2.3,        # optional: thicker border
-        },
-    )
+       
 
     ##########################################
     # frame8.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
@@ -950,34 +1010,7 @@ def hansen_era5_frame8():
    
 
 
-    ##########################################
-    # frame8.182 texbox pointing to 
-    # SON_2015 = 1.217 °C jump to 1.55 
-    if frame8_dots > 0:
-       ax.annotate(
-        "Super El Nino 0.3°C jump to 1.55°C 2025",
-        xy=(
-            pd.Timestamp("2016-01-15"),   # x   0....1 right
-            1.55,  # (y_601min + y_601max)
-        ),
-        xycoords="data",
-        xytext=(
-            0.02,  # x   0....1 right
-            0.65), # y   0....1 top
-        textcoords="axes fraction",
-        ha="left", #  ha="center"
-        va="center", # va="center"
-        fontsize=12,
-        color=c801, # color="pink"
-        bbox={
-            "boxstyle": "round,pad=0.4",
-            "facecolor": "white",
-            "edgecolor": c801,
-            "alpha": 0.95,
-        },
-        arrowprops={"arrowstyle": "->", "color": c801, "lw": 1.5},
-        zorder=15,
-    )
+   
 
     ##########################################
     # frame8.184 texbox pointing to 2026-12-01: 2.143 °C

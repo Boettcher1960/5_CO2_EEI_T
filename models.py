@@ -1956,7 +1956,13 @@ to print the latest temperature
 after
 era5 date 2026-12-16
 
-
-
+make a pink arrow from
+SON_2015: 1.217 °C
+to
+DJF_2016: 1.540 °C
+in
+hansen_era5_frame8()
+if 
+frame8_dots > 5
 
 """
