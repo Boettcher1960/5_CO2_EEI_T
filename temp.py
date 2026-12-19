@@ -2146,8 +2146,7 @@ def temp_era5_frame7():
                 f"{row.cumulative_difference:7.3f}"
             )
 
-    if frame_save > 1:
-        main_save_file(fig, "temp/", "frame7_era5_temp_2024_2026.png")
+    
 
 
 
@@ -2204,12 +2203,12 @@ def temp_era5_frame7():
     ax.text(-0.08, lry , text_line4, color="black", fontname="Arial", fontsize=12,
             transform=ax.transAxes)
 
-
-    
-
     plt.show()
     # frame7.323 save on desktop
     save_png5(fig)
+
+    if frame_save > 1:
+        main_save_file(fig, "temp/", "frame7_era5_temp_2024_2026.png")
 
     plt.close(fig)
     # frame7.end of function

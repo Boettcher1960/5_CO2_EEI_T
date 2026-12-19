@@ -1,5 +1,5 @@
 # main.py
-v = "5R82" # frame1 
+v = "5R83" # frame7
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -10,7 +10,8 @@ v = "5R82" # frame1
 # ocean stratification https://bsky.app/profile/thomas-boettcher.bsky.social/post/3mj7zx7fzsc26
 # https://drtomharris.substack.com/p/the-great-decoupling-how-ocean-stratification
 # http://www.ocean.iap.ac.cn/ftp/images_files/Stratification_global_time_series.txt
-#
+# 
+# https://gml.noaa.gov/aggi/aggi.html
 # https://www.nature.com/articles/s43247-026-03427-w#
 # https://bsky.app/profile/thomas-boettcher.bsky.social/post/3miz5mmll3k2z
 #
