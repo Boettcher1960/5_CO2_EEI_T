@@ -185,6 +185,7 @@ def plot_hansen_seasonal_means(
 # c801="#111bcb" # color in frmame 8
 # c802="#c909c9ec" # color in frmame 8
 # figure_number = 9 # write figure 9 and use the 48 month averaging
+# frame8_dots = 12 # 11 last 14 days dots. 8 warmest day , 9 november
 ###########################################################################
 def hansen_era5_frame8():
     """Fetch ERA5 data and plot its 365-day mean with seasonal means."""
@@ -755,8 +756,10 @@ def hansen_era5_frame8():
             )
     #######################################################
     # frame8.130  plot the last 14 days
+    # frame8_dots = 12 # 11 last 14 days dots. 8 warmest day , 9 november
     c802 = "#DD14C9CB"
-    ax.scatter(
+    if frame8_dots > 10:
+       ax.scatter(
         last_14_days["date"],
         last_14_days["temperature"],
         color=c802,    # color="red"
@@ -766,7 +769,7 @@ def hansen_era5_frame8():
     )
 
     # frame8.132  upper legend  line2 and text for purple quadratic_fit
-    if print_debug > 22:
+    if frame8_dots > 15:
        ax.plot(
         forecast_dates,
         forecast_quadratic_fit,
@@ -776,7 +779,7 @@ def hansen_era5_frame8():
         label=f"Quadratic fit3 since {x_frame8_min}",
     )
     # frame8.133  upper legend  line3 and text for green linear_fit
-    if print_debug > 22:
+    if frame8_dots > 16:
        ax.plot(
         forecast_dates,
         forecast_linear_fit,
@@ -787,7 +790,7 @@ def hansen_era5_frame8():
     )
 
     # frame8.134  upper legend  line4 and text for orange linear_fit2
-    if print_debug > 22:
+    if frame8_dots > 17:
       ax.plot(
         forecast_dates[forecast_fit2_mask],
         forecast_linear_fit2,
@@ -809,7 +812,7 @@ def hansen_era5_frame8():
         f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
     # frame8.144   purple quadratic_fit box1 plot
-    if print_debug > 31:
+    if frame8_dots > 18:
        ax.text(
         0.55,  # x   0....1 right
         0.1,  # y   0....1 top    0.55
@@ -838,7 +841,7 @@ def hansen_era5_frame8():
         f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
     # frame8.154  green linear_formula box2 plot
-    if print_debug > 31:
+    if frame8_dots > 19:
        ax.text(
         0.55, # x   0....1 right
         0.35 , # y   0....1 top
@@ -864,7 +867,7 @@ def hansen_era5_frame8():
         f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
     )
     # frame8.164  orange linear2_formula box3 plot
-    if print_debug > 31:
+    if frame8_dots > 20:
        ax.text(
         0.55,  # x   0....1 right  0.02
         0.22, # y   0....1 top    0.55
@@ -912,7 +915,8 @@ def hansen_era5_frame8():
 
     ##########################################
     # frame8.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
-    if print_debug > 1:
+    # frame8_dots = 9 # 11 last 14 days dots. 8 warmest day , 9 november
+    if frame8_dots > 7:
       ax.annotate(
          "2.30°C is the daily record 2026-11-28",
         xy=(
@@ -949,7 +953,7 @@ def hansen_era5_frame8():
     ##########################################
     # frame8.182 texbox pointing to 
     # SON_2015 = 1.217 °C jump to 1.55 
-    if print_debug > 1:
+    if frame8_dots > 0:
        ax.annotate(
         "Super El Nino 0.3°C jump to 1.55°C 2025",
         xy=(
@@ -977,7 +981,8 @@ def hansen_era5_frame8():
 
     ##########################################
     # frame8.184 texbox pointing to 2026-12-01: 2.143 °C
-    if print_debug > 31:
+    # frame8_dots = 9 # 11 last 14 days dots. 8 warmest day , 9 november
+    if frame8_dots > 17:
        ax.annotate(
         "2026-12-01: 2.143 °C",
         xy=(
@@ -1011,7 +1016,8 @@ def hansen_era5_frame8():
 
     ##########################################
     # frame8.186 texbox pointing to 2026-11-27: 2.05 °C
-    if print_debug > 2:
+    # frame8_dots = 9 # 11 last 14 days dots. 8 warmest day , 9 november
+    if frame8_dots > 8:
        ax.annotate(
         "November 2026 is first month above 2.05°C",
         xy=(

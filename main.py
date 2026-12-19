@@ -1,5 +1,5 @@
 # main.py
-v = "5R83" # frame7
+v = "5R84" # frame8 less pink dots
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
