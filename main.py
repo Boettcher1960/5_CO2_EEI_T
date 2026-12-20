@@ -1,5 +1,5 @@
 # main.py
-v = "5R86" # frame8 red arrow
+v = "5R86" # 2026-12-18   1.640   1.583    4.467
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
