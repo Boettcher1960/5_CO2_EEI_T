@@ -1,5 +1,5 @@
 # main.py
-v = "5R86" # 2026-12-18   1.640   1.583    4.467
+v = "5R87" #  # frame8.157  make a orange arrow from     # SON_2026: 1.813 °C
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

@@ -810,6 +810,9 @@ def hansen_era5_frame8():
             zorder=2,
         )
 
+   
+
+
     ##########################################
     # frame8.156 texbox pointing to 
     # SON_2015 = 1.217 °C jump to 1.55 
@@ -838,6 +841,27 @@ def hansen_era5_frame8():
         arrowprops={"arrowstyle": "->", "color": c154, "lw": 2},
         zorder=15,
     )
+
+    #######################################################
+    # frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to
+    #  DJF_2016: 1.540 °C    
+    # 
+    c154 = "orange"   
+    if frame8_dots > 5:
+        son_2026 = son_summary.loc[son_summary["year"] == 2026].iloc[0]
+        djf_2016 = djf_summary.loc[djf_summary["year"] == 2016].iloc[0]
+        ax.annotate(
+            "",
+            xy=(   djf_2016["season_date"], 
+                   djf_2016["mean_temperature"]),
+            xytext=(son_2026["season_date"], 
+                    son_2026["mean_temperature"]),
+            arrowprops={"arrowstyle": "->", 
+            "color":c154, 
+            "lw": 5,
+            "mutation_scale": 30},  # <-- bigger arrowhead (default is ~10)
+            zorder=2,
+        )
 
 
     #######################################################
