@@ -843,23 +843,22 @@ def hansen_era5_frame8():
     )
 
     #######################################################
-    # frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to
-    #  DJF_2016: 1.540 °C    
-    # 
-    c154 = "orange"   
+    # frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to 2027-01-15
+    # SON 2026 seasonal mean to 2.2°C on 2027-01-15
+    c154 = "orange"
     if frame8_dots > 5:
         son_2026 = son_summary.loc[son_summary["year"] == 2026].iloc[0]
-        djf_2016 = djf_summary.loc[djf_summary["year"] == 2016].iloc[0]
         ax.annotate(
             "",
-            xy=(   djf_2016["season_date"], 
-                   djf_2016["mean_temperature"]),
-            xytext=(son_2026["season_date"], 
+            xy=(pd.Timestamp("2027-01-15"), 2.2),
+            xytext=(son_2026["season_date"],
                     son_2026["mean_temperature"]),
-            arrowprops={"arrowstyle": "->", 
-            "color":c154, 
-            "lw": 5,
-            "mutation_scale": 30},  # <-- bigger arrowhead (default is ~10)
+            arrowprops={
+                "arrowstyle": "->",
+                "color": c154,
+                "lw": 5,
+                "mutation_scale": 30,
+            },
             zorder=2,
         )
 

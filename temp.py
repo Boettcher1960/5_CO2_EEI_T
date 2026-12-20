@@ -1986,6 +1986,24 @@ def temp_era5_frame7():
             label=str(year)+ " daily era5 temperature anomaly ",
         )
 
+    if frame8_dots > 15: # no work just an orange arrow
+        son_2026_data = data.loc[
+            data["date"].between("2026-09-01", "2026-11-30")
+        ]
+        if len(son_2026_data) != 91:
+            plt.close(fig)
+            raise ValueError(
+                "ERA5 data must contain all 91 days of SON 2026 to plot its arrow"
+            )
+        son_2026_mean = son_2026_data["temperature"].mean()
+        ax.annotate(
+            "",
+            xy=(pd.Timestamp(f"{reference_year}-01-15"), 2.2),
+            xytext=(pd.Timestamp(f"{reference_year}-10-16"), son_2026_mean),
+            arrowprops={"arrowstyle": "->", "color": "orange", "lw": 2},
+            zorder=6,
+        )
+
     comparison = (
         year_series[2024]
         .merge(year_series[2026], on="calendar_date", how="inner")

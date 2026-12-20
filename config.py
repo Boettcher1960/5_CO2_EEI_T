@@ -27,7 +27,7 @@ frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/d
 frame5_days_linear_fit = 450 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 2 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
@@ -347,7 +347,7 @@ y_505max = 3 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
 y_808min = 0.2 # manimum 0.2°C for frame 8
-y_808max = 1.9 # maximum 2.4°C for frame 8
+y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
 x_frame1_min = 2014   # 2005   2000

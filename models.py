@@ -1965,4 +1965,8 @@ hansen_era5_frame8()
 if 
 frame8_dots > 5
 
+modify
+hansen_era5_frame8() 
+frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to 2027-01-15
+frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to 2.2 °C
 """
