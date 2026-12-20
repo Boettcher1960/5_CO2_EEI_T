@@ -772,8 +772,8 @@ def hansen_era5_frame8():
     )
     # frame8.151  blue box4 plot
     ax.text(
-        0.05,  # x   0....1 right
-        0.6,  # y   0....1 top
+        0.2,  # x   0....1 right
+        0.8,  # y   0....1 top
         blue_box,
         transform=ax.transAxes,
         fontsize=12,
@@ -818,8 +818,8 @@ def hansen_era5_frame8():
         ),
         xycoords="data",
         xytext=(
-            0.4,  # x   0....1 right
-            0.8), # y   0....1 top
+            0.03,  # x   0....1 right
+            0.6), # y   0....1 top
         textcoords="axes fraction",
         ha="left", #  ha="center"
         va="center", # va="center"
