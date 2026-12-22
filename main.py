@@ -1,5 +1,5 @@
 # main.py
-v = "5R91" #  2026-12-19   1.658   1.514    4.321
+v = "5R92" #  2026-12-20   1.689   1.482    4.111
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
