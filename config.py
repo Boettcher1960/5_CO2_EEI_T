@@ -353,7 +353,7 @@ y_808max = 2.4 # maximum 2.4°C for frame 8
 x_frame1_min = 2014   # 2005   2000
 x_frame1_max = 2028   # 2028   2065
 x_frame5_min = 1980   # 1980  2000
-x_frame5_max = 2035   # 2028   2065
+x_frame5_max = 2055   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
