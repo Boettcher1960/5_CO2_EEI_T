@@ -24,12 +24,12 @@ frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure f
 
 frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
-frame5_days_linear_fit = 450 # 10 years 3652, 1461, 1095, 730, 365,   1826
+frame5_days_linear_fit = 400 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   5  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
-frame8_seasons = 2 # 0 , 1-anual temp , 4 seasons, 2 seasons
+frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
@@ -48,7 +48,7 @@ yr_150    = 150  #  240 - 150 = 90 ( 60 * 4 = 240      plot8_right_y_axe_for_T_7
 yr_delete = 1 # 9 = delete all axes delete axe 4
 
 #
-plot8_hansen_seasons = 4 # 0 , 3 , 4 plot frame 8 in line 3 , 4
+plot8_hansen_seasons = 0 # 0 , 3 , 4 plot frame 8 in line 3 , 4
 
 # Plot configuration flags
 plot22_CO2_Mauna_Loa = 0 # 2 ,3    22.1 declare global integer variable (2= print in line 2)
@@ -75,8 +75,8 @@ plot34_CO2_emission_mode = 0 # 4, 2, 4   # 34.1 mode
 # plot31__CO2_emission mode 1 # plot32__CO2_emission mode 2 # plot33__CO2_emission mode 3
 plot34_CO2 = 0 # 0     plot34_CO2_emission mode 4
 
-plot42_EEI_48month = 0  # 2,3,4,5 print EEI 48 month running mean. Info in line 4 below the plot
-plot43_eei_12month = 0  # 2, 3, 4 ,5 2=left y axis 3,4 print EEI 12 month running mean. [W/m2]
+plot42_EEI_48month = 3  # 2,3,4,5 print EEI 48 month running mean. Info in line 4 below the plot
+plot43_eei_12month = 4  # 2, 3, 4 ,5 2=left y axis 3,4 print EEI 12 month running mean. [W/m2]
 part44_ceres_eei   = 0  # 47, 3, 48,   is local 
 plot45_OLR         = 0 # 2, 3, 4 looks like simons 48 months. Outgoing Longwave Radiation OLR updated to 2026_07
 plot46_ASR         = 0 # 2, 3 ASR Absorbed Solar Radiation from _CERES_ASR 48 months average [W/m2]
@@ -94,8 +94,8 @@ plot56_delta_CO2_4years = 0 # # no curve is visible 3, 4
 play_60_T_E = 0   # 2=no average 12 , 24 , 48 add 0.00208°C for every 1 W/m²/month    Piers Forster 1 W/m² in 1month warmes 0.00208°C 
 a60_start = 2005   # 2015 starting year of play_60_T_E
 a60_offset = 1.01     # 1.01 1 , 0.85 add offset 0.2°C at start of adding
-play_61_EEI = 0   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
-p61raw = "read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt" # raw CERES downloaded 
+play_61_EEI = 12   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
+p61raw = "ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt" # raw CERES downloaded 
 play_62_EEA = 0    # 12, 24, 36, 48  Earth Energy Accumulated EEA is sum of EEI
 play_63_CB  = 0 # 5=world   plan 2=germany..
                 # carbon brief CO2 values https://ourworldindata.org/grapher/cumulative-co-emissions?country=~OWID_WRL&overlay=download-data
@@ -103,7 +103,7 @@ play_64_ASR_anomaly = 0 #  12 , 24 , 48 # absorbed solar radiation ASR anomaly =
 play_65_ASR         = 0 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
 play_66_OLR         = 0 # 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
 play_67_albedo      = 0   # line2 1..12..48..99 create 1..12..48..99 CERES
-play68_ERA          = 365 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+play68_ERA          = 0 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 play69_AA           = 0 # 48 , 3,  7 , 11, 12, 13,48    albedo anomaly  # 69.12
 play69_AA_in = "work/69a_AA_Albedo_anomaly_2026_08.txt"  # 69.13  config.py   play69_AA_in = "69a_AA_Albedo_anomaly_2026_08.txt" input filename
 
@@ -116,11 +116,11 @@ linear_41_75 = 0 # 3 4 5
 plot76_my_T = 0 # 3, 5
 plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
-era365_79 = 1 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
+era365_79 = 0 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
-line2_play = 68  # 60 61  62
-line3_play = 79  # 60 play_62_EEA #   68 play68_ERA = 720
+line2_play = 61  # 60 61  62
+line3_play = 0  # 60 play_62_EEA #   68 play68_ERA = 720
 line4_play = 8 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
 line5_play = 0  # 62 61 68 79
 line6_play = 0
@@ -260,8 +260,8 @@ y_Emax = 2 #   EEI in W/m2 y axis left mode
 y_TOAmin = 97  # bug is double set in plotting.py line 56
 y_TOAmax = 100 # bug is double set in plotting.py line 57
 
-y_42min = 0.2 #   EEI in W/m2 y axis left mode
-y_42max = 2.2 #   EEI in W/m2 y axis left mode
+y_42min = 0 #   EEI in W/m2 y axis left mode
+y_42max = 2 #   EEI in W/m2 y axis left mode
 y_43min = 0    # EEI in W/m2
 y_43max = 2  # EEI in W/m2
 y_44min = 0.0 #   EEI in W/m2 y axis left mode
@@ -304,7 +304,7 @@ y_67max = 0.2862  # 0.286 albedo in %
 y_67min = 0.296  # Hansen no swap albedo in %
 y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 1  # for era5 Temperature
+y_68min = 0  # for era5 Temperature
 y_68max = 2.3 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
@@ -330,7 +330,7 @@ y_77min = 0 #  Temperature
 y_77max = 2.5 #  Temperature 
 y_78min = 0.6 #  for Tom Harris Temperature 
 y_78max = 2.4 #  for Tom Harris Temperature
-y_79min = 1 #  for era5 365 days Temperature
+y_79min = 1.2 #  for era5 365 days Temperature
 y_79max = 2.3 #  for era5 365 days Temperature
 
 # YLO, YHI = 5, 40
@@ -350,9 +350,9 @@ y_808min = 0.8 # manimum 0.2°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2023   # 2005   2000
+x_frame1_min = 2000   # 2005   2000
 x_frame1_max = 2027   # 2028   2065
-x_frame5_min = 2022   # 1980  2000
+x_frame5_min = 2010   # 1980  2000
 x_frame5_max = 2035   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
