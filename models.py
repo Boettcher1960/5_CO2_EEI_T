@@ -146,29 +146,41 @@ def T_model76(t):
 #################################################################
 # 41 process 4 CERES files 
 #################################################################
-#  open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
-#      select file 3 
-# 41.2 download CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toAugust-2026.txt
-#               CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-#               CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
-# 41.3 copy txt to work/_61_in__2026_08_EEI_CERES.txt
-#                  ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
-# 41.4 in config.py set the path 
+#  ( 41.22 open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg )
+#  41.1 open  https://ceres-tool.larc.nasa.gov/ord-tool/
+#  41.2    select first product EBAF - TOA (Ed4.2.1) access data
+#  41.3    mark TOA Fluxes
+#  41.4    mark Solar Flux 
+#  41.5    mark monthly 
+#  41.6    mark Global mean
+#  41.7    on bottom mouse click on Visualize Data
+#  41.8    new window appears     https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
+#  41.9       select file 3 
+# 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.11 copy txt to ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.12 in config.py set the path 
 #       p61raw = "ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt" # raw CERES downloaded 
 #
-#      select file 1
-# 41.6 download CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toAugust-2026.txt
-#               CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 41.7 copy txt to work/_66_TOA_Shortwave_Flux_All_Sky2026_08.txt
-#                  read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-#      select file 2
-# 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 41.11 copy to   read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-#      select file 4
-# 41.14 download CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toAugust-2026.txt
-#                CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toSeptember-2026.txt
-# 41.15 copy txt to work/_66_TOA_Incoming_Solar_2026_08.txt
-#                   read_csv/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toSeptember-2026.txt
+# 41.13   select file 1  in window   https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
+# 41.14 download CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.15 copy txt to ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.16 edit data_processing.py line 334
+#       with open('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 'r') as f:
+#      
+# 41.17 select file 2 in window   https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
+# 41.18 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.19 copy to   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.20 edit data_processing.py line 364
+#       with open('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 'r') as f:
+# 41.21 select file 4 in window   https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
+# 41.22 download CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt
+# 41.23 copy txt to  work/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt
+#                   ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt
+# 41.24 edit data_processing.py line 413
+#       with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
+#
+
+#
 # 61.18 run with play_61_EEI = 48 
 # 61.19 copy dokumente/5_CO2_EEI_T/read_csv/_61c_out_ceres.csv to
 # 61.20.1      dokumente/5_CO2_EEI_T/read_csv/42_EEI48month_2026_09.csv
