@@ -515,7 +515,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_4_add_text(ax1, tr2x, tr3y, text78, c78, trs)
     elif era365_79 > 0 and line3_play == 79:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, c79)
-        p79_text = f"Temperature Anomaly in °C     era5-single-level      moving {era365_79} days average            70"
+        p79_text = f"Temperature Anomaly in °C     era5-single-level      moving {era365_79} days average            79"
         text_4_add_text(ax1, tr2x, tr3y, p79_text, c79, trs)
 
     # row 4,      print line 4 below the plot ,     text_9_print_7_lines() ,           line 229
