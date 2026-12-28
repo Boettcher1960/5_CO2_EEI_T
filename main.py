@@ -1,5 +1,5 @@
 # main.py
-v = "5R98" # with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
+v = "5R98" # 2026-12-26   1.979   1.826    3.163
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -286,7 +286,7 @@ def main_frame1_data():
     if play_61_EEI > 0: # 61.9 read
         data['ceres_61'] = pd.read_csv("work/61c_out_EEI.csv")
         if print_debug > 9:
-           print(f"main_197: 61.9 read ={play_61_EEI}")
+           print(f"main_289: 61.9 read ={play_61_EEI}")
     if play_62_EEA > 0: # 62.9 read
         # data['ceres_62'] = pd.read_csv("work/62c_EEA.csv")
         data['ceres_62'] = pd.read_csv("work/62g_EEA.csv")

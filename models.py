@@ -179,11 +179,9 @@ def T_model76(t):
 # 41.24 edit data_processing.py line 413
 #       with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
 #
-
-#
-# 61.18 run with play_61_EEI = 48 
-# 61.19 copy dokumente/5_CO2_EEI_T/read_csv/_61c_out_ceres.csv to
-# 61.20.1      dokumente/5_CO2_EEI_T/read_csv/42_EEI48month_2026_09.csv
+# 41.25 run with play_61_EEI = 48 
+# 61.19 copy  /read_csv/_61c_out_ceres.csv to
+# 61.20.1      read_csv/42_EEI48month_2026_09.csv
 ############################ plot42_EEI_48month #####################################
 # 42.22 run with play_61_EEI = 48
 # 42.23 copy           work/61c_out_EEI.csv to 
