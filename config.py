@@ -79,7 +79,7 @@ plot42_EEI_48month = 0  # 2,3,4,5 print EEI 48 month running mean. Info in line 
 plot43_eei_12month = 0  # 2, 3, 4 ,5 2=left y axis 3,4 print EEI 12 month running mean. [W/m2]
 part44_ceres_eei   = 0  # 47, 3, 48,   is local 
 plot45_OLR         = 0 # 2, 3, 4 looks like simons 48 months. Outgoing Longwave Radiation OLR updated to 2026_07
-plot46_ASR         = 0 # 2, 3 ASR Absorbed Solar Radiation from _CERES_ASR 48 months average [W/m2]
+plot46_ASR         = 2 # 2, 3 ASR Absorbed Solar Radiation from _CERES_ASR 48 months average [W/m2]
 plot47_albedo48    = 0  # 4  
 plank48 = 0 # 3 , 5 plank feedback is 68_ERA temperature * 3.22
 plot49 = 0  # 3 plot49 = plank48 - plot45_OLR missing   long wave radiation absorbed within the atmosphere
@@ -94,7 +94,7 @@ plot56_delta_CO2_4years = 0 # # no curve is visible 3, 4
 play_60_T_E = 0   # 2=no average 12 , 24 , 48 add 0.00208°C for every 1 W/m²/month    Piers Forster 1 W/m² in 1month warmes 0.00208°C 
 a60_start = 2005   # 2015 starting year of play_60_T_E
 a60_offset = 1.01     # 1.01 1 , 0.85 add offset 0.2°C at start of adding
-play_61_EEI = 12   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
+play_61_EEI = 0   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
 p61raw = "ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt" # raw CERES downloaded 
 play_62_EEA = 0    # 12, 24, 36, 48  Earth Energy Accumulated EEA is sum of EEI
 play_63_CB  = 0 # 5=world   plan 2=germany..
@@ -119,7 +119,7 @@ plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
 era365_79 = 0 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
 # variable to show play variable in line 4
-line2_play = 61  # 60 61  62
+line2_play = 0  # 60 61  62
 line3_play = 67  # 60 play_62_EEA #   68 play68_ERA = 720
 line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
 line5_play = 0  # 62 61 68 79

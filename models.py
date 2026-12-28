@@ -216,28 +216,17 @@ def T_model76(t):
 # 41.59 ceres.py line 379  replace  ceres/-67c-CERES_ASR3.csv  
 # 41.60 ceres.py line 404  replace  ceres/-67d-CERES_ASR2.csv  
 # 41.61 ceres.py line 404  replace  ceres/67_CERES_albedo.csvv
-
-
-# 41.27 old in data_processing.py  line 307   with open('read_csv/_66_TOA_Shortwave_Flux_All_Sky2026_07.txt', 'r') as f:
-# 41.28 new in data_processing.py  line 307   with open('work/_66_TOA_Shortwave_Flux_All_Sky2026_08.txt', 'r') as f:
-# 41.29 old in data_processing.py  line 338   with open('read_csv/_66_TOA_Incoming_Solar_2026_07.txt', 'r') as f:
-# 41.30 new in data_processing.py  line 338   with open('work/_66_TOA_Incoming_Solar_2026_08.txt', 'r') as f:
-# 41.31 old in data_processing.py  line 361   with open('read_csv/_67_EEI_TOA_Net_Flux_2026_07.txt', 'r') as f:
-# 41.32 new in data_processing.py  line 361   with open('work/_61_in__2026_08_EEI_CERES.txt', 'r') as f:
-# 41.33 old in data_processing.py  line 387   with open('read_csv/_67_TOA_Longwave_Flux_2026_07.txt', 'r') as f:
-# 41.34 new in data_processing.py  line 387   with open('work/_66_TOA_OLR_all_sky_2026_08.txt', 'r') as f:
-############################ plot46_ASR = 2 #####################################
-# 41.38  copy dokumente/5_CO2_EEI_T/ceres/-67d-CERES_ASR2.csv to
-# 41.39       dokumente/5_CO2_EEI_T/read_csv/_46_ASR_48month_2026_08.csv
-# 41.40 old in main.py  line 315      data['ceres_46'] = pd.read_csv("read_csv/_46_ASR_48month_2026_07.csv")
-# 41.41 new in main.py  line 315      data['ceres_46'] = pd.read_csv("read_csv/_46_ASR_48month_2026_08.csv")                                               
-############################ plot47_albedo48 #####################################
-# 41.58 run with play_67_albedo = 48
-# 41.59 copy dokumente/5_CO2_EEI_T/ceres/67_CERES_albedo.csv to
-# 41.60      dokumente/5_CO2_EEI_T/read_csv/_47_albedo_48month_2026_08.csv
-# 41.61 old in main.py  line 320      data['ceres_47'] = pd.read_csv("read_csv/_47_albedo_48month_2026_07.csv")
-# 41.62 new in main.py  line 320      data['ceres_47'] = pd.read_csv("read_csv/_47_albedo_48month_2026_08.csv")
-#    df2['sw_in'] shall be 343 but is only 99
+# 46 --- plot46_ASR = 2 ---
+# 41.62 duplizieren -67d-CERES_ASR2.csv  copy to
+# 41.63             ceres/46_ASR_48month_2026.csv
+# 41.64 in main.py  line 251 rename      data['ceres_46'] = pd.read_csv("ceres/46_ASR_48month_2026.csv")                                               
+# 47 --- plot47_albedo48 ----
+# 41.65 run with play_67_albedo = 48
+# 41.66 copy /ceres/67_CERES_albedo.csv to  /ceres/47_albedo_48_month.csv
+# 41.67      dokumente/5_CO2_EEI_T/ceres/47_albedo_48_month.csv
+# 41.68 new in main.py  line 255      data['ceres_47'] = pd.read_csv("ceres/47_albedo_48_month.csv")
+#
+# 41.69.end all ceres tasks done   
 
 
 
@@ -339,7 +328,7 @@ def T_model76(t):
 # 41.15 copy txt to work/_66_TOA_Incoming_Solar_2026_08.txt
 # 41.58 run with play_67_albedo = 48
 # 41.59 copy dokumente/5_CO2_EEI_T/ceres/67_CERES_albedo.csv to
-# 41.60      dokumente/5_CO2_EEI_T/read_csv/_47_albedo_48month_2026_08.csv
+# 41.60      dokumente/5_CO2_EEI_T/ceres/47_albedo_48_month.csv
 # 2026.10.15 plots plot47_albedo48 = 4
 # 2026.10.20 plots plot47_albedo48 = 4
 

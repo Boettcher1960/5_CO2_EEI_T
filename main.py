@@ -1,5 +1,5 @@
 # main.py
-v = "5S07" #  with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
+v = "5S08" #  41.69.end all ceres tasks done   
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -248,11 +248,11 @@ def main_frame1_data():
         if print_debug > 9:
            print(f"main__92: OLR read 45.1 ={plot45_OLR}")
     if plot46_ASR > 0: # Outgoing Longwave Radiation OLR
-        data['ceres_46'] = pd.read_csv("read_csv/_46_ASR_48month_2026_08.csv")
+        data['ceres_46'] = pd.read_csv("ceres/46_ASR_48month_2026.csv")
         if print_debug > 9:
            print(f"main_302: ASR read 46.1 ={plot46_ASR}")
     if plot47_albedo48 > 0: # _64c_ASR.csv read_csv/_47_ASR_12month_2026_02.csv
-        data['ceres_47'] = pd.read_csv("read_csv/_47_albedo_48month_2026_08.csv")
+        data['ceres_47'] = pd.read_csv("ceres/47_albedo_48_month.csv")
         if print_debug > 9:
            print(f"main_316: 47.2 read ={plot47_albedo48}")
     # Load 
