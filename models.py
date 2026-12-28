@@ -178,26 +178,18 @@ def T_model76(t):
 #                   ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt
 # 41.24 edit data_processing.py line 413
 #       with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
-#
+# 42    plot42_EEI_48month 
 # 41.25 run with play_61_EEI = 48   
 # 41.26 copy ceres/-61c_out_EEI.csv to  ceres/42_EEI48month_2026.csv
-
-
-# 61.19 copy  /read_csv/_61c_out_ceres.csv to
-# 61.20.1      ceres/42_EEI48month_2026.csv   ceres/42_EEI48month_2026
-############################ plot42_EEI_48month #####################################
-# 42.22 run with play_61_EEI = 48
-# 42.23 copy           ceres/-61c_out_EEI.csv to 
-# 42.24      read_csv/_42_EEI48month_2026_08.csv
-# 41.25 old in main.py  line 298      data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_07.csv")
-# 41.25 new in main.py  line 298      data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_08.csv")
-# 41.26 works with august data plot42_EEI_48month = 4 
+# 41.27 old in main.py  line 298      data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_07.csv")
+# 41.27 new in main.py  line 298      data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
 ############################ plot43_eei_12month #####################################
-# 43.27 run with play_61_EEI = 12
-# 43.28 Duplizieren    ceres/-61c_out_EEI.csv   to
-# 43.29 paste to    read_csv/43_EEI12month_2026_09.csv
-# 43.31 in main.py line 81  data['ceres_43'] = pd.read_csv("read_csv/43_EEI12month_2026_09.csv")
+# 41.28 run with play_61_EEI = 12   
+# 41.29 copy ceres/-61c_out_EEI.csv to  ceres/43_EEI12month_2026.csv
+# 43.30 in main.py line 238   data['ceres_43'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
 #
+
+
 # 404.32 run with frame4 = 48 
 #        EEI = 0.000844284(year - 2005)^2 +0.029596477(year - 2005) +0.473924168 W/m²; 
 #        Figure 4  linear fit: EEI = 0.047885872(year - 2005) +0.408158029 W/m²; R² = 0.950318
@@ -256,19 +248,19 @@ def T_model76(t):
 # plot42_EEI_48month ############################################
 ############### see 41 process 4 CERES files ####################
 # 42.1 open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
-# 42.2 download CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 42.3 move to     read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 42.4 run with play_61_EEI = 48
-# 42.5 doublicate    ceres/-61c_out_EEI.csv   to
-# 42.6 paste to    ceres/42_EEI48month_2026.csv
-# 42.11 in main.py line 77  if plot42_EEI_48month > 0: # 
-# 42.12    main.py line 78   change the path      data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
-# 42.18 set plot42_EEI_48month = 3  # 2,3,4,5 print EEI 48 month running mean
+# 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.11 copy txt to ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.12 in config.py set the path 
+#       p61raw = "ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt" # raw CERES downloaded 
+# 41.25 run with play_61_EEI = 48   
+# 41.26 copy ceres/-61c_out_EEI.csv to  ceres/42_EEI48month_2026.csv
+# 41.27 old in main.py  line 298      data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_07.csv")
+# 41.27 new in main.py  line 298      data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
+# 42.88 set plot42_EEI_48month = 3  # 2,3,4,5 print EEI 48 month running mean
 #
-# 2026.10.15 plots  plot42_EEI_48month = 2
-# 2026.10.15 plots  plot42_EEI_48month = 3
-# 2026.10.20 plots  plot42_EEI_48month = 4
+# 2026.10.15 plots  plot42_EEI_48month = 2,3,4
 # 2026.11.23 plots  plot42_EEI_48month = 3
+# 2026.12.28 plots  plot42_EEI_48month = 3
 
 
 #################################################################

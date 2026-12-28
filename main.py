@@ -1,5 +1,5 @@
 # main.py
-v = "5R99" # copy ceres/-61c_out_EEI.csv to  ceres/42_EEI48month_2026.csv
+v = "5S01" #   ceres/42_EEI48month_2026.csv
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -235,7 +235,7 @@ def main_frame1_data():
         data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
         # data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_08.csv")
     if plot43_eei_12month > 0: # 43.2 data['ceres_43'] = pd.read_csv("read_csv/_43_EEI12month_2026_08.csv")
-        data['ceres_43'] = pd.read_csv("read_csv/43_EEI12month_2026_09.csv")
+        data['ceres_43'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
         if print_debug > 19:
            print(f"main_176: 43.2 read ={plot43_eei_12month}")
            #data['ceres_43'] = pd.read_csv("csv/csv44/_plot_41_41g12.csv")
