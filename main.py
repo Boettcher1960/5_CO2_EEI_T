@@ -1,5 +1,5 @@
 # main.py
-v = "5R98" # 2026-12-26   1.979   1.826    3.163
+v = "5R99" # copy ceres/-61c_out_EEI.csv to  ceres/42_EEI48month_2026.csv
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -232,7 +232,7 @@ def main_frame1_data():
         if print_debug > 9:
             print(f"main__62: 30.69 read ={plot30_c}")  
     if plot42_EEI_48month > 0: # _plot_42_41g50.csv"
-        data['ceres_42'] = pd.read_csv("read_csv/42_EEI48month_2026_09.csv")
+        data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
         # data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_08.csv")
     if plot43_eei_12month > 0: # 43.2 data['ceres_43'] = pd.read_csv("read_csv/_43_EEI12month_2026_08.csv")
         data['ceres_43'] = pd.read_csv("read_csv/43_EEI12month_2026_09.csv")
@@ -284,7 +284,7 @@ def main_frame1_data():
         if print_debug > 9:
            print(f"main_410: 60.69 read ={play_60_T_E}")  
     if play_61_EEI > 0: # 61.9 read
-        data['ceres_61'] = pd.read_csv("work/61c_out_EEI.csv")
+        data['ceres_61'] = pd.read_csv("ceres/-61c_out_EEI.csv")
         if print_debug > 9:
            print(f"main_289: 61.9 read ={play_61_EEI}")
     if play_62_EEA > 0: # 62.9 read

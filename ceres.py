@@ -245,7 +245,7 @@ def ceres_process_data():
        #
        # df61c = create_running_average( 'work/61b_out_in_ceres.csv', 
        df61c = ceres_running_average( 'work/61b_out_in_ceres.csv', 
-                                          'work/61c_out_EEI.csv',
+                                          'ceres/-61c_out_EEI.csv',
                                             window_months=play_61_EEI,
                                             min_periods=min1_periods,
                                             center=use_center,
@@ -254,7 +254,7 @@ def ceres_process_data():
                                             )
         
        if print_debug > 9:
-          print(f"ceres242: create work/61c_out_EEI.csv  61.gut ={play_61_EEI}")
+          print(f"ceres242: create ceres/-61c_out_EEI.csv  61.gut ={play_61_EEI}")
 
     # Earth Energy Accumulated EEA is sum of EEI
     if play_62_EEA > 1: #  
