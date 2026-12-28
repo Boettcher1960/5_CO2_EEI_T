@@ -1,5 +1,5 @@
 # main.py
-v = "5S05" #   ceres/67_CERES_albedo.csv bug column albedo  =1 no change
+v = "5S06" #   ceres/67_CERES_albedo.csv bug column albedo  =1 no change
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
