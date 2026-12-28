@@ -199,23 +199,17 @@ def T_model76(t):
 #        404.34  copy the file read_csv/_28_EEI_calc_Sep2026_48Month.csv
 #        404.35  edit cees line 40 df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
 #
-############################ play_66_OLR = 48 #####################################
+# 66 --- play_66_OLR = 48 ---
 # 41.47 in config.py set play_66_OLR = 48 
 # 41.48 in config.py set line3_play = 66 
 # 41.49 replace   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
 # 41.50 replace line 339 ceres/-66b_OLR_raw.csv
-# 41.50 replace line 354 ceres/-66c_OLR.csv    ceres/-66c_OLR.csv 
+# 41.51 replace line 354 ceres/-66c_OLR.csv    column OLR48
+# 45 --- plot45_OLR         = 4
+# 41.53 copy ceres/-66c_OLR.csv to ceres/45_OLR_48month_2026.csv
+# 41.54 main 247    data['ceres_45'] = pd.read_csv("ceres/45_OLR_48month_2026.csv")
+#      
 
-# 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 
-#        df66c = create404_running_average( 'ceres/-66b_OLR_raw.csv', 
-#
-# 41.18 in main.py  line 164       df66b = convert66_txt_to_csv('work/_66_TOA_OLR_all_sky_2026_07.txt', 
-# 41.19 in main.py  line 164       df66b = convert66_txt_to_csv('work/_66_TOA_OLR_all_sky_2026_08.txt', 
-# 41.20                                         the new file     work/66c_OLR.csv has the column OLR48
-# 41.21 copy the new file  work/66c_OLR.csv has the column OLR48
-# 41.22 to   read_csv/_45_OLR_48month_2026_08.csv
-# 41.23 old in main.py  line 311     data['ceres_45'] = pd.read_csv("read_csv/_45_OLR_48month_2026_07.csv")
-# 41.24 new in main.py  line 311     data['ceres_45'] = pd.read_csv("read_csv/_45_OLR_48month_2026_08.csv")
 ############################ play_67_albedo = 48 #####################################
 # 41.25 no good in config.py set play_65_ASR = 48
 # 41.26 config.py set play_67_albedo = 48
@@ -300,8 +294,8 @@ def T_model76(t):
 # 41.11 copy to   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
 # 45.12 in config.py set play_66_OLR = 48 
 # 41.13 the new file  ceres/-66c_OLR.csv has the column OLR48 
-#        copy to read_csv/_45_OLR_48month_2026_09.csv
-# 41.22 to   read_csv/_45_OLR_48month_2026_08.csv    data['ceres_45'] = pd.read_csv("read_csv/_45_OLR_48month_2026_09.csv")
+#        copy to ceres/45_OLR_48month_2026.csv
+# 41.22 to   read_csv/_45_OLR_48month_2026_08.csv    data['ceres_45'] = pd.read_csv("ceres/45_OLR_48month_2026.csv")
 # plot45_OLR = 2 # 2, 3, 4 looks like simons 48 months. Outgoing Longwave Radiation OLR updated to 2026_07
 # 2026.10.15 plots plot45_OLR = 2
 # 2026.10.15 plots plot45_OLR = 3
