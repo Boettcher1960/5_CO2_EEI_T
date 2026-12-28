@@ -354,14 +354,14 @@ def ceres67_to_csv(
 
     # part 67.5 write df to  ceres/-67b_sw_out.csv # may be not used
     df.to_csv(output_file1, index=False, float_format='%.6f')
-    if print_debug_DP > 19:
-        print(f"DataP387: part 67.5 write df to {output_file1}")
+    if print_debug_DP > 9:
+        print(f"DataP358: part 67.5 write df to {output_file1}")
 
     # part 67.6 read2 txt
     # 67.6 download           CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toSeptember-2026.txt
-    # 67.7 copy to   read_csv/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toSeptember-2026.txt
+    # 67.7 with open('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 'r') as f:
     # 67.8 read read_csv/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toSeptember-2026.txt  into data2
-    with open('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 'r') as f:
+    with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
         lines = f.readlines()
         for line in lines:
             line = line.strip()
@@ -377,8 +377,8 @@ def ceres67_to_csv(
                 except ValueError:
                     continue
 
-    if print_debug_DP > 19:
-        print(f"DataP409: read file2  _66_TOA_Incoming_Solar_2026_07.txt to {output_file2}")
+    if print_debug_DP > 9:
+        print(f"DataP381: read file2  _66_TOA_Incoming_Solar_2026_07.txt to {output_file2}")
 
     # read3
     # 67.10 download CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toJuly-2026.txt
@@ -400,8 +400,8 @@ def ceres67_to_csv(
                 except ValueError:
                     continue
     # 67.13 print
-    if print_debug_DP > 19:
-        print(f"DataP434: read file3  _67_EEI_TOA_Net_Flux_2026_07.txt to {output_file2}")
+    if print_debug_DP > 9:
+        print(f"DataP404: read file3 {p61raw} to {output_file2}")
 
     # 67.14 copy data3 into df3 data field 'EEI_raw'
     df3 = pd.DataFrame(data3, columns=['year', 'month', 'EEI_raw'])
@@ -426,8 +426,8 @@ def ceres67_to_csv(
                 except ValueError:
                     continue
     # 67.18 print
-    if print_debug_DP > 19:
-        print(f"DataP460: read file4  _67_TOA_Longwave_Flux_2026_07 to {output_file2}")
+    if print_debug_DP > 9:
+        print(f"DataP430: read file4  _67_TOA_Longwave_Flux_2026_07 to {output_file2}")
 
     # 67.19 copy data4 into df4 data field 'Longwave_out'
     df4 = pd.DataFrame(data4, columns=['year', 'month', 'Longwave_out'])
@@ -462,8 +462,8 @@ def ceres67_to_csv(
     # part 67.31 write df2 to  ceres/CERES_raw.csv'
     df2.to_csv(output_file2, index=False, float_format='%.6f')
     # part 67.32 print
-    if print_debug_DP > 19:
-             print(f"DataP500: write  ceres/CERES_raw.csv  file2= {output_file2}")
+    if print_debug_DP > 9:
+             print(f"DataP466: write  ceres/CERES_raw.csv  file2= {output_file2}")
     return df2
     # end part 67.1 create ceres/CERES_raw.csv with 14 columns
     # end part 67.32 create ceres/CERES_raw.csv with 14 columns

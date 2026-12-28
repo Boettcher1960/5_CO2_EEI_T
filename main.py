@@ -1,5 +1,5 @@
 # main.py
-v = "5S06" #   ceres/67_CERES_albedo.csv bug column albedo  =1 no change
+v = "5S07" #  with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

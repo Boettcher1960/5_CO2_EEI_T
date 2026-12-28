@@ -299,8 +299,8 @@ y_65max = 243.5  # 242.8  # ASR in W/m2
 y_66min = 239.5  # OLR in W/m2
 y_66max = 243.5 # 242.8  # OLR in W/m2
 
-y_67min = 1.3036  # 0.294 albedo in %  0.2936
-y_67max = 0.2762  # 0.286 albedo in %  0.2862
+y_67min = 0.2936  # 0.294 albedo in %  0.2936
+y_67max = 0.2862  # 0.286 albedo in %  0.2862
 #y_67min = 0.296  # Hansen no swap albedo in %
 #y_67max = 0.286   # Hansen no swap albedo in %
 
