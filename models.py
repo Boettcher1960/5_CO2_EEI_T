@@ -178,37 +178,36 @@ def T_model76(t):
 #                   ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt
 # 41.24 edit data_processing.py line 413
 #       with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
-# 42    plot42_EEI_48month 
+# 42 ---  plot42_EEI_48month ---
 # 41.25 run with play_61_EEI = 48   
 # 41.26 copy ceres/-61c_out_EEI.csv to  ceres/42_EEI48month_2026.csv
 # 41.27 old in main.py  line 298      data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_07.csv")
 # 41.27 new in main.py  line 298      data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
-############################ plot43_eei_12month #####################################
+# 43 ---  plot43_eei_12month ---
 # 41.28 run with play_61_EEI = 12   
 # 41.29 copy ceres/-61c_out_EEI.csv to  ceres/43_EEI12month_2026.csv
-# 43.30 in main.py line 238   data['ceres_43'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
-#
-
-
-# 404.32 run with frame4 = 48 
+# 41.30 in main.py line 238   data['ceres_43'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
+# 44 --- part44_ceres_eei ---
+# 41.32 main 245 data['ceres_custom'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
+#       nicht gut, part44_ceres_eei ist wie plot43_eei_12month
+# frame4 --------------------
+# 41.40 run with frame4 = 48 
 #        EEI = 0.000844284(year - 2005)^2 +0.029596477(year - 2005) +0.473924168 W/m²; 
 #        Figure 4  linear fit: EEI = 0.047885872(year - 2005) +0.408158029 W/m²; R² = 0.950318
-# 404.33 the file            work/file404_48Month.csv is created by ceres_eei_frame4()
-# 404.34  copy the file read_csv/_28_EEI_calc_Sep2026_48Month.csv
-# 404.35  edit cees line 40 df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
-#
-# 28.36 run plot28_E_T = 5 ; a28_start = 2026.5 ; a28_offset = 1.5 
-# 28.3
-#
-#         edit ceres line 63 df29g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
+#        rename  ceres/61b_out_in_ceres.csv
+# 41.42  the file            ceres/file404_48Month.csv is created by ceres_eei_frame4()
+#        404.34  copy the file read_csv/_28_EEI_calc_Sep2026_48Month.csv
+#        404.35  edit cees line 40 df28g = pd.read_csv("read_csv/_28_EEI_calc_Sep2026_48Month.csv") # made by frame4
 #
 ############################ play_66_OLR = 48 #####################################
-# 41.37 in config.py set play_66_OLR = 48 
-# 41.38 in config.py set line3_play = 66 
-# 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 41.11 copy to   read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt', 
-#        df66c = create404_running_average( 'work/66b_OLR_raw.csv', 
+# 41.47 in config.py set play_66_OLR = 48 
+# 41.48 in config.py set line3_play = 66 
+# 41.49 replace   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.50 replace line 339 ceres/-66b_OLR_raw.csv
+# 41.50 replace line 354 ceres/-66c_OLR.csv    ceres/-66c_OLR.csv 
+
+# 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 
+#        df66c = create404_running_average( 'ceres/-66b_OLR_raw.csv', 
 #
 # 41.18 in main.py  line 164       df66b = convert66_txt_to_csv('work/_66_TOA_OLR_all_sky_2026_07.txt', 
 # 41.19 in main.py  line 164       df66b = convert66_txt_to_csv('work/_66_TOA_OLR_all_sky_2026_08.txt', 
@@ -298,9 +297,9 @@ def T_model76(t):
 #########################################################
 # 1 open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
 # 41.10 download CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toAugust-2026.txt
-# 41.11 copy to   read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
+# 41.11 copy to   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
 # 45.12 in config.py set play_66_OLR = 48 
-# 41.13 the new file  work/_66c_OLR.csv has the column OLR48 
+# 41.13 the new file  ceres/-66c_OLR.csv has the column OLR48 
 #        copy to read_csv/_45_OLR_48month_2026_09.csv
 # 41.22 to   read_csv/_45_OLR_48month_2026_08.csv    data['ceres_45'] = pd.read_csv("read_csv/_45_OLR_48month_2026_09.csv")
 # plot45_OLR = 2 # 2, 3, 4 looks like simons 48 months. Outgoing Longwave Radiation OLR updated to 2026_07
@@ -599,7 +598,7 @@ def T_model76(t):
 #    output3.3 read_csv/_62e_LongWave.csv with column OLR_EEI = LongWave + EEI   48 month running average 
 #  old_62.32.1 copy dokumente/5_CO2_EEI_T/read_csv/_62e_LongWave.csv to
 #         dokumente/5_CO2_EEI_T/read_csv/_45_OLR_EEI_48month_2026_02.csv
-#  old_62.32.2 copy dokumente/5_CO2_EEI_T/work/_66c_OLR.csv to
+#  old_62.32.2 copy dokumente/5_CO2_EEI_T/ceres/-66c_OLR.csv to
 #           dokumente/5_CO2_EEI_T/read_csv/_45_OLR_48month_2026_07.csv file, column OLR48 
 # Tom Harris on substack https://substack.com/@drtomharris/note/c-366539763
 #     Thanks, yes it is a 36 month rolling average.
@@ -696,9 +695,9 @@ def T_model76(t):
 # 41.37 in config.py set play_66_OLR = 48 
 # 41.38 in config.py set line3_play = 66 
 # 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 41.11 copy to   read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt', 
-#        df66c = create404_running_average( 'work/66b_OLR_raw.csv', 
+# 41.11 copy to   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 
+#        df66c = create404_running_average( 'ceres/-66b_OLR_raw.csv', 
 #
 # 2026.11.23 plots   line3_play = 66 and play_66_OLR  = 48 better average
 
@@ -1353,7 +1352,7 @@ df65a = create67_running_average( 'work/_CERES_raw.csv',
 
 
 dp 243              def create67_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'  _CERES_raw.csv
-                             output_csv, # 'work/_66c_OLR.csv',     _CERES_65_ASR.csv
+                             output_csv, # 'ceres/-66c_OLR.csv',     _CERES_65_ASR.csv
                              column_read,             #  column_name='ASR'
                              column_average,          #  column_name='ASR_average'
                              window_months, 

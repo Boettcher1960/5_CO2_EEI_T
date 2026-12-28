@@ -1,5 +1,5 @@
 # main.py
-v = "5S01" #   ceres/42_EEI48month_2026.csv
+v = "5S02" #   41.50 replace line 354 ceres/-66c_OLR.csv
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -242,7 +242,7 @@ def main_frame1_data():
     if part44_ceres_eei > 0:
         if print_debug > 19:
            print(f"main_180: custom-read 44.7 ={part44_ceres_eei}")
-        data['ceres_custom'] = pd.read_csv("work/c44d_ceres.csv")
+        data['ceres_custom'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
     if plot45_OLR > 0: # Outgoing Longwave Radiation OLR
         data['ceres_45'] = pd.read_csv("read_csv/_45_OLR_48month_2026_09.csv")
         if print_debug > 9:
@@ -301,8 +301,8 @@ def main_frame1_data():
         data['ceres_65'] = pd.read_csv("work/_CERES_65_ASR.csv")
         if print_debug > 9:
            print(f"main_355: 65.9 read ={play_65_ASR}")  
-    if play_66_OLR > 0: # 66.9 read 'work/_66c_OLR.csv'
-        data['ceres_66'] = pd.read_csv("work/_66c_OLR.csv")
+    if play_66_OLR > 0: # 66.9 read 'ceres/-66c_OLR.csv'
+        data['ceres_66'] = pd.read_csv("ceres/-66c_OLR.csv")
         if print_debug > 9:
            print(f"main_357: 66.9 read ={play_66_OLR}")  
     if play_67_albedo > 0: # 67.49 read 

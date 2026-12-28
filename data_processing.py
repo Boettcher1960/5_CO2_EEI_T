@@ -205,7 +205,7 @@ def convert66_txt_to_csv(input_file,
 
 # part 66.c line182 create66_running_average (input_csv, output_csv, 
 def create66_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'
-                             output_csv, # 'work/_66c_OLR.csv',
+                             output_csv, # 'ceres/-66c_OLR.csv',
                              column_read,             #  column_name='OLR', 'SW_in'
                              column_average,          #  column_name='OLR48')
                              columnname,              #  column_name='SW_in')
@@ -256,7 +256,7 @@ def create66_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'
 # part 67.c line182 create66_running_average (input_csv, output_csv, 
 # part 67.37  CERES.csv (perform averaging for albedo)
 def create67_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'  _CERES_raw.csv
-                             output_csv, # 'work/_66c_OLR.csv',     _CERES_65_ASR.csv
+                             output_csv, # 'ceres/-66c_OLR.csv',     _CERES_65_ASR.csv
                              column_read,             #  column_name='ASR'
                              column_average,          #  column_name='ASR_average'
                              window_months, 
@@ -314,7 +314,7 @@ def create67_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'  _CERES_raw.c
  # 67.11 copy to p61raw = "read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt" # raw CERES downloaded 
  # 67.12 read 3 read   p61raw   into data3 field
  # 67.15 download CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
- # 67.16 copy to 'read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt'
+ # 67.16 copy to 'ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt'
  # 67.17 read 4    into data4 field   'read_csv/66a_CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toAugust-2026.txt', 
  #
  #
@@ -408,7 +408,7 @@ def ceres67_to_csv(
 
     # read4
     # 67.15 download CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-    # 67.16 copy to 'read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt'
+    # 67.16 copy to 'ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt'
     # 67.17 read 4    into data4 field   'read_csv/66a_CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toAugust-2026.txt', 
     with open('ceres/CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toOctober-2026.txt', 'r') as f:
         lines = f.readlines()

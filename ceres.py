@@ -222,8 +222,8 @@ def ceres_process_data():
     if play_61_EEI > 0: # 61.20
        #  df61b = convert_ceres_to_csv('work/61_in__2026_08_EEI_CERES.txt', 
        #  61.22 input CERES txt file "read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt" # raw CERES downloaded 
-       #  61.23 output file                     'work/61b_out_in_ceres.csv
-       df61b = convert_ceres_to_csv(p61raw, 'work/61b_out_in_ceres.csv')
+       #  61.23 output file                     'ceres/61b_out_in_ceres.csv
+       df61b = convert_ceres_to_csv(p61raw, 'ceres/61b_out_in_ceres.csv')
        
        if print_debug > 9:
           print(f"ceres223:   {p61raw}   61.b ={play_61_EEI}  ")
@@ -235,16 +235,16 @@ def ceres_process_data():
        else:
           min1_periods=play_61_EEI
        use_center=False
-       # 61.33 wave years 2001..2003  df61c = create_running_average( 'work/61b_out_in_ceres.csv', 
-       # 61.34  dfframe4 = create404_running_average( 'work/61b_out_in_ceres.csv',
+       # 61.33 wave years 2001..2003  df61c = create_running_average( 'ceres/61b_out_in_ceres.csv', 
+       # 61.34  dfframe4 = create404_running_average( 'ceres/61b_out_in_ceres.csv',
        #                                        'work/frame4_out_EEI.csv',
        #                                             window_months=window_months,
        #                                            min_periods=min1_periods,
        #                                            center=use_center,
        #                                            column_name='EEI')
        #
-       # df61c = create_running_average( 'work/61b_out_in_ceres.csv', 
-       df61c = ceres_running_average( 'work/61b_out_in_ceres.csv', 
+       # df61c = create_running_average( 'ceres/61b_out_in_ceres.csv', 
+       df61c = ceres_running_average( 'ceres/61b_out_in_ceres.csv', 
                                           'ceres/-61c_out_EEI.csv',
                                             window_months=play_61_EEI,
                                             min_periods=min1_periods,
@@ -332,11 +332,11 @@ def ceres_process_data():
        # 41.37 in config.py set play_66_OLR = 48 
        # 41.38 in config.py set line3_play = 66 
        # 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-       # 41.11 copy to   read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-       # 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt', 
-       # 41.40 old  df66b = convert66_txt_to_csv('read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt', 
-       df66b = convert66_txt_to_csv('read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toSeptember-2026.txt', 
-                                    'work/66b_OLR_raw.csv',
+       # 41.11 copy to   ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt
+       # 41.39  ceres line 333 edit    df66b = convert66_txt_to_csv('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 
+       # 41.40 old  df66b = convert66_txt_to_csv('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 
+       df66b = convert66_txt_to_csv('ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toOctober-2026.txt', 
+                                    'ceres/-66b_OLR_raw.csv',
                                     'OLR'
                                     )
        if print_debug > 9:
@@ -350,8 +350,8 @@ def ceres_process_data():
        else:
             min1_periods=play_66_OLR
        # 66.44  CERES.csv (perform averaging)
-       df61d = ceres_running_average( 'work/66b_OLR_raw.csv', 
-                                      'work/_66c_OLR.csv',
+       df61d = ceres_running_average( 'ceres/-66b_OLR_raw.csv', 
+                                      'ceres/-66c_OLR.csv',
                                             window_months=play_66_OLR,
                                             min_periods=12,
                                             center=use_center,
@@ -359,7 +359,7 @@ def ceres_process_data():
                                             column_source='OLR' # the to be read column
                                             )
        if print_debug > 9:
-          print(f"ceres359: created. OLR48 work/_66c_OLR.csv  66.c ={play_66_OLR}")
+          print(f"ceres359: created. OLR48 ceres/-66c_OLR.csv  66.c ={play_66_OLR}")
 
 
     # part 67.1 create work/_CERES_raw.csv with 13 columns
@@ -498,11 +498,11 @@ def ceres_eei_frame4():
     window_months = frame4
     min1_periods = 12
     use_center=False
-    # 402.13  work/61b_out_in_ceres.csv is the input file
+    # 402.13  ceres/61b_out_in_ceres.csv is the input file
     # 402.14  work/frame4_out_EEI.csv is the ouput file
     # 402.15 call the running average function with frame4 month averaging
-    dfframe4 = ceres_running_average( 'work/61b_out_in_ceres.csv',
-                                        'ceres/frame4_out_EEI.csv',
+    dfframe4 = ceres_running_average( 'ceres/61b_out_in_ceres.csv',
+                                      'ceres/frame4_out_EEI.csv',
                                             window_months=window_months,
                                             min_periods=min1_periods,
                                             center=use_center,
