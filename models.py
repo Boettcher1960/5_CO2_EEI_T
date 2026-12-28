@@ -234,6 +234,7 @@ def T_model76(t):
 #################################################################
 # plot42_EEI_48month ############################################
 ############### see 41 process 4 CERES files ####################
+# 42 ---  plot42_EEI_48month ---
 # 42.1 open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
 # 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
 # 41.11 copy txt to ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
@@ -243,7 +244,6 @@ def T_model76(t):
 # 41.26 copy ceres/-61c_out_EEI.csv to  ceres/42_EEI48month_2026.csv
 # 41.27 old in main.py  line 298      data['ceres_42'] = pd.read_csv("read_csv/_42_EEI48month_2026_07.csv")
 # 41.27 new in main.py  line 298      data['ceres_42'] = pd.read_csv("ceres/42_EEI48month_2026.csv")
-# 42.88 set plot42_EEI_48month = 3  # 2,3,4,5 print EEI 48 month running mean
 #
 # 2026.10.15 plots  plot42_EEI_48month = 2,3,4
 # 2026.11.23 plots  plot42_EEI_48month = 3
@@ -254,15 +254,12 @@ def T_model76(t):
 # plot43_eei_12month ############################################
 ############### see 41 process 4 CERES files ####################
 # 43.1 open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
-# 43.2 download CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 42.3 move to     read_csv/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toSeptember-2026.txt
-# 43.4 run with play_61_EEI = 12
-# 43.5 Duplizieren    ceres/-61c_out_EEI.csv   to
-# 43.6 paste to    read_csv/43_EEI12month_2026_09.csv
-# 43.11 in main.py line 81  data['ceres_43'] = pd.read_csv("read_csv/43_EEI12month_2026_09.csv")
-# 2026.10.15 plots plot43_eei_12month = 2
-# 2026.10.15 plots plot43_eei_12month = 3
-# 2026.11.23 plots plot43_eei_12month = 4
+# 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.28 run with play_61_EEI = 12   
+# 41.29 copy ceres/-61c_out_EEI.csv to  ceres/43_EEI12month_2026.csv
+# 41.30 in main.py line 238   data['ceres_43'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
+#
+# 2026.11.23 plots plot43_eei_12month = 2, 3, 4 
 
 
 #################################################################
