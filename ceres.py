@@ -315,7 +315,7 @@ def ceres_process_data():
        column_average ='ASR_average'
        use_center=False
        # part 65.37  CERES.csv (perform averaging for ASR)
-       df65b = ceres_running_average( 'work/_CERES_raw.csv',
+       df65b = ceres_running_average( 'ceres/CERES_raw.csv',
                                       'work/_CERES_65_ASR.csv',
                                                    window_months=window_months,
                                                    min_periods=min1_periods,
@@ -362,7 +362,7 @@ def ceres_process_data():
           print(f"ceres359: created. OLR48 ceres/-66c_OLR.csv  66.c ={play_66_OLR}")
 
 
-    # part 67.1 create work/_CERES_raw.csv with 13 columns
+    # part 67.1 create ceres/CERES_raw.csv with 13 columns
     # https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
     # 67.1 download CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toJuly-2026.txt
     # 67.2 copy to read_csv/_66_TOA_Shortwave_Flux_All_Sky2026_07.txt'
@@ -372,14 +372,14 @@ def ceres_process_data():
     # 67.11 copy to 'read_csv/_67_EEI_TOA_Net_Flux_2026_07.txt'
     # 67.15 download CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toJuly-2026.txt
     # 67.16 copy to 'read_csv/_67_EEI_TOA_Net_Flux_2026_07.txt'
-    # part 67.31 write df2 to  work/_CERES_raw.csv'
+    # part 67.31 write df2 to  ceres/CERES_raw.csv'
     if play_67_albedo > 0: #       
        # part 67.1 to part 67.32 read 
-       df67b = ceres67_to_csv(      'work/_67b_sw_out.csv',  # output1 not used
-                                    'work/_CERES_raw.csv')   # output 2 used a lot
+       df67b = ceres67_to_csv(      'ceres/-67b_sw_out.csv',  # output1 not used
+                                    'ceres/CERES_raw.csv')   # output 2 used a lot
        # part 67.33 print
-       if print_debug > 19:
-          print(f"ceres208: _CERES_raw.csv 67.b play_67_albedo={play_67_albedo}")
+       if print_debug > 9:
+          print(f"ceres382: CERES_raw.csv 67.b play_67_albedo={play_67_albedo}")
 
        # part 67.34 set some variables
        window_months=play_67_albedo
@@ -393,15 +393,15 @@ def ceres_process_data():
        column_read    ='ASR'
        column_average ='ASR48'
        # part 66.35  CERES.csv (perform averaging for ASR)
-       df67c = create67_running_average( 'work/_CERES_raw.csv', 
-                                         'work/_CERES_ASR3.csv',
+       df67c = create67_running_average( 'ceres/CERES_raw.csv', 
+                                         'ceres/-67c-CERES_ASR3.csv',
                                           column_read,             #  column_name='ASR')
                                           column_average,          #  column_name='ASR48')
                                             window_months=play_67_albedo,
                                             min_periods=12,
                                             center=use_center)
-       df67e = ceres_running_average( 'work/_CERES_raw.csv',
-                                      'work/_CERES_ASR.csv',
+       df67e = ceres_running_average( 'ceres/CERES_raw.csv',
+                                      'ceres/-67d-CERES_ASR2.csv',
                                             window_months=window_months,
                                             min_periods=min1_periods,
                                             center=use_center,
@@ -411,8 +411,8 @@ def ceres_process_data():
        column_read    ='albedo'
        column_average ='albedo48'
        # part 67.37  CERES.csv (perform averaging for albedo)
-       df67g = ceres_running_average( 'work/_CERES_raw.csv',
-                                      'work/_CERES_albedo.csv',
+       df67g = ceres_running_average( 'ceres/CERES_raw.csv',
+                                      'ceres/67_CERES_albedo.csv',
                                             window_months=window_months,
                                             min_periods=min1_periods,
                                             center=use_center,
@@ -421,7 +421,7 @@ def ceres_process_data():
                                        )
         # part 66.58
        if print_debug > 9:
-          print(f"ceres420:  done play_67_albedo={play_67_albedo}")
+          print(f"ceres424:  done play_67_albedo={play_67_albedo}")
 
        
     if play69_AA > 1:                                       # 69.20  main.py   line 267  if play69_AA > 1: 

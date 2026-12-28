@@ -209,10 +209,15 @@ def T_model76(t):
 # 41.53 copy ceres/-66c_OLR.csv to ceres/45_OLR_48month_2026.csv
 # 41.54 main 247    data['ceres_45'] = pd.read_csv("ceres/45_OLR_48month_2026.csv")
 #      
+# 67 --- play_67_albedo = 48 ---
+# 41.56 config.py set play_67_albedo = 48
+# 41.57 ceres.py line 379  replace  ceres/CERES_raw.csv    
+# 41.58 ceres.py line 379  replace  ceres/-67b_sw_out.csv 
+# 41.59 ceres.py line 379  replace  ceres/-67c-CERES_ASR3.csv  
+# 41.60 ceres.py line 404  replace  ceres/-67d-CERES_ASR2.csv  
+# 41.61 ceres.py line 404  replace  ceres/67_CERES_albedo.csvv
 
-############################ play_67_albedo = 48 #####################################
-# 41.25 no good in config.py set play_65_ASR = 48
-# 41.26 config.py set play_67_albedo = 48
+
 # 41.27 old in data_processing.py  line 307   with open('read_csv/_66_TOA_Shortwave_Flux_All_Sky2026_07.txt', 'r') as f:
 # 41.28 new in data_processing.py  line 307   with open('work/_66_TOA_Shortwave_Flux_All_Sky2026_08.txt', 'r') as f:
 # 41.29 old in data_processing.py  line 338   with open('read_csv/_66_TOA_Incoming_Solar_2026_07.txt', 'r') as f:
@@ -222,13 +227,13 @@ def T_model76(t):
 # 41.33 old in data_processing.py  line 387   with open('read_csv/_67_TOA_Longwave_Flux_2026_07.txt', 'r') as f:
 # 41.34 new in data_processing.py  line 387   with open('work/_66_TOA_OLR_all_sky_2026_08.txt', 'r') as f:
 ############################ plot46_ASR = 2 #####################################
-# 41.38  copy dokumente/5_CO2_EEI_T/work/_CERES_ASR.csv to
+# 41.38  copy dokumente/5_CO2_EEI_T/ceres/-67d-CERES_ASR2.csv to
 # 41.39       dokumente/5_CO2_EEI_T/read_csv/_46_ASR_48month_2026_08.csv
 # 41.40 old in main.py  line 315      data['ceres_46'] = pd.read_csv("read_csv/_46_ASR_48month_2026_07.csv")
 # 41.41 new in main.py  line 315      data['ceres_46'] = pd.read_csv("read_csv/_46_ASR_48month_2026_08.csv")                                               
 ############################ plot47_albedo48 #####################################
 # 41.58 run with play_67_albedo = 48
-# 41.59 copy dokumente/5_CO2_EEI_T/work/_CERES_albedo.csv to
+# 41.59 copy dokumente/5_CO2_EEI_T/ceres/67_CERES_albedo.csv to
 # 41.60      dokumente/5_CO2_EEI_T/read_csv/_47_albedo_48month_2026_08.csv
 # 41.61 old in main.py  line 320      data['ceres_47'] = pd.read_csv("read_csv/_47_albedo_48month_2026_07.csv")
 # 41.62 new in main.py  line 320      data['ceres_47'] = pd.read_csv("read_csv/_47_albedo_48month_2026_08.csv")
@@ -314,8 +319,8 @@ def T_model76(t):
 # 41.14 download CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toAugust-2026.txt
 # 41.15 copy txt to work/_66_TOA_Incoming_Solar_2026_08.txt
 # 41.26 config.py set play_67_albedo = 48
-#       dokumente/5_CO2_EEI_T/work/_CERES_raw.csv is produced with column ASR
-# 46.28 copy dokumente/5_CO2_EEI_T/work/_CERES_ASR.csv to
+#       dokumente/5_CO2_EEI_T/ceres/CERES_raw.csv is produced with column ASR
+# 46.28 copy dokumente/5_CO2_EEI_T/ceres/-67d-CERES_ASR2.csv to
 #            dokumente/5_CO2_EEI_T/read_csv_46_ASR_48month_2026_08.csv
 # 46.30 looks like https://bsky.app/profile/leonsimons.com/post/3mwy3xgypts2y
 #       line DataP423 df2['ASR'] = df2['sw_in'] - df2['sw_out']
@@ -333,7 +338,7 @@ def T_model76(t):
 # 41.14 download CERES_EBAF-TOA_Ed4.2.1_Incoming_Solar_Flux_March-2000toAugust-2026.txt
 # 41.15 copy txt to work/_66_TOA_Incoming_Solar_2026_08.txt
 # 41.58 run with play_67_albedo = 48
-# 41.59 copy dokumente/5_CO2_EEI_T/work/_CERES_albedo.csv to
+# 41.59 copy dokumente/5_CO2_EEI_T/ceres/67_CERES_albedo.csv to
 # 41.60      dokumente/5_CO2_EEI_T/read_csv/_47_albedo_48month_2026_08.csv
 # 2026.10.15 plots plot47_albedo48 = 4
 # 2026.10.20 plots plot47_albedo48 = 4
@@ -734,7 +739,7 @@ def T_model76(t):
 # 67.31 copy to 'read_csv/_67_EEI_TOA_Net_Flux_2026_07.txt'
 # 67.35 download CERES_EBAF-TOA_Ed4.2.1_TOA_Longwave_Flux_-_All-Sky_March-2000toJuly-2026.txt
 # 67.36 copy to 'read_csv/_67_EEI_TOA_Net_Flux_2026_07.txt'
-# 67.31 with   play_67_albedo = 48  work/_CERES_albedo.csv is created with averaged albedo48 column
+# 67.31 with   play_67_albedo = 48  ceres/67_CERES_albedo.csv is created with averaged albedo48 column
 # 67.33 copy to work/_67_albedo48months_2026_08.csv'
 # 2026.10.20 play_67_albedo = 48 
 # 2026.10.26 play_67_albedo = 12 same as  https://bsky.app/profile/climatecasino.net/post/3mypajgq73c2f
@@ -1341,7 +1346,7 @@ play_67_albedo      = 48
 
 --problem 65 wartet auf _CERES_raw.csv
 play_65_ASR         = 48  wellig liest 
-df65a = create67_running_average( 'work/_CERES_raw.csv', 
+df65a = create67_running_average( 'ceres/CERES_raw.csv', 
                                          'work/_CERES_65_ASR.csv',
 
 
@@ -1359,8 +1364,8 @@ dp 243              def create67_running_average(input_csv,  # 'work/_66b_OLR_ra
 
 ceres 400
   # part 66.35  CERES.csv (perform averaging for ASR)
-  393:        df67c = create67_running_average( 'work/_CERES_raw.csv', 
-  394                                           'work/_CERES_ASR.csv',                            
+  393:        df67c = create67_running_average( 'ceres/CERES_raw.csv', 
+  394                                           'ceres/-67d-CERES_ASR2.csv',                            
 
 update
 temp_era5_frame5()

@@ -1,5 +1,5 @@
 # main.py
-v = "5S03" #   41.54 main 247    data['ceres_45'] = pd.read_csv("ceres/45_OLR_48month_2026.csv")
+v = "5S05" #   ceres/67_CERES_albedo.csv bug column albedo  =1 no change
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -306,9 +306,9 @@ def main_frame1_data():
         if print_debug > 9:
            print(f"main_357: 66.9 read ={play_66_OLR}")  
     if play_67_albedo > 0: # 67.49 read 
-        data['ceres_67'] = pd.read_csv("work/_CERES_albedo.csv")
+        data['ceres_67'] = pd.read_csv("ceres/67_CERES_albedo.csv")
         if print_debug > 9:
-           print(f"main_355: 67.49 read ={play_67_albedo}")  
+           print(f"main_311: 67.49 read ={play_67_albedo}")  
     if play68_ERA > 0: # 68.39 main.py line 377 read  work/_68_out.csv into  'era_68'
         # 68.12 the main.py part line 266     
         if print_debug > 9:

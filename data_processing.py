@@ -303,7 +303,7 @@ def create67_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'  _CERES_raw.c
 
 
 
- # part 67.1 create work/_CERES_raw.csv with 14 columns
+ # part 67.1 create ceres/CERES_raw.csv with 14 columns
  # https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
  # 67.1 download CERES_EBAF-TOA_Ed4.2.1_TOA_Shortwave_Flux_-_All-Sky_March-2000toAugust-2026.txt
  # 67.2 copy to Frame5-Sky_March-2000toSeptember-2026.txt
@@ -319,7 +319,7 @@ def create67_running_average(input_csv,  # 'work/_66b_OLR_raw.csv'  _CERES_raw.c
  #
  #
 def ceres67_to_csv(
-        output_file1,  # work/_67b_sw_out.csv
+        output_file1,  # ceres/-67b_sw_out.csv
         output_file2): # work/_CERES.csv'
     
     data  = [] # 67.2 copy to read_csv/_66_TOA_Shortwave_Flux_All_Sky2026_07.txt'
@@ -352,7 +352,7 @@ def ceres67_to_csv(
     df['decimal_year'] = df['year'] + (df['month'] - 0.5) / 12
     df = df[['date', 'year', 'month', 'decimal_year', 'sw_out']]
 
-    # part 67.5 write df to  work/_67b_sw_out.csv # may be not used
+    # part 67.5 write df to  ceres/-67b_sw_out.csv # may be not used
     df.to_csv(output_file1, index=False, float_format='%.6f')
     if print_debug_DP > 19:
         print(f"DataP387: part 67.5 write df to {output_file1}")
@@ -459,14 +459,14 @@ def ceres67_to_csv(
     # 67.30 append new column14
     df2['toa_net_flux_w_m2'] = df2['sw_out']
 
-    # part 67.31 write df2 to  work/_CERES_raw.csv'
+    # part 67.31 write df2 to  ceres/CERES_raw.csv'
     df2.to_csv(output_file2, index=False, float_format='%.6f')
     # part 67.32 print
     if print_debug_DP > 19:
-             print(f"DataP500: write  work/_CERES_raw.csv  file2= {output_file2}")
+             print(f"DataP500: write  ceres/CERES_raw.csv  file2= {output_file2}")
     return df2
-    # end part 67.1 create work/_CERES_raw.csv with 14 columns
-    # end part 67.32 create work/_CERES_raw.csv with 14 columns
+    # end part 67.1 create ceres/CERES_raw.csv with 14 columns
+    # end part 67.32 create ceres/CERES_raw.csv with 14 columns
 
 
 # part 49: combine monthly FB1 and OLR48 values
