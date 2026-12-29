@@ -159,8 +159,12 @@ def text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, yl_mode):
         header = f"Globale Warming  - - Temperature in °C  calculated from EEI - - years {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,    transform=ax1.transAxes)
     elif line2_play == 61   :
-        header = f"EEI Earth Energy Imbalance   CERES data from Sep. 2026    Plot {x_frame1_min} to {x_frame1_max}."
+        header = f"EEI Earth Energy Imbalance   CERES data from Oct. 2026    Plot {x_frame1_min} to {x_frame1_max}."
         ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,     transform=ax1.transAxes)
+    elif line2_play == 65   :
+        header = f"EEI Earth Energy Imbalance   CERES data from Oct. 2026    Plot {x_frame1_min} to {x_frame1_max}."
+        ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,     transform=ax1.transAxes)
+
     elif line2_play == 67   :
             header = f"Earth’s albedo (reflectivity, in percent) CERES data from Aug. 2026    Plot {x_frame1_min} to {x_frame1_max}."
             ax1.text(-0.1, 1.05, header, color="black", fontname="Arial", fontsize=trs,    transform=ax1.transAxes)
@@ -316,6 +320,10 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c61)
         p61_text = f"Earth Energy Imbalance [W/m2]  CERES 2026_08      moving average {play_61_EEI} month     61"
         text_4_add_text(ax1, tr2x, tr2y, p61_text, c61, trs) 
+    elif play_65_ASR > 0 and line2_play == 65:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c65)
+        p61_text = f"ASR Absorbed Solar Radiation     CERES 2026_10   moving average {play_65_ASR} month     65"
+        text_4_add_text(ax1, tr2x, tr2y, p61_text, c65, trs)     
     elif play_67_albedo > 0 and line2_play == 67:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr2y, c67) 
         p67_text = f"Albedo = sw_out / sw_in             {play_67_albedo}-month moving average - min-max swapped      67"

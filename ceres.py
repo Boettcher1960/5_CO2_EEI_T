@@ -313,8 +313,10 @@ def ceres_process_data():
     if play_65_ASR > 1: #  
        column_read    ='ASR'
        column_average ='ASR_average'
+       window_months = play_65_ASR
+       min1_periods = play_65_ASR
        use_center=False
-       # part 65.37  CERES.csv (perform averaging for ASR)
+       # part 65.37  CERES.csv (perform averaging for ASR) min_periods=min1_periods
        df65b = ceres_running_average( 'ceres/CERES_raw.csv',
                                       'work/_CERES_65_ASR.csv',
                                                    window_months=window_months,

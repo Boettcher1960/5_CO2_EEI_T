@@ -227,6 +227,17 @@ def plot_1_axe(ax1):
         y_minor_ticks = 0.100
         ax1.yaxis.set_major_locator(MultipleLocator(y_mayor_ticks))
         ax1.yaxis.set_minor_locator(MultipleLocator(y_minor_ticks))
+    elif line2_play == 65:  # play_65_ASR = 48
+        ax1.spines.left.set_position(("outward", 0))
+        ax1.set_ylim(y_65min, y_65max)
+        ax1.set_ylabel("EEI Earth Energy Imbalance   [W/m²] ", color=c61, fontsize=20)
+        ax1.tick_params(axis="y", labelcolor=c61, labelsize=20)
+        y_mayor_ticks = 0.500 
+        y_minor_ticks = 0.100
+        ax1.yaxis.set_major_locator(MultipleLocator(y_mayor_ticks))
+        ax1.yaxis.set_minor_locator(MultipleLocator(y_minor_ticks))
+
+
     elif line2_play == 67:  # play_67_albedo = 12
         ax1.spines.left.set_position(("outward", 0))
         ax1.set_ylim(y_67min, y_67max)
@@ -1454,15 +1465,15 @@ def plot_9_create_all_plots(ax1, data):
             if play_64_ASR_anomaly > 2:
                plot8_right_y_axe_for_C_64( ax64 , 0 ) # 64.4 
     if play_65_ASR > 0:
-                    ax65 = ax1.twinx()
-                    ax65.plot(data['ceres_65']["decimal_year"], data['ceres_65']["ASR_average"], '-', 
+            ax65 = ax1.twinx()
+            ax65.plot(data['ceres_65']["decimal_year"], data['ceres_65']["ASR_average"], '-', 
                               label="OLR K65", color=c65, linewidth=2)
-                    ax65.tick_params(axis="y", labelcolor=c65)
-                    ax65.set_ylim(y_65min, y_65max)
-                    if print_debug > 9:
-                       print(f"plot1045: ax65 65.8 ={play_65_ASR}")
-                    if play_65_ASR > 2:
-                       plot8_right_y_axe_for_C_65( ax65 , 0 ) # 
+            ax65.tick_params(axis="y", labelcolor=c65)
+            ax65.set_ylim(y_65min, y_65max)
+            if print_debug > 9:
+                print(f"plot1045: ax65 65.8 ={play_65_ASR}")
+            if play_65_ASR > 2 and line2_play != 65:
+                plot8_right_y_axe_for_C_65( ax65 , 0 ) # 
     if play_66_OLR > 0:
         ax66 = ax1.twinx()
         ax66.plot(data['ceres_66']["decimal_year"], data['ceres_66']["OLR48"], '-', 
