@@ -111,8 +111,8 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
                   f"    https://github.com/Boettcher1960/5_CO2_EEI_T/ "
                   f"  version={v}"
                   f"  ")
-    
-    ax1.text(-0.1, tr1y, text1_frame1, color="black", fontname="Arial", fontsize=14, transform=ax1.transAxes)
+    if line4_play!= 1:
+        ax1.text(-0.1, tr1y, text1_frame1, color="black", fontname="Arial", fontsize=14, transform=ax1.transAxes)
 
     print(f"{latest_era5_date_label}  {latest_era5_temperature_label}")
 
@@ -251,7 +251,7 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     text_2_print_head_line(ax1, x_frame1_min, x_frame1_max, 8)
     
     # Add bottom text 
-    if line4_play == 0:
+    if line4_play < 2: # line4_play == 1
        text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y-0.3)
     else:
        text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y) 
@@ -691,8 +691,14 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     elif plot_T_78 == 4: # 78.5.3 legend
         text_add_dashed_line(fig, lr2x1, lr2x2, lr4y, c78)
         text_4_add_text(ax1, tr2x, tr4y, text78, c78, trs)
-
-
+    elif line4_play == 1: # only 2 curves in line 2 and line 3. line 4 is docu
+        text_below = (# f" https://thomas1960.substack.com/ "
+                  # f"   "
+                  f"     https://github.com/Boettcher1960/5_CO2_EEI_T"
+                  f"                  frame1"
+                  f" " )
+        text_4_add_text(ax1, tr2x - 0.17, tr4y, text_below, "black", trs)
+    
 
     ########################## row 5 ################################
     if plot23_Glen_CO2 == 5: # 23.5.5 legend row 5
@@ -816,6 +822,6 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         text_4_add_text(ax1, tr2x, tr7y, text78, c78, trs)
     elif a60_start > 2050:
         text_4_add_text(ax1, tr1x, -.58,  text60c,   c60a, 15)
-    elif line7_play < 9: # row 7 line7_play = 99 # 99 no line 7 
-        row7_text = f"Parameter {header_parameter}  Text628:"
+    elif line7_play < 7 : # row 7 line7_play = 99 # 99 no line 7 
+        row7_text = f"Parameter {header_parameter}  Text826:"
         text_4_add_text(ax1, tr2x, tr7y, row7_text, "black", 16) 

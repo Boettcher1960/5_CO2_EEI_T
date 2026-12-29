@@ -121,7 +121,8 @@ era365_79 = 0 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365,
 # variable to show play variable in line 4
 line2_play = 65  # 60 61  62
 line3_play = 66  # 60 play_62_EEA #   68 play68_ERA = 720
-line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
+line4_play = 1 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
+               # 1 print info in line 4 + do not print line 7 info
 line5_play = 0  # 62 61 68 79
 line6_play = 0
 line7_play = 99 # 99 no line 7 
