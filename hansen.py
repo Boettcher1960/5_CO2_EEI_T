@@ -772,7 +772,7 @@ def hansen_era5_frame8():
     )
     # frame8.151  blue box4 plot
     ax.text(
-        0.2,  # x   0....1 right
+        0.3,  # x   0....1 right
         0.8,  # y   0....1 top
         blue_box,
         transform=ax.transAxes,
