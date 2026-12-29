@@ -1,5 +1,5 @@
 # main.py
-v = "5S10" #  frame8  
+v = "5S11" #  frame1   ASR OLR  46 48
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

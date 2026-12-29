@@ -266,8 +266,9 @@ def T_model76(t):
 # part44_ceres_eei ############################################
 ############### old EEI processing ####################
 # 44.1 open https://ceres-tool.larc.nasa.gov/ord-tool/srbavg
-# 44.2 download CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toJuly-2026.txt
-# 44.3 copy txt to read_csv/_61_in__2026_07_EEI_CERES.txt
+# 41.10 download   CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt
+# 41.32 main 245 data['ceres_custom'] = pd.read_csv("ceres/43_EEI12month_2026.csv")
+#       nicht gut, part44_ceres_eei ist wie plot43_eei_12month
 # 44.4 run with play_61_EEI = 12 the file /_61c_out_ceres.csv is produced 
 #    /_61c_out_ceres.csv column EEI has the 12 month average
 # 44.5 copy           tbd read_csv/_61c_out_ceres.csv
