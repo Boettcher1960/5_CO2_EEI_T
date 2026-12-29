@@ -1,5 +1,5 @@
 # main.py
-v = "5S12" #  frame1   ASR OLR  65 66 or 46 48
+v = "5S13" #  frame1   ASR OLR  65 66 than shade between the lines the color   c65_c66    
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

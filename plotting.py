@@ -25,6 +25,7 @@
 # plot74_GIS_T,   GIS temperature add 0.3°C like Hansen    ,  plot_9_create_all_plots()   line 1040
 
 import matplotlib.pyplot as plt
+import pandas as pd
 from matplotlib.ticker import MultipleLocator
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 import matplotlib.pyplot as plt
@@ -1484,6 +1485,23 @@ def plot_9_create_all_plots(ax1, data):
            print(f"plot_995: ax66 66.8 ={play_66_OLR}")
         if play_66_OLR > 2:
            plot8_right_y_axe_for_C_66( ax66 , 0 ) # 42.4 line 450
+    # than shade between the lines the color   c65_c66        
+    if line2_play == 65 and line3_play == 66 and play_65_ASR > 0 and play_66_OLR > 0:
+        asr_olr = pd.merge(
+           data["ceres_65"][["decimal_year", "ASR_average"]],
+           data["ceres_66"][["decimal_year", "OLR48"]],
+           on="decimal_year",
+           how="inner",
+           validate="one_to_one",
+        )
+        ax65.fill_between(
+           asr_olr["decimal_year"], # x axis
+           asr_olr["ASR_average"],  # upper y curve
+           asr_olr["OLR48"],        # lower y curve
+           color=c65_c66,
+           linewidth=0,
+           zorder=1,
+        )
     if play_67_albedo > 0: # part 67.44
        if line2_play == 67:
            # Plot on the left axis (ax1) instead of creating a right axis
@@ -1719,4 +1737,3 @@ def plot_9_create_all_plots(ax1, data):
 
 
     # end plot_9_create_all_plots(ax1, data):
-

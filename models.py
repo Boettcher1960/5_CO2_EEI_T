@@ -1960,4 +1960,14 @@ modify
 hansen_era5_frame8() 
 frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to 2027-01-15
 frame8.157  make a orange arrow from     # SON_2026: 1.813 °C to 2.2 °C
+
+modify
+main_frame1()
+if
+line2_play == 65 
+and
+line3_play == 66 
+than shade between the lines the color   c65_c66 
+
+
 """
