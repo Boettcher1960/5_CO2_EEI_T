@@ -233,8 +233,12 @@ def plot_1_axe(ax1):
         ax1.set_ylim(y_65min, y_65max)
         ax1.set_ylabel("EEI Earth Energy Imbalance   [W/m²] ", color=c61, fontsize=20)
         ax1.tick_params(axis="y", labelcolor=c61, labelsize=20)
-        y_mayor_ticks = 0.500 
-        y_minor_ticks = 0.100
+        if y_65min < 238:
+           y_mayor_ticks = 5
+           y_minor_ticks = 1
+        else:
+           y_mayor_ticks = 0.500 
+           y_minor_ticks = 0.100
         ax1.yaxis.set_major_locator(MultipleLocator(y_mayor_ticks))
         ax1.yaxis.set_minor_locator(MultipleLocator(y_minor_ticks))
 
@@ -1485,7 +1489,6 @@ def plot_9_create_all_plots(ax1, data):
            print(f"plot_995: ax66 66.8 ={play_66_OLR}")
         if play_66_OLR > 2:
            plot8_right_y_axe_for_C_66( ax66 , 0 ) # 42.4 line 450
-    # than shade between the lines the color   c65_c66        
     if line2_play == 65 and line3_play == 66 and play_65_ASR > 0 and play_66_OLR > 0:
         asr_olr = pd.merge(
            data["ceres_65"][["decimal_year", "ASR_average"]],
@@ -1494,12 +1497,25 @@ def plot_9_create_all_plots(ax1, data):
            how="inner",
            validate="one_to_one",
         )
+        asr_above_olr = asr_olr["ASR_average"] > asr_olr["OLR48"]
         ax65.fill_between(
-           asr_olr["decimal_year"], # x axis
-           asr_olr["ASR_average"],  # upper y curve
-           asr_olr["OLR48"],        # lower y curve
+           asr_olr["decimal_year"],
+           asr_olr["ASR_average"],
+           asr_olr["OLR48"],
+           where=asr_above_olr,
            color=c65_c66,
            linewidth=0,
+           interpolate=True,
+           zorder=1,
+        )
+        ax65.fill_between(
+           asr_olr["decimal_year"],
+           asr_olr["ASR_average"],
+           asr_olr["OLR48"],
+           where=~asr_above_olr,
+           color=c66_c65,
+           linewidth=0,
+           interpolate=True,
            zorder=1,
         )
     if play_67_albedo > 0: # part 67.44

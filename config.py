@@ -34,7 +34,7 @@ frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 77  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "Temperature Anomaly (running 365 day average) proves Hansen physics is correct"  # 0=no headline 1=print headline 2=print headline with figure number
 frame_headline = "0"
@@ -100,8 +100,8 @@ play_62_EEA = 0    # 12, 24, 36, 48  Earth Energy Accumulated EEA is sum of EEI
 play_63_CB  = 0 # 5=world   plan 2=germany..
                 # carbon brief CO2 values https://ourworldindata.org/grapher/cumulative-co-emissions?country=~OWID_WRL&overlay=download-data
 play_64_ASR_anomaly = 0 #  12 , 24 , 48 # absorbed solar radiation ASR anomaly = 1.48 W/m² 2.1_anom_TOA_Shortwave_Flux_-_All-Sky
-play_65_ASR         = 12 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
-play_66_OLR         = 12 # 48, 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
+play_65_ASR         = 3 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
+play_66_OLR         = 3 # 48, 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
 play_67_albedo      = 0   # line2 1..12..48..99 create 1..12..48..99 CERES
 play68_ERA          = 0 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 play69_AA           = 0 # 48 , 3,  7 , 11, 12, 13,48    albedo anomaly  # 69.12
@@ -163,7 +163,8 @@ c62 = "#BEBE21DD"
 c63 = "#1652D490"
 c64 = "#D91919A6"
 c65 = "#D91919A6"
-c65_c66 = "#DF7F1F84"
+c65_c66 = "#DF7F1F40"
+c66_c65 = "#1183E640"
 c66 = "#1E37B9E0"
 c67 = "#0996C9DF"
 c67 = "red"
@@ -235,6 +236,8 @@ text79 = "Temperature in °C  from ERA5  with   365 days running average        
 y_min = 310 # 250 ppm CO2 
 y_max = 430 # 500 ppm CO2  
 
+y_8min = 0  # for era5 Temperature
+y_8max = 2.3 # for era5 Temperature
 y_22min = 360 # ppm CO2
 y_22max = 440 # ppm CO2
 y_25min = 370 # nok   only for y axis 
@@ -295,11 +298,11 @@ y_62max = 400  # EEA in ZJ
 
 y_64min = -1.6  # in W/m2
 y_64max = 2  # in W/m2
-y_65min = 240  # ASR in W/m2
-y_65max = 243  # 242.8  # ASR in W/m2
+y_65min = 235  # ASR in W/m2
+y_65max = 250  # 242.8  # ASR in W/m2
 
-y_66min = 240  # OLR in W/m2
-y_66max = 243 # 242.8  # OLR in W/m2
+y_66min = 235  # OLR in W/m2
+y_66max = 250 # 242.8  # OLR in W/m2
 
 y_67min = 0.2936  # 0.294 albedo in %  0.2936
 y_67max = 0.2862  # 0.286 albedo in %  0.2862
@@ -352,7 +355,7 @@ y_808min = 0.8 # manimum 0.2°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2020   # 2005   2000
+x_frame1_min = 2014   # 2005   2000
 x_frame1_max = 2027   # 2028   2065
 x_frame5_min = 2010   # 1980  2000
 x_frame5_max = 2035   # 2028   2065

@@ -1969,5 +1969,12 @@ and
 line3_play == 66 
 than shade between the lines the color   c65_c66 
 
+modify
+main_frame1()
+if line2_play == 65 and line3_play == 66 
+shade between the lines 
+the color   c65_c66 if play_65_ASR > play_66_OLR
+the color   c66_c65 if play_65_ASR < play_66_OLR
+
 
 """
