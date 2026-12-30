@@ -1982,5 +1982,17 @@ the color   c66_c65 if play_65_ASR < play_66_OLR
 65
 66
 
+modify
+main_frame1()
+if p61_color  > 0:
+shade between play_61_EE and 0
+the color   c65_c66 if play_61_EEI > 0
+the color   c66_c65 if play_61_EEI < 0
+
+
+play_61_EEI = 3   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
+p61_color = 1 # color EEI below 0 in blue
+
+
 
 """

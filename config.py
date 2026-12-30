@@ -29,7 +29,7 @@ frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 91  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
-frame8_seasons = 2 # 0 , 1-anual temp , 4 seasons, 2 seasons
+frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
@@ -94,7 +94,8 @@ plot56_delta_CO2_4years = 0 # # no curve is visible 3, 4
 play_60_T_E = 0   # 2=no average 12 , 24 , 48 add 0.00208°C for every 1 W/m²/month    Piers Forster 1 W/m² in 1month warmes 0.00208°C 
 a60_start = 2005   # 2015 starting year of play_60_T_E
 a60_offset = 1.01     # 1.01 1 , 0.85 add offset 0.2°C at start of adding
-play_61_EEI = 1   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
+play_61_EEI = 3   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
+p61_color = 1 # color EEI below 0 in blue
 p61raw = "ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt" # raw CERES downloaded 
 play_62_EEA = 0    # 12, 24, 36, 48  Earth Energy Accumulated EEA is sum of EEI
 play_63_CB  = 0 # 5=world   plan 2=germany..
@@ -309,7 +310,7 @@ y_67max = 0.2862  # 0.286 albedo in %  0.2862
 #y_67min = 0.296  # Hansen no swap albedo in %
 #y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 0.8  # for era5 Temperature
+y_68min = 0.9  # for era5 Temperature
 y_68max = 4 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
@@ -355,8 +356,8 @@ y_808min = 0.8 # manimum 0.2°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2014   # 2005   2000
-x_frame1_max = 2027   # 2028   2065
+x_frame1_min = 2015   # 2005   2000
+x_frame1_max = 2017   # 2028   2065
 x_frame5_min = 2010   # 1980  2000
 x_frame5_max = 2035   # 2028   2065
 x_frame6_min = 2025   # 2023 2025

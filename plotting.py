@@ -1401,13 +1401,32 @@ def plot_9_create_all_plots(ax1, data):
 
 
     if play_61_EEI > 0:
-       if line2_play == 61:
-           ax1.plot(data['ceres_61']["decimal_year"], data['ceres_61']["EEI"], '-', 
-                             label="EEI K61", color=c61, linewidth=2)
-       else:
-           ax61 = ax1.twinx()
-           ax61.plot(data['ceres_61']["decimal_year"], data['ceres_61']["EEI"], '-', 
-                  label="EEI K61", color=c61, linewidth=2)
+       ax61 = ax1 if line2_play == 61 else ax1.twinx()
+       if p61_color > 0:
+           eei_values = data['ceres_61']["EEI"]
+           ax61.fill_between(
+               data['ceres_61']["decimal_year"],
+               eei_values,
+               0,
+               where=eei_values > 0,
+               color=c65_c66,
+               linewidth=0,
+               interpolate=True,
+               zorder=1,
+           )
+           ax61.fill_between(
+               data['ceres_61']["decimal_year"],
+               eei_values,
+               0,
+               where=eei_values < 0,
+               color=c66_c65,
+               linewidth=0,
+               interpolate=True,
+               zorder=1,
+           )
+       ax61.plot(data['ceres_61']["decimal_year"], data['ceres_61']["EEI"], '-',
+                 label="EEI K61", color=c61, linewidth=2)
+       if line2_play != 61:
            ax61.tick_params(axis="y", labelcolor=c61)
            ax61.set_ylim(y_61min, y_61max)
            if play_61_EEI > 0 :
