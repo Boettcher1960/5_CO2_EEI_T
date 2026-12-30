@@ -859,10 +859,9 @@ def ceres_running_average(input_csv,
     if min_periods is None:
         min_periods = window_months
 
-    if frame4 == 3:
-        min_periods = 2
-    if play_66_OLR == 3:
-        min_periods = 2
+    if frame4 == 3:         min_periods = 2
+    if play_66_OLR == 3:    min_periods = 2
+    if play_61_EEI == 1:    min_periods = 1
     # 404.110 Keep the source series and calculate its regular middle average.
 
     #source_values = df['toa_net_flux_w_m2']

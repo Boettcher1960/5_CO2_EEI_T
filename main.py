@@ -1,5 +1,5 @@
 # main.py
-v = "5S18" #  frame1,7,8   plot43_eei_12month = 4
+v = "5S20" #  frame1 68  8  61   65  66
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

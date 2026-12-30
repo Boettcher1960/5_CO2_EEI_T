@@ -600,9 +600,9 @@ def plot8_right_y_axe_for_C_60(ax60,right60): # 60.5
 
 #  play_61_EEI  W/m² moving average 48 month 
 def plot8_right_y_axe_for_C_61(ax61,right61): # 61.5
-    if play_61_EEI > 0 and line3_play == 61:
+    if line3_play == 61:
         outward_right =  ( 2.5 *  60 ) - yr_150
-    elif play_61_EEI > 0 and line4_play == 61:
+    elif line4_play == 61:
         outward_right =  ( 3.5 *  60 ) - yr_150
     else:
         outward_right =  ( 5 *  yr_60 ) - yr_150
@@ -610,6 +610,8 @@ def plot8_right_y_axe_for_C_61(ax61,right61): # 61.5
     ax61.set_ylabel("EEI   [W/m2]       61", color=c61, fontname="Arial",fontsize=18)
     ax61.tick_params(axis="y", labelcolor=c61)
     ax61.set_ylim(y_61min, y_61max) #
+    if print_debug > 9:
+        print(f"plot614: ax61 outward_right {outward_right}  ")
 
 #  play_62_EEA 
 def plot8_right_y_axe_for_C_62(ax62,right62): # 62.5
@@ -663,7 +665,7 @@ def plot8_right_y_axe_for_C_65(ax65,right62): # 62.5
     elif play_65_ASR > 0 and line4_play == 65:
         outward_right =  ( 3.5 *  yr_60 ) - yr_150
     elif play_65_ASR > 0 and line3_play == 8:
-        outward_right =  ( 2.5 *  yr_60 ) - yr_150 +5
+        outward_right =  ( 2.5 *  yr_60 ) - yr_150 +1
     else:
         outward_right =  ( 5 *  yr_60 ) - yr_150
     ax65.spines.right.set_position(("outward", outward_right))
@@ -1400,22 +1402,19 @@ def plot_9_create_all_plots(ax1, data):
 
     if play_61_EEI > 0:
        if line2_play == 61:
-           # Plot on the left axis (ax1) instead of creating a right axis
            ax1.plot(data['ceres_61']["decimal_year"], data['ceres_61']["EEI"], '-', 
                              label="EEI K61", color=c61, linewidth=2)
-           # The left axis is already configured in plot_1_axe
        else:
            ax61 = ax1.twinx()
            ax61.plot(data['ceres_61']["decimal_year"], data['ceres_61']["EEI"], '-', 
                   label="EEI K61", color=c61, linewidth=2)
            ax61.tick_params(axis="y", labelcolor=c61)
            ax61.set_ylim(y_61min, y_61max)
-        
-       if print_debug > 9:
-           print(f"plot1028: ax61 61.8 ={play_61_EEI}")
-       if play_61_EEI > 2 and line2_play != 61:
-           plot8_right_y_axe_for_C_61( ax61 , 0 ) # 61.9 line 957
-
+           if play_61_EEI > 0 :
+              plot8_right_y_axe_for_C_61( ax61 , 0 ) # 61.9 line 957
+           if print_debug > 9:
+              print(f"plot1414: ax61 61.8 ={play_61_EEI}")
+       
     if play_62_EEA > 0:
         ax62 = ax1.twinx()
         ax62.plot(data['ceres_62']["decimal_year"], data['ceres_62']["EEA"], '-', 

@@ -27,7 +27,7 @@ frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/d
 frame5_days_linear_fit = 400 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 91  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 2 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
@@ -76,7 +76,7 @@ plot34_CO2_emission_mode = 0 # 4, 2, 4   # 34.1 mode
 plot34_CO2 = 0 # 0     plot34_CO2_emission mode 4
 
 plot42_EEI_48month = 0  # 2,3,4,5 print EEI 48 month running mean. Info in line 4 below the plot
-plot43_eei_12month = 4  # 2, 3, 4 ,5 2=left y axis 3,4 print EEI 12 month running mean. [W/m2]
+plot43_eei_12month = 0  # 2, 3, 4 ,5 2=left y axis 3,4 print EEI 12 month running mean. [W/m2]
 part44_ceres_eei   = 0  # 47, 3, 48,   is local 
 plot45_OLR         = 0 # 2, 3, 4 looks like simons 48 months. Outgoing Longwave Radiation OLR updated to 2026_07
 plot46_ASR         = 0 # 2, 3 ASR Absorbed Solar Radiation from _CERES_ASR 48 months average [W/m2]
@@ -94,7 +94,7 @@ plot56_delta_CO2_4years = 0 # # no curve is visible 3, 4
 play_60_T_E = 0   # 2=no average 12 , 24 , 48 add 0.00208°C for every 1 W/m²/month    Piers Forster 1 W/m² in 1month warmes 0.00208°C 
 a60_start = 2005   # 2015 starting year of play_60_T_E
 a60_offset = 1.01     # 1.01 1 , 0.85 add offset 0.2°C at start of adding
-play_61_EEI = 0   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
+play_61_EEI = 1   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_out_ceres.csv // copy to 41_ceres_eei
 p61raw = "ceres/CERES_EBAF-TOA_Ed4.2.1_TOA_Net_Flux_-_All-Sky_March-2000toOctober-2026.txt" # raw CERES downloaded 
 play_62_EEA = 0    # 12, 24, 36, 48  Earth Energy Accumulated EEA is sum of EEI
 play_63_CB  = 0 # 5=world   plan 2=germany..
@@ -121,7 +121,7 @@ era365_79 = 0 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365,
 # variable to show play variable in line (=7 print info)
 line2_play = 68  # 60 61  62
 line3_play = 8  # 60 play_62_EEA #   68 play68_ERA = 720
-line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
+line4_play = 61 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
                # 1 print info in line 4 + do not print line 7 info
 line5_play = 65  # 62 61 68 79
 line6_play = 66
@@ -158,7 +158,7 @@ c55 = "#34D48FC7"
 c60 = "#E14C239F"
 c60a ="black"
 c61 = "#34D48FC7"
-c61 = "red"
+#c61 = "red"
 c62 = "#BEBE21DD"
 c63 = "#1652D490"
 c64 = "#D91919A6"
@@ -290,8 +290,8 @@ y_55max = 9 # plot55_population_on = 5
 
 y_60min = 0.5  #  Temperature in °C y axis left mode
 y_60max = 2  #  Temperature in °C y axis left mode
-y_61min = 0  #  also for frame4  EEI in W/m2 y axis left mode
-y_61max = 2  #   also for frame4  EEI in W/m2 y axis left mode
+y_61min = -20  #  also for frame4  EEI in W/m2 y axis left mode
+y_61max = 40  #   also for frame4  EEI in W/m2 y axis left mode
 
 y_62min = 0  # EEA in ZJ
 y_62max = 400  # EEA in ZJ
