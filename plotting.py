@@ -662,6 +662,8 @@ def plot8_right_y_axe_for_C_65(ax65,right62): # 62.5
         outward_right =  ( 2.5 *  yr_60 ) - yr_150
     elif play_65_ASR > 0 and line4_play == 65:
         outward_right =  ( 3.5 *  yr_60 ) - yr_150
+    elif play_65_ASR > 0 and line3_play == 8:
+        outward_right =  ( 2.5 *  yr_60 ) - yr_150 +5
     else:
         outward_right =  ( 5 *  yr_60 ) - yr_150
     ax65.spines.right.set_position(("outward", outward_right))
@@ -1489,7 +1491,8 @@ def plot_9_create_all_plots(ax1, data):
            print(f"plot_995: ax66 66.8 ={play_66_OLR}")
         if play_66_OLR > 2:
            plot8_right_y_axe_for_C_66( ax66 , 0 ) # 42.4 line 450
-    if line2_play == 65 and line3_play == 66 and play_65_ASR > 0 and play_66_OLR > 0:
+    # if line2_play == 65 and line3_play == 66 and play_65_ASR > 0 and play_66_OLR > 0:
+    if play_65_ASR > 0 and play_66_OLR > 0:
         asr_olr = pd.merge(
            data["ceres_65"][["decimal_year", "ASR_average"]],
            data["ceres_66"][["decimal_year", "OLR48"]],

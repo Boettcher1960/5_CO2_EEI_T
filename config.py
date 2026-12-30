@@ -22,14 +22,14 @@ frame3 = 0 # 3 , 4
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 
-frame5 = 365  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 frame5_days_linear_fit = 400 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 91  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
-frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
+frame8_seasons = 2 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
@@ -48,7 +48,7 @@ yr_150    = 150  #  240 - 150 = 90 ( 60 * 4 = 240      plot8_right_y_axe_for_T_7
 yr_delete = 1 # 9 = delete all axes delete axe 4
 
 #
-plot8_hansen_seasons = 0 # 0 , 3 , 4 plot frame 8 in line 3 , 4
+plot8_hansen_seasons = 4 # 0 , 3 , 4 plot frame 8 in line 3 , 4
 
 # Plot configuration flags
 plot22_CO2_Mauna_Loa = 0 # 2 ,3    22.1 declare global integer variable (2= print in line 2)
@@ -103,7 +103,7 @@ play_64_ASR_anomaly = 0 #  12 , 24 , 48 # absorbed solar radiation ASR anomaly =
 play_65_ASR         = 3 # 12 ASR = 242 W/m² TOA_Shortwave_Flux_-_All-Sky
 play_66_OLR         = 3 # 48, 12, 24 looks like GISS temp 48, 36, 24, 12 ok outgoing longwave radiation OLR = 240 [W/m2]
 play_67_albedo      = 0   # line2 1..12..48..99 create 1..12..48..99 CERES
-play68_ERA          = 0 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+play68_ERA          = 91 # 1461, 1095, 720, 365, 24 , 1 , 11 , 1826   # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 play69_AA           = 0 # 48 , 3,  7 , 11, 12, 13,48    albedo anomaly  # 69.12
 play69_AA_in = "work/69a_AA_Albedo_anomaly_2026_08.txt"  # 69.13  config.py   play69_AA_in = "69a_AA_Albedo_anomaly_2026_08.txt" input filename
 
@@ -118,14 +118,14 @@ plot_T_77 = 0 # 3, 4
 plot_T_78 = 0 # 3 , 4 , 5 Tom Harris
 era365_79 = 0 # 0 , 365 , 91 era 5 with 365 days averaging 1461, 1095, 720, 365, 24 , 1 , 11 , 1826 
 
-# variable to show play variable in line 4
-line2_play = 65  # 60 61  62
-line3_play = 66  # 60 play_62_EEA #   68 play68_ERA = 720
-line4_play = 1 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
+# variable to show play variable in line (=7 print info)
+line2_play = 68  # 60 61  62
+line3_play = 8  # 60 play_62_EEA #   68 play68_ERA = 720
+line4_play = 0 # 68 , 67 , 66 , 62 , 61 play_61_EEI = 36 
                # 1 print info in line 4 + do not print line 7 info
-line5_play = 0  # 62 61 68 79
-line6_play = 0
-line7_play = 99 # 99 no line 7 
+line5_play = 65  # 62 61 68 79
+line6_play = 66
+line7_play = 7 # 99 no line 7.  7 print info
 
 parameter84_save_png = 8
 
@@ -268,7 +268,7 @@ y_TOAmax = 100 # bug is double set in plotting.py line 57
 y_42min = 0 #   EEI in W/m2 y axis left mode
 y_42max = 2 #   EEI in W/m2 y axis left mode
 y_43min = 0    # EEI in W/m2
-y_43max = 2  # EEI in W/m2
+y_43max = 4  # EEI in W/m2
 y_44min = 0.0 #   EEI in W/m2 y axis left mode
 y_44max = 2 #   EEI in W/m2 y axis left mode
 
@@ -298,10 +298,10 @@ y_62max = 400  # EEA in ZJ
 
 y_64min = -1.6  # in W/m2
 y_64max = 2  # in W/m2
-y_65min = 235  # ASR in W/m2
+y_65min = 225  # ASR in W/m2
 y_65max = 250  # 242.8  # ASR in W/m2
 
-y_66min = 235  # OLR in W/m2
+y_66min = 225  # OLR in W/m2
 y_66max = 250 # 242.8  # OLR in W/m2
 
 y_67min = 0.2936  # 0.294 albedo in %  0.2936
@@ -309,8 +309,8 @@ y_67max = 0.2862  # 0.286 albedo in %  0.2862
 #y_67min = 0.296  # Hansen no swap albedo in %
 #y_67max = 0.286   # Hansen no swap albedo in %
 
-y_68min = 0  # for era5 Temperature
-y_68max = 2.3 # for era5 Temperature 
+y_68min = 0.8  # for era5 Temperature
+y_68max = 4 # for era5 Temperature 
 
 y_69min = 1.6   # albedo anomaly in W/m2 
 y_69max = -1.6  # albedo anomaly in W/m2

@@ -111,7 +111,7 @@ def text_1_print_line(fig, ax1, filename, v, header_parameter, tr1y):
                   f"    https://github.com/Boettcher1960/5_CO2_EEI_T/ "
                   f"  version={v}"
                   f"  ")
-    if line4_play!= 1:
+    if line4_play == 7:
         ax1.text(-0.1, tr1y, text1_frame1, color="black", fontname="Arial", fontsize=14, transform=ax1.transAxes)
 
     print(f"{latest_era5_date_label}  {latest_era5_temperature_label}")
@@ -356,7 +356,8 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
 
     ########################## row 3 ################################
     # print line 3 below the plot
-    if plot8_hansen_seasons == 3 and frame8_seasons in (1, 2, 4):
+    #if plot8_hansen_seasons == 3 and frame8_seasons in (1, 2, 4):
+    if line3_play == 8:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr3y, "black")
         # print legend row 4
         legend_title = (
@@ -530,8 +531,8 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     ########################## row 4 ################################
     # print line 4 below the plot
     # print("text_342: plot34_CO2_emission = ", plot34_CO2_emission) # 34.8
-
-    if plot8_hansen_seasons == 4 and frame8_seasons in (1, 2, 4):
+    # if plot8_hansen_seasons == 4 and frame8_seasons in (1, 2, 4):
+    if line4_play == 8:
         # print legend row 4
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr4y, "black")
         legend_title = (
@@ -747,6 +748,14 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     elif play_63_CB == 5 and line5_play == 63:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c63)
         text_4_add_text(ax1, tr2x, tr5y, text63, c63, trs) 
+    elif play_65_ASR > 0 and line5_play == 65:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c65)
+        p65_text = f"ASR Absorbed Solar Radiation in [W/m²]                      moving average {play_65_ASR} month    65"
+        text_4_add_text(ax1, tr2x, tr5y, p65_text, c65, trs) 
+    elif play_66_OLR > 0 and line5_play == 66:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c66)
+        p66_text = f"OLR Outgoing Longwave Radiation in W/m²- All-Sky    moving average {play_66_OLR} month   66"
+        text_4_add_text(ax1, tr2x, tr5y, p66_text, c66, trs) 
     elif play_67_albedo > 0 and line5_play == 67:
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr5y, c67)
         p67_text = f"Albedo = sw_out / sw_in             {play_67_albedo}-month moving average - min-max swapped      67"
@@ -805,11 +814,22 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
         # Outgoing Longwave Radiation OLR
         p64_text = f"ASRA absorbed solar radiation Anomaly in  [W/m²]      moving average {play_64_ASR_anomaly} month    64"
         text_4_add_text(ax1, tr2x, tr6y, p64_text, c64, trs) 
+    elif play_65_ASR > 0 and line6_play == 65:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr6y, c65)
+        p65_text = f"ASR Absorbed Solar Radiation in [W/m²]                      moving average {play_65_ASR} month    65"
+        text_4_add_text(ax1, tr2x, tr6y, p65_text, c65, trs) 
+    elif play_66_OLR > 0 and line6_play == 66:
+        text_3_add_legend_line(fig, lr2x1, lr2x2, lr6y, c66)
+        p66_text = f"OLR Outgoing Longwave Radiation in W/m²- All-Sky    moving average {play_66_OLR} month   66"
+        text_4_add_text(ax1, tr2x, tr6y, p66_text, c66, trs) 
+    
     elif plot74_GIS_T == 6: # 74.6
         text_3_add_legend_line(fig, lr2x1, lr2x2, lr6y, c74)
         text_4_add_text(ax1, tr2x, tr6y, text74 , c74, trs)
         # end row 6 display 
-
+    elif line6_play == 7:
+        text1_frame1 = ( f"   https://thomas1960.substack.com/  https://github.com/Boettcher1960/5_CO2_EEI_T/  version={v}" )                     
+        ax1.text(-0.1, tr6y, text1_frame1, color="black", fontname="Arial", fontsize=14, transform=ax1.transAxes)
 
    
     # row 7,      print line 6 below the plot ,     text_9_print_7_lines() ,           line 308
@@ -825,3 +845,6 @@ def text_9_print_7_lines(fig, ax1, header_parameter):
     elif line7_play < 7 : # row 7 line7_play = 99 # 99 no line 7 
         row7_text = f"Parameter {header_parameter}  Text826:"
         text_4_add_text(ax1, tr2x, tr7y, row7_text, "black", 16) 
+    elif line7_play == 7:
+        text1_frame1 = ( f"   https://thomas1960.substack.com/  https://github.com/Boettcher1960/5_CO2_EEI_T/  version={v}" )                     
+        ax1.text(-0.1, tr7y, text1_frame1, color="black", fontname="Arial", fontsize=14, transform=ax1.transAxes)
