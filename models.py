@@ -1977,4 +1977,10 @@ the color   c65_c66 if play_65_ASR > play_66_OLR
 the color   c66_c65 if play_65_ASR < play_66_OLR
 
 
+8
+68
+65
+66
+
+
 """
