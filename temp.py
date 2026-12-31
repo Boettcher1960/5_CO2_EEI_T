@@ -741,7 +741,8 @@ def temp_era5_frame5():
         f"Linear fit1 breaches 2°C in the year {year_pass_2C_linear:.1f}"
     )
     # frame5.154  green linear_formula box2 plot
-    ax.text(
+    if frame5_modus < 2018:
+       ax.text(
         0.12, # x   0....1 right  
         0.1 , # y   0....1 top 
         linear_formula,
@@ -769,7 +770,8 @@ def temp_era5_frame5():
         f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
     )
     # frame5.164  orange linear2_formula box3 plot
-    ax.text(
+    if frame5_modus < 2016:
+       ax.text(
         0.55,  # x   0....1 right  0.02
         0.22, # y   0....1 top    0.55
         linear_fit2_formula,
