@@ -2031,4 +2031,13 @@ in right_band_labels add item 5, the fontsize
             (1.3, "1.6°C in 2100", "black", "normal",12),
         )
 
+modify
+temp_era5_frame5():
+on x axis write only 1950  1980  2000 2020 2027 2040  2050  2100
+
+make a black dashed line for 2027.0 and write new text with ha="right":
+  1.9 , "Today" , "black", "bold", 16
+  1.7 , "1.6°C in 2026" , "black", "normal", 12
+
+
 """

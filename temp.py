@@ -983,7 +983,7 @@ def temp_era5_frame5():
         ax.set_xticks(
             [
                 pd.Timestamp(year=year, month=1, day=1)
-                for year in (1950, 1970, 2000, 2020, 2027, 2030, 2050, 2100)
+                for year in (1950, 1980, 2000, 2020, 2027, 2040, 2050, 2100)
             ]
         )
     else:
@@ -1005,6 +1005,14 @@ def temp_era5_frame5():
         linewidth=0.5,
         zorder=0,
     )
+    if frame5_modus > 2025:
+        ax.axvline(
+            pd.Timestamp(year=2027, month=1, day=1),
+            color="black",
+            linestyle="--",
+            linewidth=1.5,
+            zorder=2,
+        )
     # frame5.220
     ax.grid(True, which="major", axis="y", alpha=0.3)
     ax.grid(True, which="minor", axis="y", alpha=0.15)
@@ -1039,9 +1047,11 @@ def temp_era5_frame5():
         right_band_labels = (
             (2.8, "Hothouse", "red", "bold", 18),
             (2.6, "3°C in 2100", "black", "normal", 12),
-            (1.9, "Overshoot", "green", "bold", 16),
-            (1.7, "peak 1.8°C", "black", "normal", 12),
-            (1.5, "1.6°C in 2100", "black", "normal", 12),
+            (2.15, "Overshoot", "green", "bold", 16),
+            (1.9, "Today", "black", "bold", 16),
+            (1.7, "1.6°C in 2026", "black", "normal", 12),
+            (1.48, "peak 1.8°C", "black", "normal", 12),
+            (1.25, "1.6°C in 2100", "black", "normal", 12),
         )
         for y_value, label, text_color, weight in left_band_labels:
             if y_505min <= y_value <= y_505max:
