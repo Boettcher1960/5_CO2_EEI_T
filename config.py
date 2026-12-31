@@ -351,7 +351,7 @@ y_404min = 0.2  #  also for frame4  EEI in W/m2 y axis left mode
 y_404max = 1.6  #   also for frame4  EEI in W/m2 y axis left mode
 
 y_505min = 0 # manimum 0°C
-y_505max = 4 # maximum 4°C
+y_505max = 3 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
 y_808min = 0.8 # manimum 0.2°C for frame 8

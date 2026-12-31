@@ -956,7 +956,7 @@ def temp_era5_frame5():
               )
     else:
          ax.set_title(
-           f"Temperature Anomaly  quadratic and linear fits with era5 data ",
+           f"ERA5 Temperature Anomaly - unstable planet above 2°C ",
            loc="left",
            x=-0.05,
            fontsize=18,
@@ -967,7 +967,7 @@ def temp_era5_frame5():
     # frame5.200 x axis
     ax.set_xlabel("Year")
     # frame5.160 y axis, fontsize=20
-    ax.set_ylabel("Temperature Anomaly (°C)", fontsize=16)
+    ax.set_ylabel("ERA5 Temperature Anomaly (°C)", fontsize=16)
     # frame5.170 
     ax.set_xlim(
         pd.Timestamp(year=x_frame5_min, month=1, day=1),
@@ -996,6 +996,7 @@ def temp_era5_frame5():
     # frame5.180 print legend inside the plot
     ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.yaxis.set_minor_locator(MultipleLocator(0.1))
+     # frame5.180 print X axis numbers
     if frame5_modus > 2025:
         ax.set_xticks(
             [
@@ -1005,6 +1006,7 @@ def temp_era5_frame5():
         )
     else:
         ax.xaxis.set_major_locator(mdates.YearLocator(5))
+
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     # frame5.200
     year_gridlines = pd.date_range(
@@ -1059,16 +1061,16 @@ def temp_era5_frame5():
             (0.75, "Corridor of Life", "#36D322", "bold"),
             (1.25, "Danger Zone", "#151103", "normal"),
             (1.75, "Overshoot Window", "#130101", "normal"),
-            (2.3, "Hothouse Earth", "#E82727", "bold"),
+            (2.1, "Hothouse Earth", "#E82727", "bold"),
         )
         right_band_labels = (
             (2.8, "Hothouse", "red", "bold", 18, 2100),
             (2.6, "3°C in 2100", "black", "normal", 12, 2100),
-            (1.99, "Overshoot", "green", "bold", 18, 2100),
+            (1.9, "Overshoot", "green", "bold", 18, 2100),
             (1.9, "Today", "black", "bold", 18, 2025),
-            (1.7, "about 1.6°C in 2026", "black", "normal", 12, 2025),
-            (1.75, "peak 1.8°C", "black", "normal", 12, 2100),
-            (1.51, "1.6°C in 2100", "black", "normal", 12, 2100),
+            (1.7, "Observed 2026 ERA5 1.6°C", "black", "normal", 12, 2025),
+            (1.75, "best case peak 1.8°C", "green", "normal", 12, 2100),
+            (1.6, "1.6°C in 2100", "green", "normal", 12, 2100),
         )
         for y_value, label, text_color, weight in left_band_labels:
             if y_505min <= y_value <= y_505max:
