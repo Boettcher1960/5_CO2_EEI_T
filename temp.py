@@ -979,7 +979,15 @@ def temp_era5_frame5():
     # frame5.180 print legend inside the plot
     ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.yaxis.set_minor_locator(MultipleLocator(0.1))
-    ax.xaxis.set_major_locator(mdates.YearLocator(5))
+    if frame5_modus > 2025:
+        ax.set_xticks(
+            [
+                pd.Timestamp(year=year, month=1, day=1)
+                for year in (1950, 1970, 2000, 2020, 2027, 2030, 2050, 2100)
+            ]
+        )
+    else:
+        ax.xaxis.set_major_locator(mdates.YearLocator(5))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     # frame5.200
     year_gridlines = pd.date_range(
@@ -1005,11 +1013,12 @@ def temp_era5_frame5():
     # frame5.230
     if frame5_modus > 2025:
         warming_bands = (
-            (y_505min, 1.5, "Below 1.5°C", "#72B7A1", "#24594A"),
-            (1.5, 2.0, "1.5–2.0°C", "#E6B84A", "#6B4D00"),
-            (2.0, y_505max, "Above 2.0°C", "#D98282", "#702F2F"),
+            (y_505min, 1.0, "#72B7A1", 0.13),
+            (1.0, 1.5, "#F5D45C", 0.25),
+            (1.5, 2.0, "#EF9A42", 0.25),
+            (2.0, y_505max, "#D98282", 0.20),
         )
-        for band_min, band_max, label, band_color, text_color in warming_bands:
+        for band_min, band_max, band_color, band_alpha in warming_bands:
             band_min = max(band_min, y_505min)
             band_max = min(band_max, y_505max)
             if band_min < band_max:
@@ -1017,21 +1026,54 @@ def temp_era5_frame5():
                     band_min,
                     band_max,
                     color=band_color,
-                    alpha=0.16,
+                    alpha=band_alpha,
                     zorder=0,
                 )
+
+        left_band_labels = (
+            (0.75, "Corridor of Life", "#36D322", "bold"),
+            (1.25, "Danger Zone", "#151103", "normal"),
+            (1.75, "Overshoot Window", "#130101", "normal"),
+            (2.3, "Hothouse Earth", "#E82727", "bold"),
+        )
+        right_band_labels = (
+            (2.8, "Hothouse", "red", "bold", 18),
+            (2.6, "3°C in 2100", "black", "normal", 12),
+            (1.9, "Overshoot", "green", "bold", 16),
+            (1.7, "peak 1.8°C", "black", "normal", 12),
+            (1.5, "1.6°C in 2100", "black", "normal", 12),
+        )
+        for y_value, label, text_color, weight in left_band_labels:
+            if y_505min <= y_value <= y_505max:
+                ax.text(
+                    0.01,
+                    y_value,
+                    label,
+                    transform=ax.get_yaxis_transform(),
+                    ha="left",
+                    va="center",
+                    color=text_color,
+                    fontweight=weight,
+                    fontsize=16,
+                    zorder=5,
+                    bbox={"facecolor": "white", "alpha": 0.65, "edgecolor": "none", "pad": 1.5},
+                )
+        for y_value, label, text_color, weight, fontsize in right_band_labels:
+            if y_505min <= y_value <= y_505max:
                 ax.text(
                     0.99,
-                    (band_min + band_max) / 2,
+                    y_value,
                     label,
                     transform=ax.get_yaxis_transform(),
                     ha="right",
                     va="center",
-                    fontsize=10,
                     color=text_color,
-                    zorder=1,
+                    fontweight=weight,
+                    fontsize=fontsize,
+                    zorder=5,
+                    bbox={"facecolor": "white", "alpha": 0.65, "edgecolor": "none", "pad": 1.5},
                 )
-        for threshold in (1.5, 2.0):
+        for threshold in (1.0, 1.5, 2.0):
             if y_505min < threshold < y_505max:
                 ax.axhline(
                     threshold,

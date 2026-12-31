@@ -26,7 +26,7 @@ frame5 = 365  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int
 frame5_modus = 2027 # above 2025 like rockström.png , below 2025 old style
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 
-frame5_days_linear_fit = 400 # 10 years 3652, 1461, 1095, 730, 365,   1826
+frame5_days_linear_fit = 4000 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
 frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
@@ -351,7 +351,7 @@ y_404min = 0.2  #  also for frame4  EEI in W/m2 y axis left mode
 y_404max = 1.6  #   also for frame4  EEI in W/m2 y axis left mode
 
 y_505min = 0 # manimum 0°C
-y_505max = 3 # maximum 4°C
+y_505max = 4 # maximum 4°C
 y_601min = 1.42 # temperature minimum frame6
 y_601max = 1.62 # temperature maximum frame6
 y_808min = 0.8 # manimum 0.2°C for frame 8

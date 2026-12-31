@@ -2004,4 +2004,31 @@ https://www.linkedin.com/pulse/stable-unstable-planet-question-reflection-2026-p
 frame5_modus = 2027 # above 2025 like rockström2026.png , below 2025 old style
 
 
+modify
+temp_era5_frame5():
+if frame5_modus > 2025 make frame5 like rockström2026.png
+
+Between 1°C and 1.5°C make yellow color and write "Danger Zone" on the left side
+Between 1.5°C and 2°C make color more orange and write "Overshoot Window" on the left side
+Above 2°C write "Hothouse Earth" in bold on the left side
+
+Above 2°C write "Hothouse" in red bold on the right side
+Above 2°C write "3°C in 2100" in black on the right side
+Between 1°C and 2°C write "Overshoot" in green bold on the right side
+Between 1°C and 2°C write "peak 1.8°C" in black on the right side
+Between 1°C and 2°C write "1.6°C in 2100" in black on the right side
+
+modify
+temp_era5_frame5():
+on x axis write only 1950  1970  2000 2020 2027 2030  2050  2100
+
+in right_band_labels add item 5, the fontsize
+ right_band_labels = (
+            (2.75, "Hothouse", "red", "bold",18),
+            (2.45, "3°C in 2100", "black", "normal",12),
+            (1.9, "Overshoot", "green", "bold",16),
+            (1.65, "peak 1.8°C", "black", "normal",12),
+            (1.3, "1.6°C in 2100", "black", "normal",12),
+        )
+
 """
