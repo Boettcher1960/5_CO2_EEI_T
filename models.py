@@ -1994,5 +1994,14 @@ play_61_EEI = 3   # 2; 12, 24, 36, 48 create 1..12..48..99 CERES EEI.csv _c61_ou
 p61_color = 1 # color EEI below 0 in blue
 
 
+modify
+temp_era5_frame5():
+if frame5_modus < 2025 leave the figure as it is.
+if frame5_modus > 2025 make frame5 like rockström2026.png
+https://www.linkedin.com/pulse/stable-unstable-planet-question-reflection-2026-path-ahead-rockstr%25C3%25B6m-jzmqf/
+
+
+frame5_modus = 2027 # above 2025 like rockström2026.png , below 2025 old style
+
 
 """

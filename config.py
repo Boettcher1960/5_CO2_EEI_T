@@ -12,7 +12,7 @@
 # 8.3 print the left y axis 
 # line 2 defines the left Y axis. example
 run_10_frames  = 0 # 2 , 4, 5, 6 , 11 run 5 figures : 0 = no automatic
-frame1 = 1   #  0 means create no old figure 1= make old figure
+frame1 = 0   #  0 means create no old figure 1= make old figure
                 # substack #28 uses 102 , 104 , 105 , 106 , 107 , 110 Global Warming EEI sets the World on Fire #28 Published 20. Nov. at 21:18
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
@@ -23,18 +23,20 @@ frame3 = 0 # 3 , 4
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 
 frame5 = 365  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame5_modus = 2027 # above 2025 like rockström.png , below 2025 old style
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
+
 frame5_days_linear_fit = 400 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 91  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 77  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "Temperature Anomaly (running 365 day average) proves Hansen physics is correct"  # 0=no headline 1=print headline 2=print headline with figure number
 frame_headline = "0"

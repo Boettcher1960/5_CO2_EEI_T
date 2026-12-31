@@ -662,7 +662,8 @@ def temp_era5_frame5():
     #######################################################
     # frame5.130  plot the last 14 days 
     c502 = "#DD14C9CB"
-    ax.scatter(
+    if frame5_modus < 2012:
+       ax.scatter(
         last_14_days["date"],
         last_14_days["temperature"],
         color=c502,    # color="red"
@@ -796,7 +797,8 @@ def temp_era5_frame5():
         f"The red curve below is the {rolling_rows} day moving average."
     )
     # frame5.172  red box4 plot
-    ax.text(
+    if frame5_modus < 2024:
+      ax.text(
         0.02,  # x   0....1 right
         0.65,  # y   0....1 top
         red_box,
@@ -815,7 +817,8 @@ def temp_era5_frame5():
 
     ##########################################
     # frame5.180 texbox pointing to 2.3°C record 2026-11-28\nHighest Temperature Anomaly
-    ax.annotate(
+    if frame5_modus < 2020:
+       ax.annotate(
         "2.30°C is the new daily record 2026-11-28\nHighest Temperature Anomaly since 100 000 years",
         xy=(
             pd.Timestamp("2026-11-28"),   # x   0....1 right
@@ -902,8 +905,9 @@ def temp_era5_frame5():
 
 
     ##########################################
-    # frame5.186 texbox pointing to 2026-11-27: 2.286 °C
-    ax.annotate(
+    # frame5.186 texbox pointing to 2026-11-27: 2.0 °C
+    if frame5_modus < 2022:
+       ax.annotate(
         "November 2026 is first month above 2.05°C",
         xy=(
             pd.Timestamp("2026-11-27"),   # x   0....1 right
@@ -994,13 +998,54 @@ def temp_era5_frame5():
     # frame5.220
     ax.grid(True, which="major", axis="y", alpha=0.3)
     ax.grid(True, which="minor", axis="y", alpha=0.15)
-    # frame5.225 temperature band 1.5 to 2.0 °C
-    ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
+
+    #####################################################################
+    # frame5.230
+    if frame5_modus > 2025:
+        warming_bands = (
+            (y_505min, 1.5, "Below 1.5°C", "#72B7A1", "#24594A"),
+            (1.5, 2.0, "1.5–2.0°C", "#E6B84A", "#6B4D00"),
+            (2.0, y_505max, "Above 2.0°C", "#D98282", "#702F2F"),
+        )
+        for band_min, band_max, label, band_color, text_color in warming_bands:
+            band_min = max(band_min, y_505min)
+            band_max = min(band_max, y_505max)
+            if band_min < band_max:
+                ax.axhspan(
+                    band_min,
+                    band_max,
+                    color=band_color,
+                    alpha=0.16,
+                    zorder=0,
+                )
+                ax.text(
+                    0.99,
+                    (band_min + band_max) / 2,
+                    label,
+                    transform=ax.get_yaxis_transform(),
+                    ha="right",
+                    va="center",
+                    fontsize=10,
+                    color=text_color,
+                    zorder=1,
+                )
+        for threshold in (1.5, 2.0):
+            if y_505min < threshold < y_505max:
+                ax.axhline(
+                    threshold,
+                    color="0.35",
+                    linewidth=0.8,
+                    linestyle="--",
+                    zorder=1,
+                )
+    else:
+        ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
 
     # frame5.230 print the legend (line 1 line 2 line 3)
     ax.legend(loc="upper left")
 
-    ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
+    if frame5_modus <= 2025:
+        ax.axhspan(1.5, 2.0, color="#2196D19A", alpha=0.06, zorder=0)
 
 
     ##################################

@@ -1,5 +1,5 @@
 # main.py
-v = "5S21" #  frame1 68  8  61   65  66
+v = "5S22" #  frame5 if frame5_modus > 2025 make frame5 like rockström2026.png
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
