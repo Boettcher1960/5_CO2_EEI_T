@@ -2033,11 +2033,18 @@ in right_band_labels add item 5, the fontsize
 
 modify
 temp_era5_frame5():
-on x axis write only 1950  1980  2000 2020 2027 2040  2050  2100
+in right_band_labels add item 6, the x-position
+right_band_labels = (
+            (2.8, "Hothouse", "red", "bold", 18, 2100),
+            (2.6, "3°C in 2100", "black", "normal", 12, 2100),
+            (2.15, "Overshoot", "green", "bold", 16, 2025),
+            (1.9, "Today", "black", "bold", 16, 2025),
+            (1.7, "1.6°C in 2026", "black", "normal", 12, 2025),
+            (1.48, "peak 1.8°C", "black", "normal", 12, 2025),
+            (1.25, "1.6°C in 2100", "black", "normal", 12, 2025),
+        )
+        
 
-make a black dashed line for 2027.0 and write new text with ha="right":
-  1.9 , "Today" , "black", "bold", 16
-  1.7 , "1.6°C in 2026" , "black", "normal", 12
 
 
 """

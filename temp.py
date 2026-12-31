@@ -1045,13 +1045,13 @@ def temp_era5_frame5():
             (2.3, "Hothouse Earth", "#E82727", "bold"),
         )
         right_band_labels = (
-            (2.8, "Hothouse", "red", "bold", 18),
-            (2.6, "3°C in 2100", "black", "normal", 12),
-            (2.15, "Overshoot", "green", "bold", 16),
-            (1.9, "Today", "black", "bold", 16),
-            (1.7, "1.6°C in 2026", "black", "normal", 12),
-            (1.48, "peak 1.8°C", "black", "normal", 12),
-            (1.25, "1.6°C in 2100", "black", "normal", 12),
+            (2.8, "Hothouse", "red", "bold", 18, 2100),
+            (2.6, "3°C in 2100", "black", "normal", 12, 2100),
+            (1.99, "Overshoot", "green", "bold", 18, 2100),
+            (1.9, "Today", "black", "bold", 18, 2025),
+            (1.7, "about 1.6°C in 2026", "black", "normal", 12, 2025),
+            (1.75, "peak 1.8°C", "black", "normal", 12, 2100),
+            (1.51, "1.6°C in 2100", "black", "normal", 12, 2100),
         )
         for y_value, label, text_color, weight in left_band_labels:
             if y_505min <= y_value <= y_505max:
@@ -1068,13 +1068,12 @@ def temp_era5_frame5():
                     zorder=5,
                     bbox={"facecolor": "white", "alpha": 0.65, "edgecolor": "none", "pad": 1.5},
                 )
-        for y_value, label, text_color, weight, fontsize in right_band_labels:
+        for y_value, label, text_color, weight, fontsize, x_year in right_band_labels:
             if y_505min <= y_value <= y_505max:
                 ax.text(
-                    0.99,
+                    pd.Timestamp(year=x_year, month=1, day=1),
                     y_value,
                     label,
-                    transform=ax.get_yaxis_transform(),
                     ha="right",
                     va="center",
                     color=text_color,
