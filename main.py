@@ -1,5 +1,5 @@
 # main.py
-v = "5S33" #  frame1 2016 arrow
+v = "5S34" #  frame1 2016 arrow main149 +line189
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -181,6 +181,38 @@ def main_frame1():  # make one figure only
                 "color": el_nino_color,
                 "lw": 2,
             },
+            zorder=15,
+        )
+        ax1.set_xlim(right=max(x_frame1_max, 2027.2))
+        ax1.annotate(
+            "",
+            xy=(2027.2, 2.2),
+            xytext=(2026.8, 1.8),
+            arrowprops={
+                "arrowstyle": "->",
+                "color": "red",
+                "lw": 5,
+                "mutation_scale": 30,
+            },
+            zorder=10,
+        )
+        ax1.annotate(
+            "2027 El Ninio jump 1.8°C to 2.2°C",
+            xy=(2027.2, 2.18),
+            xycoords="data",
+            xytext=(0.4, 0.93),
+            textcoords="axes fraction",
+            ha="left",
+            va="center",
+            fontsize=14,
+            color="red",
+            bbox={
+                "boxstyle": "round,pad=0.4",
+                "facecolor": "white",
+                "edgecolor": "red",
+                "alpha": 0.95,
+            },
+            arrowprops={"arrowstyle": "->", "color": "red", "lw": 2},
             zorder=15,
         )
 

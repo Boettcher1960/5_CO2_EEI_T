@@ -2059,4 +2059,15 @@ and write
 same as in frame8
 
 
+modify
+main_frame1()
+make a red arrow from
+2026.8   : 1.8 °C
+to
+2027.2   2.2 °C
+and write
+2027 El Ninio  jump 1.8°C to 2.2°C
+same as in frame8
+
+
 """
