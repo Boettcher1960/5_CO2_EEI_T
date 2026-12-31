@@ -2048,5 +2048,15 @@ modify
 temp_era5_frame5():
 make a white circle with diameter 20pt with black border 3pt at the point 2026.95 1.6°C
 
+modify
+main_frame1()
+make a pink arrow from
+2015.8   SON_2015: 1.217 °C
+to
+2016.2   DJF_2016: 1.540 °C
+and write
+2015 El Ninio 0.3°C jump 1.22°C to 1.54°C
+same as in frame8
+
 
 """

@@ -1,5 +1,5 @@
 # main.py
-v = "5S33" #  frame5 if frame5_modus > 2025 make frame5 like rockström2026.png
+v = "5S33" #  frame1 2016 arrow
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
@@ -145,6 +145,44 @@ def main_frame1():  # make one figure only
     elif plot8_hansen_seasons == 4:
         from hansen import plot_hansen_seasonal_means
         plot_hansen_seasonal_means(ax1, season_mode=frame8_seasons)
+
+    if plot8_hansen_seasons in (3, 4) and frame8_seasons in (2, 4):
+        el_nino_color = "hotpink"
+        ax1.annotate(
+            "",
+            xy=(2016.2, 1.540),
+            xytext=(2015.8, 1.217),
+            arrowprops={
+                "arrowstyle": "->",
+                "color": el_nino_color,
+                "lw": 3,
+                "mutation_scale": 20,
+            },
+            zorder=10,
+        )
+        ax1.annotate(
+            "2015 El Ninio 0.3°C jump 1.22°C to 1.54°C",
+            xy=(2016.2, 1.540),
+            xycoords="data",
+            xytext=(0.03, 0.6),
+            textcoords="axes fraction",
+            ha="left",
+            va="center",
+            fontsize=12,
+            color=el_nino_color,
+            bbox={
+                "boxstyle": "round,pad=0.4",
+                "facecolor": "white",
+                "edgecolor": el_nino_color,
+                "alpha": 0.95,
+            },
+            arrowprops={
+                "arrowstyle": "->",
+                "color": el_nino_color,
+                "lw": 2,
+            },
+            zorder=15,
+        )
 
 
     
