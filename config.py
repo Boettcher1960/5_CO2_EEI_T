@@ -22,19 +22,19 @@ frame3 = 0 # 3 , 4
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 
-frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame5 = 365  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 frame5_days_linear_fit = 400 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
 frame8 = 91  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
-frame_save = 7  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
+frame_save = 77  # 0=no save 4=save png desktop    5=save csv  12 = figure{frame1}_EEI_T.png
                 #       save 14=save png in temp  15=save csv  20 save all 13
 #frame_headline = "Temperature Anomaly (running 365 day average) proves Hansen physics is correct"  # 0=no headline 1=print headline 2=print headline with figure number
 frame_headline = "0"
@@ -356,15 +356,15 @@ y_808min = 0.8 # manimum 0.2°C for frame 8
 y_808max = 2.4 # maximum 2.4°C for frame 8
 
 
-x_frame1_min = 2015   # 2005   2000
-x_frame1_max = 2017   # 2028   2065
+x_frame1_min = 2025   # 2005   2000
+x_frame1_max = 2027   # 2028   2065
 x_frame5_min = 2010   # 1980  2000
 x_frame5_max = 2035   # 2028   2065
 x_frame6_min = 2025   # 2023 2025
 x_frame6_max = 2026   # n a
 
-x_frame8_min = "2014-12-30"   # 2005   2000
-x_frame8_max = "2027-05-01"   # 2028   2065
+x_frame8_min = "2024-12-30"   # "2014-12-30"  2000
+x_frame8_max = "2027-05-01"   # "2027-05-01" 
 
 
 box303_3Ma = 5 # in figure 304 line 5 print 400 ppm resulted in 3C warming in the Pliocene, 3-4 million years ago
