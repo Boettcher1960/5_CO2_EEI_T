@@ -975,6 +975,23 @@ def temp_era5_frame5():
     )
     # frame5.174 scale the y axis, as declared in config.py
     ax.set_ylim(y_505min, y_505max)
+
+    marker_year = 2026
+    marker_date = pd.Timestamp(year=marker_year, month=1, day=1) + pd.to_timedelta(
+        (2026.95 - marker_year) * 365 - 1,
+        unit="D",
+    )
+    ax.plot(
+        marker_date,
+        1.6,
+        marker="o",
+        markersize=10,
+        markerfacecolor="white",
+        markeredgecolor="black",
+        markeredgewidth=2,
+        linestyle="none",
+        zorder=10,
+    )
     
     # frame5.180 print legend inside the plot
     ax.yaxis.set_major_locator(MultipleLocator(0.5))

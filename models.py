@@ -2044,7 +2044,9 @@ right_band_labels = (
             (1.25, "1.6°C in 2100", "black", "normal", 12, 2025),
         )
         
-
+modify
+temp_era5_frame5():
+make a white circle with diameter 20pt with black border 3pt at the point 2026.95 1.6°C
 
 
 """
