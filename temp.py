@@ -710,7 +710,7 @@ def temp_era5_frame5():
         # f"Quadratic fit   R² = {quadratic_r_squared:.4f}"
         f"Quadratic fit3 uses all ERA5 data since {x_frame5_min}."
         f"\n"
-        f"Quadratic fit3 breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
+        f"Quadratic fit3 enters Hothouse 2°C in the year {year_pass_2C_quadratic:.1f}"
     )
     # frame5.144   purple quadratic_fit box1 plot
     ax.text(
@@ -767,10 +767,10 @@ def temp_era5_frame5():
         #f"\n"
         f"Linear fit2 uses last {len(linear_fit2_data)} days => {temp_linear2_decade:.2f}°C /decade"
         f"\n"
-        f"Linear fit2 breaches 2°C in the year {year_pass_2C_linear2:.1f}"
+        f"Linear fit2 enters Hothouse 2°C in the year {year_pass_2C_linear2:.1f}"
     )
     # frame5.164  orange linear2_formula box3 plot
-    if frame5_modus < 2016:
+    if frame5_modus > 2016:
        ax.text(
         0.55,  # x   0....1 right  0.02
         0.22, # y   0....1 top    0.55
@@ -956,7 +956,7 @@ def temp_era5_frame5():
               )
     else:
          ax.set_title(
-           f"ERA5 Temperature Anomaly - unstable planet above 2°C ",
+           f"Above 2°C the Earth-System is unstable and changes to Hothouse Earth",
            loc="left",
            x=-0.05,
            fontsize=18,
@@ -968,11 +968,6 @@ def temp_era5_frame5():
     ax.set_xlabel("Year")
     # frame5.160 y axis, fontsize=20
     ax.set_ylabel("ERA5 Temperature Anomaly (°C)", fontsize=16)
-    # frame5.170 
-    ax.set_xlim(
-        pd.Timestamp(year=x_frame5_min, month=1, day=1),
-        pd.Timestamp(year=x_frame5_max, month=12, day=31),
-    )
     # frame5.174 scale the y axis, as declared in config.py
     ax.set_ylim(y_505min, y_505max)
 
@@ -1001,13 +996,18 @@ def temp_era5_frame5():
         ax.set_xticks(
             [
                 pd.Timestamp(year=year, month=1, day=1)
-                for year in (1950, 1980, 2000, 2020, 2027, 2040, 2050, 2100)
+                for year in (1980, 2000, 2020, 2027, 2050)
             ]
         )
     else:
         ax.xaxis.set_major_locator(mdates.YearLocator(5))
 
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    # Keep ticks inside the configured frame5 date range.
+    ax.set_xlim(
+        pd.Timestamp(year=x_frame5_min, month=1, day=1),
+        pd.Timestamp(year=x_frame5_max, month=12, day=31),
+    )
     # frame5.200
     year_gridlines = pd.date_range(
         start=f"{x_frame5_min}-01-01",
@@ -1058,19 +1058,19 @@ def temp_era5_frame5():
                 )
 
         left_band_labels = (
-            (0.75, "Corridor of Life", "#36D322", "bold"),
-            (1.25, "Danger Zone", "#151103", "normal"),
-            (1.75, "Overshoot Window", "#130101", "normal"),
-            (2.1, "Hothouse Earth", "#E82727", "bold"),
+            (0.8, "Corridor of Life", "#36D322", "bold"),
+            (1.3, "Danger Zone", "#151103", "normal"),
+            (1.8, "Overshoot Window", "#130101", "normal"),
+            (2.2, "Hothouse Earth", "#E82727", "bold"),
         )
         right_band_labels = (
-            (2.8, "Hothouse", "red", "bold", 18, 2100),
-            (2.6, "3°C in 2100", "black", "normal", 12, 2100),
-            (1.9, "Overshoot", "green", "bold", 18, 2100),
+            (2.8, "Hothouse", "red", "bold", 18, x_frame5_max),
+            (2.6, "3°C in 2100", "black", "normal", 12, x_frame5_max),
+            (1.9, "Overshoot", "green", "bold", 18, x_frame5_max),
             (1.9, "Today", "black", "bold", 18, 2025),
             (1.7, "Observed 2026 ERA5 1.6°C", "black", "normal", 12, 2025),
-            (1.75, "best case peak 1.8°C", "green", "normal", 12, 2100),
-            (1.6, "1.6°C in 2100", "green", "normal", 12, 2100),
+            (1.75, "best case peak 1.8°C", "green", "normal", 12, x_frame5_max),
+            (1.6, "1.6°C in 2100", "green", "normal", 12, x_frame5_max),
         )
         for y_value, label, text_color, weight in left_band_labels:
             if y_505min <= y_value <= y_505max:
@@ -1126,7 +1126,7 @@ def temp_era5_frame5():
     text1 = (  f"    Linear    fit1 : "
                     f"T = {linear_year_coefficients[0]:.4f} * year "
                     f"{linear_year_coefficients[1]:+.1f}        R² = {linear_r_squared:.4f}"
-                    f"                   The linear fit1_1980-2026_  breaches 2°C in the year {year_pass_2C_linear:.1f}"
+                    f"     The linear fit1_1980-2026_  enters the Hothouse Earth 2°C in the year {year_pass_2C_linear:.1f}"
                     f" " )
     lry = -0.13
     ax.text(-0.08, lry , text1, color="green", fontname="Arial", fontsize=12,  transform=ax.transAxes)
@@ -1138,7 +1138,7 @@ def temp_era5_frame5():
                     f"T = {quadratic_year_coefficients[0]:.5f} year^2 "
                     f"{quadratic_year_coefficients[1]:+.1f} year "
                     f"{quadratic_year_coefficients[2]:+.1f}; R² = {quadratic_r_squared:.3f}"  
-                    f"    The quadratic fit3_1980-2026_ breaches 2°C in the year {year_pass_2C_quadratic:.1f}"
+                    f"    The quadratic fit3_1980-2026_ enters the Hothouse 2°C  in the year {year_pass_2C_quadratic:.1f}"
                     f" " )
     lry = -0.19
     ax.text(-0.08, lry , text_line2, color="purple", fontname="Arial", fontsize=12,  transform=ax.transAxes)
