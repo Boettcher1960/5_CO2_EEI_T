@@ -2076,4 +2076,11 @@ to start the x axis at x_frame5_min = 1980
 and end the x axis at x_frame5_max = 2050 
 
 
+T CO2
+create a new frame_10
+take plot22_CO2_Mauna_Loa values as x axis
+take era365_79 values as y axis
+
+
+
 """

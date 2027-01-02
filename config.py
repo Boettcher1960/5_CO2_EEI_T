@@ -29,8 +29,8 @@ frame5_modus = 2027 # above 2025 like rockström.png , below 2025 old style
 frame5_days_linear_fit = 3650 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
 

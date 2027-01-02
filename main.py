@@ -1,5 +1,5 @@
 # main.py
-v = "5S37" #  frame5 substack #45
+v = "5S38" #  frame5 substack #45
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 
