@@ -17,22 +17,24 @@ frame1 = 0   #  0 means create no old figure 1= make old figure
                 #  0 means create no old figure 1= make old figure
 frame2 = 0 # 2=new figure with era5 temperature and quadratic curve 209
 
-frame3 = 0 # 3 , 4 
+frame3 = 4 # 3 , 4 
               # for frame3 = 3 keep the x axis logarithmic and plot in Rovang_figure_1.png
               # for frame3 = 4 make linear x axis and plot in Rovang_figure_2.png
 frame4 = 0 # 3 , 12, 24, 36 , 48 60 72 96   409 48=create quadratic-fit figure for matching play_61_EEI
 
-frame5 = 365  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+frame5 = 0  #  365, 730, 1095, 1461,  24  1826 3650  # https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
 frame5_modus = 2027 # above 2025 like rockström.png , below 2025 old style
 # frame5_offset = 0.88 # 0.91 ClimateCasino @leonsimons.com 0.90 Zeke, Rahmstorf..Niko Freudsheim+year2024 0.88 °C offset.
 
 frame5_days_linear_fit = 3650 # 10 years 3652, 1461, 1095, 730, 365,   1826
 frame6 = 0 #   6  1=create ERA5 trailing 365-day temperature figure
 frame6_days_linear_fit = 40 # use 30 days for linear and quadratic fits
-frame7 = 7  # 1=create 2024 and 2026 daily ERA5 temperature comparison
-frame8 = 365  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
+frame7 = 0  # 1=create 2024 and 2026 daily ERA5 temperature comparison
+frame8 = 0  # 365-day ERA5 running mean with SON seasonal means 365, 730, 1095, 1461
 frame8_seasons = 4 # 0 , 1-anual temp , 4 seasons, 2 seasons
 frame8_dots = 7 # 11 last 14 days dots. 8 warmest day , 9 november
+
+frame2 = 0 # 2= figure with era5 temperature and quadratic curve 209
 
 save_root = f"/Users/thomasboettcher/Desktop/save/"   # path2 = f"/Users/thomasboettcher/Desktop/{filename}"
 save_dir  = f"ceres/" # f"temp/" 
@@ -130,6 +132,7 @@ line5_play = 65  # 62 61 68 79
 line6_play = 66
 line7_play = 7 # 99 no line 7.  7 print info
 
+frame_id_all = 12 # write frame number on left upper corner
 parameter84_save_png = 8
 
 # Colors

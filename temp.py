@@ -180,8 +180,11 @@ def temp_era5_frame2():
             f"   years {x_frame5_min} to {x_frame5_max}"  )
     elif frame_headline != "0":
        headline =  frame_headline
+    elif frame_id_all > 11:   # frame_id_all = 12 # write frame number on left upper corner
+         headline = (  f"Frame2: ERA5 quadratic and linear fit  "
+                                  f"   years {x_frame5_min} to {x_frame5_max}"   )
     else:
-       headline = (  f"Frame2: ERA5 quadratic and linear fit  "
+       headline = (  f"ERA5 quadratic and linear fit  "
                    f"   years {x_frame5_min} to {x_frame5_max}"   )
     # frame2.41 Specify the desired distance from the figure's top edge in points.
     headline_margin_points = 30
@@ -954,7 +957,15 @@ def temp_era5_frame5():
                fontsize=18,
                pad=20,   # gap between title baseline and top of axes (points)
               )
-    else:
+    elif frame_id_all > 4:   # frame_id_all = 12 # write frame number on left upper corner
+         ax.set_title(
+           f"Frame5 - Above 2°C the Earth-System is unstable and changes to Hothouse Earth",
+           loc="left",
+           x=-0.05,
+           fontsize=18,
+           pad=20,   # gap between title baseline and top of axes (points)
+          )
+    else:   # frame_id_all = 12 # write frame number on left upper corner
          ax.set_title(
            f"Above 2°C the Earth-System is unstable and changes to Hothouse Earth",
            loc="left",
@@ -962,7 +973,6 @@ def temp_era5_frame5():
            fontsize=18,
            pad=20,   # gap between title baseline and top of axes (points)
           )
-
 
     # frame5.200 x axis
     ax.set_xlabel("Year")
@@ -2188,13 +2198,22 @@ def temp_era5_frame7():
 
     ax.set_ylabel("Temperature Anomaly in °C", fontsize=14)
 
-    ax.set_title(
+    if frame_id_all > 6:   # frame_id_all = 12 # write frame number on left upper corner
+      ax.set_title(
         "frame7 Daily ERA5 temperature anomaly: 2024 and 2026",
         loc="left",
         x=-0.05,
         fontsize=18,
         pad=20,
-    )
+        )
+    else:
+       ax.set_title(
+        "Daily ERA5 temperature anomaly: 2024 and 2026",
+        loc="left",
+        x=-0.05,
+        fontsize=18,
+        pad=20,
+       )
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d-%b"))
     ax.yaxis.set_major_locator(MultipleLocator(0.2))

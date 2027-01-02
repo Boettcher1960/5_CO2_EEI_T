@@ -1148,6 +1148,14 @@ def hansen_era5_frame8():
                fontsize=18,
                pad=20,   # gap between title baseline and top of axes (points)
               )
+    elif frame_id_all > 7:   # frame_id_all = 12 # write frame number on left upper corner
+         ax.set_title(
+            f"Frame8 - Hansen 1g.Seasonal mean Global Surface Temperature (ERA5 Base Period 1850 - 1900)",
+            loc="left",
+            x=-0.05,
+            fontsize=18,
+            pad=20,   # gap between title baseline and top of axes (points)
+            )
     else:
          ax.set_title(
            f"Hansen 1g.Seasonal mean Global Surface Temperature (ERA5 Base Period 1850 - 1900)",

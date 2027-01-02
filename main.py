@@ -1,5 +1,5 @@
 # main.py
-v = "5S38" #  frame5 substack #45
+v = "5S40" #  frame2,3,5,7,8 print frame number on left upper corner
 # main():  line 55
 # main_frame1():        # make frame1 only               line 98
 # main_frame1_data():                                    line 192 

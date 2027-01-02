@@ -2076,10 +2076,16 @@ to start the x axis at x_frame5_min = 1980
 and end the x axis at x_frame5_max = 2050 
 
 
+frame2 ersetzen durch frame12
+
 T CO2
-create a new frame_10
-take plot22_CO2_Mauna_Loa values as x axis
-take era365_79 values as y axis
+create a new frame2 file with a new frame2() function.
+copy large parts of frame3 into frame2.
+
+if frame2_x = 22 take plot22_CO2_Mauna_Loa values as x axis
+if frame2_x = 55 take plot55_population_on values as x axis
+if frame2_y = 79  take era365_79 values as y axis
+if frame2_y = 74  take plot74_GIS_T values as y axis
 
 
 

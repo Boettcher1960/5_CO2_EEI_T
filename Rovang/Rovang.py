@@ -198,7 +198,12 @@ def _create_figure(linear_x=False):
        
     
     # 303.75 prepare the two-part headline above the plot
-    headline2 = "Where on Earth are we Heading: Pliocene or Miocene?"
+    if frame_id_all > 2:   # frame_id_all = 12 # write frame number on left upper corner
+       headline2 = "Frame3 Where on Earth are we Heading: Pliocene or Miocene?"
+    else:   # frame_id_all = 12 # write frame number on left upper corner
+       headline2 = "Where on Earth are we Heading: Pliocene or Miocene?"
+
+
     headline3 = "Temperature vs CO$_2$"
     # 303.76 print the left headline above the plot
     ax.text(
